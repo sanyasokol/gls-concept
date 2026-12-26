@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Saint Matrona of Moscow | Gyumri Leather Studio</title>
+<meta name="description" content="Saint Matrona of Moscow. Icon. Handmade in Gyumri, Armenia.">
+<meta property="og:title" content="Saint Matrona of Moscow | Gyumri Leather Studio">
+<meta property="og:description" content="Saint Matrona of Moscow. Icon. Handmade in Gyumri, Armenia.">
+<meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
+<link rel="icon" href="../../img/icon.png">
+<link rel="preload" href="../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="name" href="index.html"><img src="../../img/logo-mark.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
+<nav aria-label="Main menu"><ul><li><a href="collection.html">Collection</a></li><li><a href="index.html#studio">The studio</a></li></ul></nav>
+<a class="write" href="https://www.instagram.com/gyumri_leather__studio">Message us</a>
+</header>
+<main id="main">
+<article class="item">
+<div class="shots" role="group" aria-label="Photos: Saint Matrona of Moscow">
+<div class="reel" tabindex="0" style="--r: 513/626"><img class="small" src="../img/matrona-detail.webp" width="513" height="626" alt="Icon of Saint Matrona of Moscow in embossed leather: relief of the robes, halo, embossed ornament" fetchpriority="high"><img src="../img/matrona-tray.webp" width="957" height="1040" alt="The icon in a gold frame with a black edge, in its open box"><img src="../img/box-closed-tall.webp" width="1117" height="1200" alt="The closed blue box with the studio logo"></div>
+<div class="turn"><button class="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<p class="num" aria-live="polite"><b>1</b> / 3</p>
+<button class="fwd" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+</div><script>
+
+(function () {
+  var box = document.querySelector('.shots'), reel = box.querySelector('.reel'), num = box.querySelector('.num b');
+  var n = reel.children.length, now = 0, timer;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function show(i) { now = (i + n) % n; num.textContent = now + 1; }
+  function go(step) {
+    show(now + step);
+    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+  }
+  box.querySelector('.prev').onclick = function () { go(-1); };
+  box.querySelector('.fwd').onclick = function () { go(1); };
+  reel.addEventListener('keydown', function (e) {
+    var step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (step) { e.preventDefault(); go(step); }
+  });
+  reel.addEventListener('scroll', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { show(Math.round(reel.scrollLeft / reel.clientWidth)); }, 120);
+  });
+  box.classList.add('on');
+})();
+</script>
+<div class="about">
+<h1>Saint Matrona of Moscow</h1>
+<p class="sub">Icon</p>
+<p class="txt">The relief on brown leather is painted: a white headscarf, green robes, a gold halo. An embossed decorative border runs around the edge, and the saint’s name is embossed across both sides of the figure. The icon comes in a blue box with two doors.</p>
+<a class="btn" href="https://www.instagram.com/gyumri_leather__studio">Ask about this piece</a>
+<dl><div><dt>Technique</dt><dd>Embossed and painted leather</dd></div><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Frame</dt><dd>Gold with a black edge</dd></div><div><dt>Packaging</dt><dd>Blue box with two doors</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl>
+</div>
+</article>
+<section class="next" aria-labelledby="next">
+<h2 id="next">More from the collection</h2>
+<div class="grid"><a class="card " href="prayer.html">
+<div class="pic"><img src="../img/prayer.webp" width="1279" height="1600" alt="" loading="lazy"></div>
+<h3>The Lord’s Prayer</h3>
+<p>In Armenian</p>
+</a><a class="card " href="bible-cover.html">
+<div class="pic"><img src="../img/bible.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<h3>Bible cover</h3>
+<p>With an Orthodox cross</p>
+</a><a class="card " href="opera-bag.html">
+<div class="pic"><img src="../../img/opera-bag.webp" width="1084" height="1230" alt="" loading="lazy"></div>
+<h3>Yerevan Opera House bag</h3>
+<p>Embossed leather</p>
+</a></div>
+<div class="end"></div>
+</section>
+</main>
+<footer class="foot">
+<p>Gyumri Leather Studio. Gyumri, Armenia</p>
+<ul><li><a href="collection.html">Collection</a></li><li><a href="index.html#studio">The studio</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Instagram</a></li></ul>
+</footer>
+</body>
+</html>

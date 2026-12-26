@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Last Supper | Gyumri Leather Studio</title>
+<meta name="description" content="The Last Supper. After Leonardo da Vinci. Handmade in Gyumri, Armenia.">
+<meta property="og:title" content="The Last Supper | Gyumri Leather Studio">
+<meta property="og:description" content="The Last Supper. After Leonardo da Vinci. Handmade in Gyumri, Armenia.">
+<meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
+<link rel="icon" href="../../img/icon.png">
+<link rel="preload" href="../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="name" href="index.html"><img src="../../img/logo-mark.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
+<nav aria-label="Main menu"><ul><li><a href="collection.html">Collection</a></li><li><a href="index.html#studio">The studio</a></li></ul></nav>
+<a class="write" href="https://www.instagram.com/gyumri_leather__studio">Message us</a>
+</header>
+<main id="main">
+<article class="item">
+<div class="shots" role="group" aria-label="Photos: The Last Supper">
+<div class="reel" tabindex="0" style="--r: 1200/925"><img src="../img/last-supper.webp" width="632" height="358" alt="The Last Supper, embossed leather relief, close-up" fetchpriority="high"><img src="../../img/last-supper-tray.webp" width="866" height="586" alt="The Last Supper in embossed leather, in a wooden frame, in its open box"><img src="../../img/last-supper-light.webp" width="1160" height="625" alt="The Last Supper seen at an angle, showing the relief of the figures"><img src="../img/box-closed.webp" width="1200" height="925" alt="The closed blue box with the studio logo"></div>
+<div class="turn"><button class="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<p class="num" aria-live="polite"><b>1</b> / 4</p>
+<button class="fwd" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+</div><script>
+
+(function () {
+  var box = document.querySelector('.shots'), reel = box.querySelector('.reel'), num = box.querySelector('.num b');
+  var n = reel.children.length, now = 0, timer;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function show(i) { now = (i + n) % n; num.textContent = now + 1; }
+  function go(step) {
+    show(now + step);
+    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+  }
+  box.querySelector('.prev').onclick = function () { go(-1); };
+  box.querySelector('.fwd').onclick = function () { go(1); };
+  reel.addEventListener('keydown', function (e) {
+    var step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (step) { e.preventDefault(); go(step); }
+  });
+  reel.addEventListener('scroll', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { show(Math.round(reel.scrollLeft / reel.clientWidth)); }, 120);
+  });
+  box.classList.add('on');
+})();
+</script>
+<div class="about">
+<h1>The Last Supper</h1>
+<p class="sub">After Leonardo da Vinci</p>
+<p class="txt">Four leather ties hold the relief inside a wooden frame, so it never touches the wood. The piece comes in a blue box with two doors and a gold-colored lining.</p>
+<a class="btn" href="https://www.instagram.com/gyumri_leather__studio">Ask about this piece</a>
+<dl><div><dt>Technique</dt><dd>Embossed leather</dd></div><div><dt>Materials</dt><dd>Leather, wood</dd></div><div><dt>Packaging</dt><dd>Blue box with two doors</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl>
+</div>
+</article>
+<section class="next" aria-labelledby="next">
+<h2 id="next">More from the collection</h2>
+<div class="grid"><a class="card " href="prayer.html">
+<div class="pic"><img src="../img/prayer.webp" width="1279" height="1600" alt="" loading="lazy"></div>
+<h3>The Lord’s Prayer</h3>
+<p>In Armenian</p>
+</a><a class="card tall" href="matrona.html">
+<div class="pic"><img class="small" src="../img/matrona-detail.webp" width="513" height="626" alt="" loading="lazy"></div>
+<h3>Saint Matrona of Moscow</h3>
+<p>Icon</p>
+</a><a class="card " href="bible-cover.html">
+<div class="pic"><img src="../img/bible.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<h3>Bible cover</h3>
+<p>With an Orthodox cross</p>
+</a></div>
+<div class="end"></div>
+</section>
+</main>
+<footer class="foot">
+<p>Gyumri Leather Studio. Gyumri, Armenia</p>
+<ul><li><a href="collection.html">Collection</a></li><li><a href="index.html#studio">The studio</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Instagram</a></li></ul>
+</footer>
+</body>
+</html>
