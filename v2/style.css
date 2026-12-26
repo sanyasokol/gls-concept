@@ -74,7 +74,7 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .card { grid-column: span 4; display: flex; flex-direction: column; text-decoration: none; }
 .card.wide { grid-column: span 8; }
 .card.half { grid-column: span 6; }
-.all .card:not(.wide, .tall, .half) { grid-column: span 3; }  /* в собрании второй ряд из четырёх */
+.all .card:not(.wide, .tall, .half) { grid-column: span 3; }  /* в каталоге второй ряд из четырёх */
 .pic { position: relative; overflow: hidden; background: var(--sand); aspect-ratio: 4 / 5; }
 .card.half .pic { aspect-ratio: 2; }
 .card.wide .pic { flex: 1; aspect-ratio: auto; min-height: 0; }
@@ -123,7 +123,7 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .foot p { padding-block: 6px; }
 .foot a:hover { text-decoration: underline; text-underline-offset: .4em; }
 
-/* Собрание */
+/* Каталог */
 .head { padding: clamp(48px, 6vw, 92px) var(--edge) clamp(36px, 4vw, 60px); text-align: center; }
 .end { height: var(--space); }
 
