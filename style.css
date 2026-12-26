@@ -1,0 +1,321 @@
+/* Gyumri Leather Studio: прототип облика. Один файл стилей на все страницы. */
+
+@font-face { font-family: Newsreader; src: url(fonts/newsreader.woff2) format("woff2"); font-weight: 300 500; font-style: normal; font-display: swap; }
+@font-face { font-family: Newsreader; src: url(fonts/newsreader-italic.woff2) format("woff2"); font-weight: 300 500; font-style: italic; font-display: swap; }
+@font-face { font-family: Commissioner; src: url(fonts/commissioner.woff2) format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+
+:root {
+  /* Цвета сняты с фотографий работ */
+  --blue: #25457b;       /* синяя ткань коробки */
+  --blue-deep: #1b3460;  /* она же в тени */
+  --gold: #e9d27f;       /* золотая накладка на свету */
+  --gold-line: #b4a550;  /* золотая бумага внутри коробки */
+  --bronze: #784824;     /* бронза логотипа */
+  --hall: #222121;       /* тёмный фон снимка */
+  --wall: #f2f1ed;       /* стена: светлый нейтральный */
+  --ink: #1f1d1b;
+  --ink-soft: #5b5650;
+  --line: #d3cfc6;
+  --paper: #f4f2ec;      /* светлый текст на тёмном */
+
+  --serif: Newsreader, Georgia, "Times New Roman", serif;
+  --sans: Commissioner, "Segoe UI", Arial, sans-serif;
+
+  --edge: clamp(20px, 5vw, 84px);
+  --space: clamp(72px, 9vw, 136px);
+
+  /* Отступы одной шкалой: подпись под снимком 16, абзац и табличка 24, кнопка 32, заголовок раздела --head, между работами 64 */
+  --head: clamp(32px, 3.4vw, 48px);
+  /* Сетка на компьютере: 12 колонок. Текст рядом с заголовком начинается с 6-й, половины - с 7-й, узкая правая часть - с 8-й */
+  --gut: clamp(20px, 2.8vw, 44px);
+  --cols: repeat(12, minmax(0, 1fr));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, dl, dd, figure, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; letter-spacing: -.006em; text-wrap: balance; }
+h1 { font-size: clamp(2.125rem, 3.8vw, 3.625rem); }
+h2 { font-size: clamp(1.625rem, 2.2vw, 2.125rem); line-height: 1.2; }
+h3 { font-size: 1.3125rem; line-height: 1.25; letter-spacing: 0; }
+.lead { font-size: 1.1875rem; line-height: 1.55; text-wrap: pretty; }
+.wrap { max-width: 1680px; margin-inline: auto; padding-inline: var(--edge); }
+.section { padding-block: var(--space); }
+.section + .section { padding-top: 0; }
+.head { margin-bottom: var(--head); }
+
+.skip { position: absolute; left: -999px; z-index: 9; padding: 10px 16px; background: var(--wall); color: var(--ink); }
+.skip:focus { left: 10px; top: 10px; }
+
+/* Пометка: факт ждёт ответа мастера */
+.ask { background: none; color: var(--bronze); font: 500 .9375rem/1.4 var(--sans); white-space: nowrap; }
+.dark .ask, .blue .ask { color: var(--gold); }
+
+/* Ссылка-действие */
+.go { display: inline-block; padding: 15px 28px 16px; border: 1px solid currentColor; font-size: 1rem; line-height: 1.3; text-decoration: none; transition: background-color .3s, color .3s; }
+.go:hover { background: var(--ink); color: var(--wall); border-color: var(--ink); }
+.dark .go:hover, .blue .go:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+/* Шапка */
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 40px; padding-block: 18px 14px; }
+.name { display: inline-flex; align-items: center; gap: 13px; font: 400 1.375rem/1.2 var(--serif); text-decoration: none; letter-spacing: -.005em; }
+/* Логотип мастера: в шапке монограмма, целиком в подвале */
+.mark { width: auto; height: 44px; }
+.emblem { width: 168px; margin-bottom: 16px; }
+.top ul { display: flex; flex-wrap: wrap; column-gap: clamp(20px, 2.6vw, 40px); }
+.top li a { display: inline-block; padding-block: 10px; font-size: .9688rem; text-decoration: none; }
+.top li a:hover, .top [aria-current] { text-decoration: underline; }
+
+/* Подпись работы, как на выставке */
+.label { font-size: .9375rem; line-height: 1.5; max-width: 23rem; }
+.label h3, .label .title { font: 400 1.3125rem/1.25 var(--serif); margin-bottom: 6px; }
+.label p + p { margin-top: 0; }
+.label a { display: inline-block; margin-top: 10px; padding-block: 4px; }
+.label h3 a { display: inline; margin: 0; }
+
+/* Первый экран А: тёмный зал */
+.dark { background: var(--hall); color: var(--paper); }
+.top.over { position: absolute; inset: 0 0 auto; z-index: 2; color: var(--paper); }
+.hall { position: relative; overflow: clip; padding-top: 104px; }
+.hall-grid { display: grid; gap: 32px; padding-bottom: 72px; }
+.hall-piece { position: relative; width: min(56vw, 250px); margin: 24px auto 0; }
+.hall-piece img { width: 100%; }
+.hall-piece .raking {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: radial-gradient(circle at 62% 22%, rgb(255 244 214 / .6) 0, rgb(255 236 196 / .15) 38%, rgb(0 0 0 / .3) 80%);
+  -webkit-mask: url(img/lords-prayer-cut.webp) 0 0 / 100% 100%; mask: url(img/lords-prayer-cut.webp) 0 0 / 100% 100%;
+}
+.hall-text h1 { max-width: 12em; }
+.from { margin-top: 16px; font-size: 1.125rem; }
+.hall-text .go { margin-top: 32px; }
+
+/* Коробка раскрывается двумя створками: первый экран */
+.box-hero { overflow: clip; }
+.box {
+  --w: 100vw; --h: calc(var(--w) * .6767);
+  position: relative; width: var(--w); height: var(--h); margin: 8px auto 0; perspective: calc(var(--w) * 2.6);
+}
+.box-tray { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.leaf { position: absolute; top: 0; width: 50%; height: 100%; transform-style: preserve-3d; }
+.leaf > img { width: 100%; height: 100%; }
+.leaf-l { left: 0; transform-origin: 0 50%; transform: rotateY(-180deg); }
+.leaf-r { right: 0; transform-origin: 100% 50%; transform: rotateY(180deg); }
+.leaf .plate { position: absolute; left: 72.3%; top: 29.5%; width: 55.4%; height: 41%; max-width: none; transform: translateZ(2px); backface-visibility: hidden; box-shadow: 0 3px 5px rgb(10 20 45 / .5); }
+.box-hero .words { display: grid; gap: 32px; padding-top: 40px; }
+.box-hero h1 { max-width: 15em; }
+.box-hero .go { justify-self: start; }
+@media (prefers-reduced-motion: no-preference) {
+  /* ровный ход без рывка в середине; скрипт под коробкой держит её закрытой, пока грузятся снимки */
+  .leaf { will-change: transform; }
+  .leaf-l { animation: open-l 4.4s cubic-bezier(.4, 0, .5, 1) 1.1s both; }
+  .leaf-r { animation: open-r 4.4s cubic-bezier(.4, 0, .5, 1) 1.4s both; }
+  .box.wait .leaf, .box.wait .leaf > img { animation-play-state: paused; }
+  /* тень на картинках, а не на створке: filter на створке ломает preserve-3d */
+  .leaf > img { animation: shade 4.4s 1.1s both; }
+  .leaf-r > img { animation-delay: 1.4s; }
+}
+@keyframes open-l { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+@keyframes open-r { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+@keyframes shade {
+  from { filter: brightness(1); animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  50% { filter: brightness(.6); animation-timing-function: cubic-bezier(.3, .4, .5, 1); }
+  to { filter: brightness(1); }
+}
+
+/* Первый экран: светлая стена галереи. --u - шаг развески, ширина каждой работы задана в этих шагах */
+.wall {
+  --u: clamp(8px, min(2.75vw, (100svh - 400px) / 34), 13px); --floor: calc(var(--u) * 3.4);
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); scrollbar-width: none;
+  background:
+    linear-gradient(#0000 calc(100% - var(--floor) - 1px), #c4beb3 0 calc(100% - var(--floor)), #dcd8cf 0, var(--wall)) no-repeat,
+    linear-gradient(var(--wall), #e9e6df 26%, #e4e1da);
+}
+.wall::-webkit-scrollbar { display: none; }
+/* мышью на средней ширине стену не пролистать без полосы */
+@media (hover: hover) and (pointer: fine) { .wall { scrollbar-width: thin; scrollbar-color: #b3ab9d #0000; } }
+.wall:focus-visible { outline-offset: -4px; }
+.row { display: flex; width: max-content; min-width: 100%; min-height: calc(var(--u) * 34.4 + 104px); box-sizing: border-box; gap: calc(var(--u) * 6); padding-inline: var(--edge); }
+.hung { position: relative; flex: none; width: calc(var(--w) * var(--u)); margin-block: calc(var(--u) * 1.6) calc(var(--floor) + 8px); scroll-snap-align: start; }
+/* работы висят по общей средней линии, таблички - на одной высоте */
+.piece { height: calc(var(--u) * 28.8); display: grid; align-items: center; }
+.hung img { position: relative; width: 100%; max-height: calc(var(--u) * 28.8); object-fit: contain; filter: drop-shadow(0 1px 1px rgb(40 30 20 / .45)) drop-shadow(2px 5px 4px rgb(40 30 20 / .3)); }
+.piece { position: relative; }
+.hung figcaption { margin-top: 16px; min-width: 0; width: max(100%, 11rem); margin-right: -9rem; font-size: .875rem; line-height: 1.45; color: var(--ink-soft); }
+.hung .title { font: 400 1.0625rem/1.25 var(--serif); color: var(--ink); margin-bottom: 3px; }
+/* сумка стоит на тумбе, подпись - на самой тумбе */
+.hung.stand { z-index: 0; align-self: end; margin: 0 calc(var(--u) * 1.5) calc(var(--floor) * .5) calc(var(--u) * 1.5 + 18px); }
+.stand .piece { height: auto; }
+.hung.stand figcaption { position: relative; z-index: -1; box-sizing: border-box; width: calc(100% + var(--u) * 3); min-height: calc(var(--u) * 9 + 58px); margin: -4px calc(var(--u) * -1.5) 0; padding: 22px calc(var(--u) * 1.5) 14px; background: linear-gradient(rgb(60 45 30 / .22), #0000 9px), linear-gradient(90deg, #f8f6f1, #efece5); box-shadow: 0 10px 14px -4px rgb(40 30 20 / .35); }
+.hung.stand img { max-height: calc(var(--u) * 24); object-position: bottom; filter: drop-shadow(0 2px 2px rgb(40 30 20 / .4)); }
+.wall-hero .words { display: grid; gap: 32px; padding-top: 40px; }
+.wall-hero h1 { max-width: 15em; }
+.wall-hero .go { justify-self: start; }
+@media (min-width: 1100px) {
+  /* шаг такой, чтобы вся развеска помещалась по ширине; --sum - сумма ширин работ */
+  .wall { --u: clamp(6px, min((min(100vw, 1680px) - 2 * var(--edge) - 20px) / (var(--sum) + 12), max(9px, (100svh - 454px) / 34)), 17px); overflow: hidden; }
+  .row { box-sizing: border-box; width: 100%; min-width: 0; max-width: 1680px; margin-inline: auto; justify-content: space-between; gap: 0; }
+  .hung.stand { margin-left: calc(var(--u) * 1.5); }
+  .wall-hero .words { grid-template-columns: minmax(0, 1fr) auto; column-gap: 60px; align-items: end; }
+}
+
+/* Коробка ниже на странице: открывается, когда до неё долистали */
+.box-room { overflow: clip; }
+.box-room .story { padding-top: clamp(40px, 5vw, 72px); }
+
+/* Вступление */
+.intro .lead { max-width: 26em; font: 400 clamp(1.3125rem, 1.75vw, 1.625rem)/1.45 var(--serif); }
+
+/* Развеска на главной */
+.hang { display: grid; gap: 64px; padding-top: var(--head); }
+.hang figure, .room figure { display: grid; gap: 24px; align-content: start; }
+
+/* Крупно */
+.close { display: grid; gap: 48px; }
+.close figure { display: grid; gap: 16px; align-content: start; }
+.close img { width: 100%; }
+figcaption { font-size: .9375rem; line-height: 1.55; max-width: 34em; text-wrap: pretty; }
+
+/* Коробка */
+.blue { background: var(--blue-deep); color: var(--paper); }
+.pack { display: grid; }
+.pack img { width: 100%; height: 100%; object-fit: cover; }
+.pack .text { padding: 64px var(--edge) 72px; align-self: center; }
+.pack p { margin-top: 24px; max-width: 32em; }
+.pack p.act { margin-top: 32px; }
+
+/* Мастер: место под портрет */
+.maker { display: grid; gap: var(--head); }
+.empty { background: #e6e3dc; }
+.empty > div { min-height: 100%; display: grid; place-content: center; text-align: center; gap: 4px; padding: 20px; font-size: .9375rem; }
+.maker .empty { aspect-ratio: 4 / 5; }
+.pair .empty { aspect-ratio: 3 / 2; }
+.maker .text > * + * { margin-top: 24px; }
+.maker .text > .act { margin-top: 32px; }
+
+/* Факты */
+.facts { border-top: 1px solid var(--line); }
+.facts > div { display: grid; grid-template-columns: minmax(7.5rem, 10rem) 1fr; gap: 6px 24px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--ink-soft); }
+.send { display: grid; gap: var(--head); }
+.send.last { padding-bottom: var(--space); }
+
+/* Подвал */
+.foot { border-top: 1px solid var(--line); padding-block: 48px 56px; font-size: .9375rem; }
+.foot .wrap { display: grid; gap: 32px; }
+.foot a { display: inline-block; padding-block: 10px; }
+.foot ul { margin-block: -10px; }
+
+/* Собрание */
+.page-head { padding-block: clamp(48px, 8vw, 120px) 0; }
+.page-head .lead { margin-top: 24px; max-width: 25em; }
+.rooms-nav { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 24px; }
+.rooms-nav a { display: inline-block; padding-block: 8px; }
+.room { padding-top: var(--space); scroll-margin-top: -40px; }
+.room > h2 { padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: var(--head); }
+.room .works { display: grid; gap: 64px; }
+.last-room { padding-bottom: var(--space); }
+
+/* Страница работы */
+.wide-view img { width: 100%; }
+.wide-view + .work-main { padding-top: clamp(40px, 5vw, 72px); }
+.lit { display: grid; gap: 16px; }
+.small-pair { display: grid; gap: 48px; }
+.small-pair figure { display: grid; gap: 16px; }
+.small-pair img { width: 100%; }
+.work-main { display: grid; gap: 40px; padding-top: 20px; }
+.work-text > * + *, .work-text .lead { margin-top: 24px; }
+.work-text .act { margin-top: 32px; }
+.work-text > .facts { margin-top: 40px; }
+.work-text h1 { font-size: clamp(2.125rem, 3.2vw, 3.125rem); }
+.work-main.side > :first-child img { width: 100%; }
+/* снимки деталей идут сразу за текстом о вещи */
+.story:has(+ .small-pair), .story:has(+ section > .lit) { padding-bottom: var(--head); }
+.pair { display: grid; gap: 24px var(--gut); }
+.story { display: grid; gap: 24px; }
+.story .body { max-width: 35em; display: grid; gap: 1.1em; }
+
+/* между телефоном и планшетом высокие вещи и мелкие снимки не растягиваются на всю ширину */
+@media (max-width: 639px) {
+  .hang .tall img, .room .one-tall img, .small-pair img { max-width: min(100%, 400px); }
+}
+
+@media (min-width: 640px) {
+  .top { flex-wrap: nowrap; column-gap: 24px; white-space: nowrap; }
+  .top ul { flex-wrap: nowrap; column-gap: clamp(16px, 2.6vw, 40px); }
+  .works.two, .pair, .hang, .close, .maker, .send, .story, .small-pair, .foot .wrap { grid-template-columns: var(--cols); column-gap: var(--gut); }
+  /* снимок и подпись - две общие строки: снимки стоят на одной линии, подписи начинаются на одной высоте */
+  .works.two, .hang, .close, .small-pair { row-gap: 0; }
+  .works.two > figure, .hang > figure, .close > figure, .small-pair > figure { grid-row: span 2; grid-template-rows: subgrid; }
+  .works.two > figure > :first-child, .hang > figure > :first-child, .close > figure > :first-child, .small-pair > figure > :first-child { align-self: end; }
+  .works.two > :nth-child(odd), .pair > :nth-child(odd) { grid-column: 1 / 7; }
+  .works.two > :nth-child(even), .pair > :nth-child(even) { grid-column: 7 / 13; }
+  .hang .tall { grid-column: 1 / 5; }
+  .hang .wide { grid-column: 6 / 13; }
+  .hang .bag { grid-column: 1 / 7; }
+  .hang .purse { grid-column: 8 / 13; }
+  .hang .bag, .hang .purse { margin-top: clamp(80px, 10vw, 150px); }
+  .close > :first-child { grid-column: 1 / 8; }
+  .close > :last-child { grid-column: 8 / 13; }
+  .maker > :first-child, .send > :first-child, .story > :first-child { grid-column: 1 / 6; }
+  .maker > :last-child, .send > :last-child, .story > :last-child { grid-column: 6 / 13; }
+  .maker { align-items: center; }
+  .story { align-items: baseline; }
+  .small-pair > :first-child { grid-column: 1 / 7; }
+  .small-pair > :last-child { grid-column: 7 / 13; }
+  .room figure.one { grid-template-columns: var(--cols); gap: var(--gut); align-items: end; }
+  .room figure.one > :first-child { grid-column: 1 / 9; }
+  .room figure.one > .label { grid-column: 9 / 13; }
+  .room figure.one-tall > :first-child { grid-column: 1 / 5; }
+  .room figure.one-tall > .label { grid-column: 5 / 9; }
+  .room figure.one img { width: 100%; }
+  .hall-grid { grid-template-columns: var(--cols); column-gap: var(--gut); }
+  .hall-piece { grid-column: 8 / 13; grid-row: 1 / 3; align-self: end; width: 100%; margin: 0; }
+  .hall-text { grid-column: 1 / 8; grid-row: 1; align-self: center; }
+  .hall-grid .label { grid-column: 1 / 8; grid-row: 2; align-self: end; }
+  .foot a { padding-block: 5px; }
+  .foot ul { margin-block: -5px; }
+  .foot .wrap > :nth-child(1) { grid-column: 1 / 6; }
+  .foot .wrap > :nth-child(2) { grid-column: 6 / 8; }
+  .foot .wrap > :nth-child(3) { grid-column: 8 / 13; }
+}
+
+@media (min-width: 900px) {
+  .lit { grid-template-columns: var(--cols); column-gap: var(--gut); align-items: end; }
+  .lit > img { grid-column: 1 / 11; width: 100%; }
+  .lit > figcaption { grid-column: 11 / 13; }
+  .lit > img:only-child { grid-column: 6 / 13; }
+  /* пара мелких снимков занимает ту же ширину, что таблицы под ней: с 6-й колонки до правого края */
+  .small-pair { grid-template-columns: minmax(0, 1fr) repeat(2, calc((100% + var(--gut)) * 7 / 24 - var(--gut))); }
+  .small-pair > :first-child { grid-column: 2; }
+  .small-pair > :last-child { grid-column: 3; }
+  .top { padding-block: 20px 18px; }
+  .name { font-size: 1.5rem; gap: 16px; }
+  .mark { height: 54px; }
+  .hall { padding-top: 90px; }
+  .hall-grid { padding-bottom: 110px; }
+  /* первый экран занят целиком; на высоких экранах табличка не уезжает далеко вниз */
+  .hall-text { min-height: min(100svh - 350px, 640px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+  .hall-grid .label { grid-column: 5 / 8; margin-right: calc(var(--gut) * -.5); }
+  .box { --w: max(50vw, min(58vw, calc((100svh - 390px) * 1.478))); }
+  .box-hero .words { grid-template-columns: minmax(0, 1fr) auto; column-gap: 60px; align-items: end; }
+  .box-hero .label { grid-column: 1 / 3; }
+  /* снимок уходит за левый край, текст стоит на той же сетке, что и остальная страница */
+  .pack { grid-template-columns: minmax(calc(var(--edge) - var(--gut)), 1fr) repeat(12, minmax(0, calc((1680px - 2 * var(--edge) - 11 * var(--gut)) / 12))) minmax(calc(var(--edge) - var(--gut)), 1fr); column-gap: var(--gut); }
+  .pack > img { grid-column: 1 / 8; }
+  .pack .text { grid-column: 9 / 14; padding-inline: 0; }
+  .work-main.side { grid-template-columns: var(--cols); gap: var(--gut); align-items: start; padding-top: clamp(40px, 5vw, 72px); }
+  .work-main.side > :first-child, .work-main.under .work-text > :first-child { grid-column: 1 / 8; }
+  .work-main.side > :last-child, .work-main.under .work-text > :last-child { grid-column: 8 / 13; }
+  .work-main.under .work-text { display: grid; grid-template-columns: var(--cols); column-gap: var(--gut); }
+  .work-main.under .work-text > * { margin: 0; }
+}
+
+/* самые узкие телефоны: меню остаётся в одну строку */
+@media (max-width: 350px) { .top ul { column-gap: 12px; } .top li a { font-size: .8125rem; } }

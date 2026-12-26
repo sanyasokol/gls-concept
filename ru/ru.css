@@ -1,0 +1,5 @@
+/* Русские страницы для показа заказчику. Всё оформление - в ../style.css; здесь только то, что меняет кириллица. */
+
+/* В Newsreader нет кириллицы, поэтому заголовки набраны близкой по рисунку Source Serif 4 */
+@font-face { font-family: "Source Serif Cyrillic"; src: url(../fonts/source-serif-cyrillic.woff2) format("woff2"); font-weight: 300 500; font-style: normal; font-display: swap; }
+:root { --serif: "Source Serif Cyrillic", Georgia, "Times New Roman", serif; }
