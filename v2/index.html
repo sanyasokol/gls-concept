@@ -70,13 +70,36 @@
 </div>
 <p class="more"><a class="link" href="collection.html">Все работы</a></p>
 </section>
-<section class="blue box">
+<section class="blue pack">
+<div class="box">
+<img src="../img/last-supper-tray.webp" width="866" height="586" alt="«Тайная вечеря» в деревянной раме лежит в открытой синей коробке с золотистой подложкой" loading="lazy">
+<div class="leaf leaf-r"><img src="../img/box-door-right.webp" width="433" height="586" alt="" loading="lazy"></div>
+<div class="leaf leaf-l"><img src="../img/box-door-left.webp" width="433" height="586" alt="" loading="lazy"><img class="plate" src="../img/box-logo.webp" width="720" height="720" alt="" loading="lazy"></div>
+</div>
+<script>
+// Коробка раскрывается, когда до неё долистали; ушла с экрана целиком - закрывается, чтобы раскрыться снова
+(function (box) {
+  if (!window.IntersectionObserver) return;
+  box.classList.add('shut');
+  var pics = [].slice.call(box.querySelectorAll('img')), seen = false;
+  var open = function () { if (seen) box.classList.remove('shut'); };
+  new IntersectionObserver(function (list) {
+    var now = list[list.length - 1];
+    if (!now.isIntersecting) { seen = false; box.classList.add('shut'); }
+    else if (now.intersectionRatio >= .6 && !seen) {
+      seen = true;
+      pics.forEach(function (i) { i.loading = 'eager'; });
+      Promise.all(pics.map(function (i) { return i.decode().catch(function () {}); })).then(open);
+      setTimeout(open, 4000);  // снимки грузятся дольше - не ждём
+    }
+  }, { threshold: [0, .6] }).observe(box);
+})(document.currentScript.previousElementSibling);
+</script>
 <div class="text">
 <h2>Синяя коробка с золотом</h2>
 <p>«Тайная вечеря» в деревянной раме лежит в синей коробке. Две створки открываются в стороны, внутри золотистая подложка.</p>
 <a class="btn" href="last-supper.html">Смотреть «Тайную вечерю»</a>
 </div>
-<img src="../img/box-closed.webp" width="1200" height="1180" alt="Закрытая синяя коробка с золотой накладкой" loading="lazy">
 </section>
 <section class="near" aria-label="Работы крупно">
 <figure><img src="../img/lords-prayer-detail.webp" width="780" height="700" alt="Верх работы «Отче наш»: орнамент, медальоны, швы" loading="lazy"><figcaption>«Отче наш», верхняя часть. Углы рамы сшиты крест-накрест.</figcaption></figure>

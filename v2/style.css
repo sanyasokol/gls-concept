@@ -83,9 +83,25 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 
 /* Синяя коробка */
 .blue { background: var(--blue); color: #f6f1e6; }
-.box { display: grid; grid-template-columns: 5fr 7fr; align-items: center; }
-.box .text { padding: clamp(48px, 6vw, 104px) var(--edge); }
-.box .text p { margin: 22px 0 34px; max-width: 27em; font-size: 1.125rem; color: #d5dbe8; }
+.pack { padding: clamp(48px, 5vw, 80px) 0 clamp(56px, 6vw, 96px); overflow: clip; background: #11203b; text-align: center; }
+.pack .text { padding: clamp(36px, 4vw, 56px) var(--edge) 0; }
+.pack .text p { max-width: 35em; margin: 20px auto 32px; font-size: 1.125rem; color: #d5dbe8; text-wrap: pretty; }
+/* Раскрытая коробка вдвое шире закрытой. 866px - ширина снимка, крупнее он мылится */
+.box { --w: min(866px, 47vw, max(38vw, (100svh - 400px) * 1.478)); position: relative; width: var(--w); aspect-ratio: 866 / 586; margin: 0 auto; perspective: calc(var(--w) * 2.6); }
+.leaf { position: absolute; top: 0; width: calc(50% + 1px); /* 1px нахлёста, иначе на стыке просвечивает */ height: 100%; transform-style: preserve-3d; }
+.leaf > img { height: 100%; }
+.leaf-l { left: 0; transform-origin: 0 50%; transform: rotateY(-180deg); }
+.leaf-r { right: 0; transform-origin: 100% 50%; transform: rotateY(180deg); }
+.leaf .plate { position: absolute; left: 72.3%; top: 29.5%; width: 55.4%; height: 41%; transform: translateZ(2px); backface-visibility: hidden; box-shadow: 0 3px 5px rgb(10 20 45 / .5); }
+@media (prefers-reduced-motion: no-preference) {
+  .leaf { transition: transform 3.6s cubic-bezier(.4, 0, .5, 1) .6s; }
+  .leaf-r { transition-delay: .9s; }
+  .shut .leaf { transform: rotateY(0); transition: none; }
+  /* тень на картинках, а не на створке: filter на створке ломает preserve-3d */
+  .box:not(.shut) .leaf > img { animation: shade 3.6s .6s both; }
+  .box:not(.shut) .leaf-r > img { animation-delay: .9s; }
+}
+@keyframes shade { 50% { filter: brightness(.6); } }
 
 /* Крупно */
 .near { display: grid; grid-template-columns: 2fr 1fr; align-items: end; gap: var(--gap); padding: var(--space) var(--edge); }
@@ -122,7 +138,7 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .next h2 { text-align: center; margin-bottom: clamp(32px, 4vw, 56px); }
 
 @media (max-width: 1000px) {
-  .item, .box { grid-template-columns: 1fr; }
+  .item { grid-template-columns: 1fr; }
   .about { position: static; order: 1; }
   .shots { display: contents; }
   .shots img + img { order: 2; margin-bottom: var(--gap); }
@@ -142,6 +158,6 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
   .card.wide .pic { flex: none; aspect-ratio: 866 / 586; }
   .card :is(h2, h3) { font-size: 1.125rem; margin-top: 12px; }
   .near { grid-template-columns: 1fr; row-gap: 28px; }
-  .box > img { order: -1; }
+  .box { --w: calc(100vw - 2 * var(--edge)); }
 }
-@media (prefers-reduced-motion: reduce) { img { transition: none !important; transform: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hero img { transition: none; } }
