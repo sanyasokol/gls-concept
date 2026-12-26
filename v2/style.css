@@ -127,9 +127,20 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 
 /* Страница работы: снимки слева, текст стоит справа */
 .item { display: grid; grid-template-columns: 7fr 5fr; align-items: start; }
-.shots { display: grid; gap: var(--gap); }
+.shots { position: relative; min-width: 0; }
 .shots img { background: var(--sand); }
-.shots .small { width: min(100%, 570px); margin: var(--gap) auto; }  /* снимок мелкий, не растягиваем */
+.reel { display: flex; width: 100%; aspect-ratio: var(--r); max-height: calc(100svh - 137px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--sand); }
+.reel::-webkit-scrollbar { display: none; }
+.reel:focus-visible { outline-offset: -4px; }
+.reel img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; scroll-snap-align: start; scroll-snap-stop: always; }
+.reel .small:not(:first-child) { object-fit: scale-down; }  /* снимок мелкий, не растягиваем */
+.turn { display: none; justify-content: center; align-items: center; gap: 12px; height: 64px; }
+.on .turn { display: flex; }
+.turn button { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); cursor: pointer; }
+.prev svg { transform: scaleX(-1); }
+.num { min-width: 3.5em; text-align: center; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .turn button:hover { background: var(--ink); color: var(--page); } }
+.num b { font-weight: 400; }
 .about { position: sticky; top: 73px; padding: clamp(32px, 5vw, 84px) clamp(24px, 5vw, 88px); }
 .about h1 { font-size: clamp(2rem, 3vw, 3rem); }
 .about .sub { margin-top: 12px; color: var(--soft); font-size: 1.0625rem; }
@@ -144,9 +155,7 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 @media (max-width: 1000px) {
   .all .card:not(.wide, .tall, .half) { grid-column: span 6; }
   .item { grid-template-columns: 1fr; }
-  .about { position: static; order: 1; }
-  .shots { display: contents; }
-  .shots img + img { order: 2; margin-bottom: var(--gap); }
+  .about { position: static; }
   .hero { grid-template-columns: 1fr; height: auto; min-height: 0; max-height: none; }
   .hero .view { grid-area: auto; height: auto; aspect-ratio: 1; -webkit-mask: none; mask: none; }
   .hero .words { grid-area: auto; padding: 32px var(--edge) 56px; }

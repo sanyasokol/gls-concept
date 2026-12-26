@@ -22,7 +22,35 @@
 </header>
 <main id="main">
 <article class="item">
-<div class="shots"><img src="img/bag.webp" width="1040" height="1300" alt="Коричневая сумка из гладкой кожи с прошитыми ручками" fetchpriority="high"><img src="../img/plain-bag-top.webp" width="950" height="1120" alt="Сумка сверху: молния и внутренняя часть" loading="lazy"></div>
+<div class="shots" role="group" aria-label="Снимки: Сумка из гладкой кожи">
+<div class="reel" tabindex="0" style="--r: 1040/1300"><img src="img/bag.webp" width="1040" height="1300" alt="Коричневая сумка из гладкой кожи с прошитыми ручками" fetchpriority="high"><img src="../img/plain-bag-top.webp" width="950" height="1120" alt="Сумка сверху: молния и внутренняя часть"></div>
+<div class="turn"><button class="prev" type="button" aria-label="Предыдущий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<p class="num" aria-live="polite"><b>1</b> / 2</p>
+<button class="fwd" type="button" aria-label="Следующий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+</div><script>
+// Листалка: пальцем работает сама, скрипт добавляет стрелки и счётчик
+(function () {
+  var box = document.querySelector('.shots'), reel = box.querySelector('.reel'), num = box.querySelector('.num b');
+  var n = reel.children.length, now = 0, timer;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function show(i) { now = (i + n) % n; num.textContent = now + 1; }
+  function go(step) {
+    show(now + step);
+    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+  }
+  box.querySelector('.prev').onclick = function () { go(-1); };
+  box.querySelector('.fwd').onclick = function () { go(1); };
+  reel.addEventListener('keydown', function (e) {
+    var step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (step) { e.preventDefault(); go(step); }
+  });
+  reel.addEventListener('scroll', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { show(Math.round(reel.scrollLeft / reel.clientWidth)); }, 120);
+  });
+  box.classList.add('on');
+})();
+</script>
 <div class="about">
 <h1>Сумка из гладкой кожи</h1>
 <p class="sub">Коричневая, на молнии</p>
