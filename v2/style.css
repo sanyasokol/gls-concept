@@ -32,8 +32,10 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .top { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px var(--edge); background: var(--page); border-bottom: 1px solid var(--line); }
 .top ul { display: flex; gap: clamp(20px, 2.4vw, 36px); }
 .top a { text-decoration: none; font-size: .9375rem; padding-block: 10px; }
-.top li a:hover, .top .write:hover, .top [aria-current] { text-decoration: underline; text-underline-offset: .5em; }
-.top .write { justify-self: end; }
+.top li a:hover, .top .side a:hover, .top [aria-current] { text-decoration: underline; text-underline-offset: .5em; }
+.top .side { justify-self: end; display: flex; align-items: center; gap: clamp(20px, 2.4vw, 36px); }
+.top .lang { display: flex; gap: 12px; margin: 0; font-size: .9375rem; }
+.top .lang a { padding: 10px 6px; margin: -10px -6px; }
 .top nav { grid-area: 1 / 1; }
 .top .name { grid-area: 1 / 2; display: flex; align-items: center; gap: 14px; padding: 0; font: 400 1.5rem/1 "GLS Serif", Georgia, serif; white-space: nowrap; }
 .name img { width: auto; height: 44px; }
@@ -164,6 +166,11 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
   .top { grid-template-columns: 1fr auto; padding-block: 10px 4px; }
   .top .name { grid-area: 1 / 1 / 2 / -1; justify-self: center; font-size: 1.3125rem; }
   .top nav { grid-area: 2 / 1; }
+  .top .side { grid-area: 2 / 2; }
+  /* на телефоне в строке с названием - только второй язык */
+  .top .lang { position: absolute; top: 5px; right: var(--edge); }
+  .top .lang span { display: none; }
+  .top .lang a { padding: 12px; margin: 0 -12px 0 0; }
   .name img { height: 36px; }
   .hero .view { aspect-ratio: 4 / 5; }
   .next .card:nth-child(3) { display: none; }  /* в два столбца третья осталась бы одна */
@@ -175,4 +182,5 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
   .box { --h: calc((100vw - 2 * var(--edge)) / 1.478); }
   .box.tall { --h: 84vw; }
 }
+@media (max-width: 370px) { .top .name { justify-self: start; } }
 @media (prefers-reduced-motion: reduce) { .hero img { transition: none; } }
