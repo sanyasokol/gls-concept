@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Рыжий складной кошелёк из кожи со светлой строчкой | Gyumri Leather Studio</title>
+<meta name="description" content="Рыжий складной кошелёк. Рыжая кожа и крупная светлая строчка по краю. Внутри карманы для карт слева и карман с клапаном справа. Ручная работа, Гюмри, Армения.">
+<meta property="og:title" content="Рыжий складной кошелёк из кожи со светлой строчкой | Gyumri Leather Studio">
+<meta property="og:description" content="Рыжий складной кошелёк. Рыжая кожа и крупная светлая строчка по краю. Внутри карманы для карт слева и карман с клапаном справа. Ручная работа, Гюмри, Армения.">
+<meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
+<link rel="icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="name" href="index.html"><img src="../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
+<nav aria-label="Главное меню"><ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
+<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a><p class="lang"><span aria-current="true">RU</span> <a href="en/bifold-wallet-tan.html" hreflang="en" aria-label="EN, English version">EN</a></p></div>
+</header>
+<main id="main">
+<article class="item">
+<div class="shots" role="group" aria-label="Снимки: Рыжий складной кошелёк">
+<div class="reel" tabindex="0" style="--r: 737/922"><img src="img/vremenno/bifold-tan.webp" width="711" height="888" alt="Рыжий складной кошелёк со светлой строчкой" fetchpriority="high"><img src="img/vremenno/bifold-tan-open.webp" width="737" height="922" alt="Раскрытый кошелёк: карманы для карт и карман с клапаном"></div>
+<div class="turn"><button class="prev" type="button" aria-label="Предыдущий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<p class="num" aria-live="polite"><b>1</b> / 2</p>
+<button class="fwd" type="button" aria-label="Следующий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+</div><script>
+// Листалка: пальцем работает сама, скрипт добавляет стрелки и счётчик
+(function () {
+  var box = document.querySelector('.shots'), reel = box.querySelector('.reel'), num = box.querySelector('.num b');
+  var n = reel.children.length, now = 0, timer;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function show(i) { now = (i + n) % n; num.textContent = now + 1; }
+  function go(step) {
+    show(now + step);
+    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+  }
+  box.querySelector('.prev').onclick = function () { go(-1); };
+  box.querySelector('.fwd').onclick = function () { go(1); };
+  reel.addEventListener('keydown', function (e) {
+    var step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (step) { e.preventDefault(); go(step); }
+  });
+  reel.addEventListener('scroll', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { show(Math.round(reel.scrollLeft / reel.clientWidth)); }, 120);
+  });
+  box.classList.add('on');
+})();
+</script>
+<div class="about">
+<h1>Рыжий складной кошелёк</h1>
+<p class="sub">Со светлой строчкой</p>
+<p class="txt">Рыжая кожа и крупная светлая строчка по краю. Внутри карманы для карт слева и карман с клапаном справа.</p>
+<a class="btn" href="https://wa.me/37494986573">Спросить об этой работе</a>
+<dl><div><dt>Материал</dt><dd>Кожа</dd></div><div><dt>Цвет</dt><dd>Рыжий</dd></div><div><dt>Где сделано</dt><dd>Гюмри, Армения</dd></div></dl><p class="need"><b>Нужно от мастера, <span>вопросы 2.10, 4.1, 4.3</span></b>Снимок временный, с прежнего сайта. Нужны своё фото, размер и из чего сделана вещь</p>
+</div>
+</article>
+<section class="next" aria-labelledby="next">
+<h2 id="next">Другие работы</h2>
+<div class="grid"><a class="card " href="prayer.html">
+<div class="pic"><img src="img/prayer.webp" width="1279" height="1600" alt="" loading="lazy"></div>
+<h3>Отче наш</h3>
+<p>На армянском языке</p>
+</a><a class="card tall" href="matrona.html">
+<div class="pic"><img class="small" src="img/matrona-detail.webp" width="513" height="626" alt="" loading="lazy"></div>
+<h3>Матрона Московская</h3>
+<p>Икона</p>
+</a><a class="card " href="bible-cover.html">
+<div class="pic"><img src="img/bible.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<h3>Обложка для Библии</h3>
+<p>С православным крестом</p>
+</a></div>
+<div class="end"></div>
+</section>
+</main>
+<footer class="foot">
+<p>Gyumri Leather Studio. Гюмри, Армения</p>
+<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+</footer>
+</body>
+</html>

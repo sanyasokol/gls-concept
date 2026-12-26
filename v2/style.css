@@ -158,7 +158,7 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .need b { display: block; margin-bottom: 4px; color: #75570f; font-weight: 500; font-size: .875rem; }
 .draft { padding: 12px var(--edge); background: var(--sand); font-size: .9375rem; text-align: center; text-wrap: balance; }
 .need span { white-space: nowrap; }
-.need + .need, p + .need { margin-top: 14px; }
+.need + .need, p + .need, dl + .need { margin-top: 14px; }
 .slot { display: flex; align-items: end; border: 1px dashed #a08c62; background: var(--sand); }
 .slot .need { border: 0; }
 
