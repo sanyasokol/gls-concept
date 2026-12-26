@@ -76,9 +76,24 @@
 <div class="leaf leaf-r"><img src="../img/box-door-right.webp" width="433" height="586" alt="" loading="lazy"></div>
 <div class="leaf leaf-l"><img src="../img/box-door-left.webp" width="433" height="586" alt="" loading="lazy"><img class="plate" src="../img/box-logo.webp" width="720" height="720" alt="" loading="lazy"></div>
 </div>
+<div class="text">
+<h2>Подарочная упаковка</h2>
+<p>«Тайная вечеря» в деревянной раме лежит в синей коробке. Две створки открываются в стороны, внутри золотистая подложка.</p>
+<a class="btn" href="last-supper.html">Смотреть «Тайную вечерю»</a>
+</div>
+<div class="box tall">
+<img src="img/matrona-tray.webp" width="957" height="1040" alt="Икона Матроны Московской в золотой раме лежит в открытой синей коробке" loading="lazy">
+<div class="leaf leaf-r"><img src="../img/box-door-right.webp" width="433" height="586" alt="" loading="lazy"></div>
+<div class="leaf leaf-l"><img src="../img/box-door-left.webp" width="433" height="586" alt="" loading="lazy"><img class="plate" src="../img/box-logo.webp" width="720" height="720" alt="" loading="lazy"></div>
+</div>
+<div class="text">
+<h2>Матрона Московская</h2>
+<p>Икона из тиснёной кожи с росписью, в золотой раме с чёрным краем. Она тоже лежит в синей коробке с двумя створками.</p>
+<a class="btn" href="matrona.html">Смотреть икону</a>
+</div>
 <script>
-// Коробка раскрывается, когда до неё долистали; ушла с экрана целиком - закрывается, чтобы раскрыться снова
-(function (box) {
+// Каждая коробка раскрывается, когда до неё долистали; ушла с экрана целиком - закрывается, чтобы раскрыться снова
+document.querySelectorAll('.box').forEach(function (box) {
   if (!window.IntersectionObserver) return;
   box.classList.add('shut');
   var pics = [].slice.call(box.querySelectorAll('img')), seen = false;
@@ -93,13 +108,8 @@
       setTimeout(open, 4000);  // снимки грузятся дольше - не ждём
     }
   }, { threshold: [0, .6] }).observe(box);
-})(document.currentScript.previousElementSibling);
+});
 </script>
-<div class="text">
-<h2>Подарочная упаковка</h2>
-<p>«Тайная вечеря» в деревянной раме лежит в синей коробке. Две створки открываются в стороны, внутри золотистая подложка.</p>
-<a class="btn" href="last-supper.html">Смотреть «Тайную вечерю»</a>
-</div>
 </section>
 <section class="near" aria-label="Работы крупно">
 <figure><img src="../img/lords-prayer-detail.webp" width="780" height="700" alt="Верх работы «Отче наш»: орнамент, медальоны, швы" loading="lazy"><figcaption>«Отче наш», верхняя часть. Углы рамы сшиты крест-накрест.</figcaption></figure>
