@@ -29,7 +29,7 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .skip:focus { left: 10px; top: 10px; z-index: 9; padding: 10px 16px; background: var(--page); }
 
 /* Шапка: логотип по центру */
-.top { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px var(--edge); background: var(--page); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px var(--edge); border-bottom: 1px solid #35312d; }
 .top ul { display: flex; gap: clamp(20px, 2.4vw, 36px); }
 .top a { text-decoration: none; font-size: .9375rem; padding-block: 10px; }
 .top li a:hover, .top .side a:hover, .top [aria-current] { text-decoration: underline; text-underline-offset: .5em; }
@@ -47,9 +47,8 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .link { text-underline-offset: .4em; text-decoration-thickness: 1px; }
 
 /* Первый экран: работа в полумраке, под мышью загорается. .lit - тот же снимок в полном свете */
-.top.dark, .hero { background: var(--night); color: var(--page); }
-.top.dark { border-color: #35312d; }
-:is(.top.dark, .hero) :focus-visible { outline-color: #fff; }
+.top, .hero { background: var(--night); color: var(--page); }
+:is(.top, .hero) :focus-visible { outline-color: #fff; }
 .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 600px; height: calc(100svh - 73px); max-height: min(1000px, 64vw); overflow: hidden; }
 .hero .view { position: relative; grid-area: 1 / 2; height: 100%; min-height: 0;
   -webkit-mask: linear-gradient(90deg, #0000, #000 22% 80%, #0000); mask: linear-gradient(90deg, #0000, #000 22% 80%, #0000); }
