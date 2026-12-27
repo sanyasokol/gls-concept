@@ -175,6 +175,12 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .about dl div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: .9375rem; }
 .about dt { color: var(--soft); }
 .next { padding-top: var(--space); }
+/* четыре места в ряду, широкая карточка занимает два, её снимок той же высоты, что у соседних (4 / 5) */
+.next .grid { grid-auto-flow: dense; }
+.next .card { grid-column: span 3; }
+.next .card:is(.wide, .half) { grid-column: span 6; container-type: inline-size; }
+.next .card:is(.wide, .half) .pic { flex: none; aspect-ratio: auto; height: calc((100cqw - var(--gap)) * .625); }
+.next .half:has(+ .half) .pic, .next .half + .half .pic { aspect-ratio: 2; height: auto; }  /* пара широких в одном ряду */
 .next h2 { text-align: center; margin-bottom: clamp(32px, 4vw, 56px); }
 
 /* Место, которое ждёт сведений: видно, что сюда нужно и какой это вопрос */
@@ -210,6 +216,10 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 
 @media (max-width: 1000px) {
   .all .card:not(.wide, .tall, .half) { grid-column: span 6; }
+  .next .card { grid-column: span 6; }
+  .next .card:is(.wide, .half) { grid-column: 1 / -1; }
+  .next .card.wide .pic { height: auto; aspect-ratio: 866 / 586; }
+  .next .card.half .pic { height: auto; aspect-ratio: 2; }
   .item { grid-template-columns: minmax(0, 1fr); }
   .shots { position: relative; top: 0; margin-right: var(--air); }
   .shots > img { max-height: none; }
@@ -226,7 +236,6 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
   .top .lang { position: absolute; top: 6px; right: var(--edge); }
   .name img { height: 36px; }
   .hero .view { aspect-ratio: 4 / 5; }
-  .next .card:nth-child(3) { display: none; }  /* в два столбца третья осталась бы одна */
   .card { grid-column: span 6; }
   .card.wide, .card.half, .all .card.tall { grid-column: 1 / -1; }
   .card.wide .pic { flex: none; aspect-ratio: 866 / 586; }
