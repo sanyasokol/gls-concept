@@ -138,7 +138,7 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 
 /* Страница работы: снимки слева стоят на месте, длинный текст справа прокручивается */
 .item { --air: clamp(16px, 2vw, 32px); display: grid; grid-template-columns: 7fr 5fr; align-items: start; }
-.shots { position: sticky; top: calc(73px + var(--air)); margin-top: var(--air); min-width: 0; }  /* отступ от шапки остаётся и при прокрутке */
+.shots { position: sticky; top: calc(73px + var(--air)); margin: var(--air) 0 0 var(--air); min-width: 0; }  /* сверху и сбоку поровну; отступ от шапки остаётся и при прокрутке */
 .shots img { background: var(--sand); }
 .shots > img { max-height: calc(100svh - 73px - var(--air)); object-fit: contain; }  /* один снимок: целиком под шапкой, пока закреплён */
 .reel { display: flex; gap: 2px; width: 100%; aspect-ratio: var(--r); max-height: calc(100svh - 137px - var(--air)); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--sand); }
@@ -200,7 +200,7 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 @media (max-width: 1000px) {
   .all .card:not(.wide, .tall, .half) { grid-column: span 6; }
   .item { grid-template-columns: minmax(0, 1fr); }
-  .shots { position: relative; top: 0; }
+  .shots { position: relative; top: 0; margin-right: var(--air); }
   .shots > img { max-height: none; }
   .hero { grid-template-columns: 1fr; height: auto; min-height: 0; max-height: none; }
   .hero .view { grid-area: auto; height: auto; aspect-ratio: 1; -webkit-mask: none; mask: none; }
