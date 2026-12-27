@@ -37,8 +37,15 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .top a { text-decoration: none; font-size: .9375rem; padding-block: 10px; }
 .top li a:hover, .top .side a:hover, .top [aria-current] { text-decoration: underline; text-underline-offset: .5em; }
 .top .side { justify-self: end; display: flex; align-items: center; gap: clamp(20px, 2.4vw, 36px); }
-.top .lang { display: flex; gap: 12px; margin: 0; font-size: .9375rem; }
-.top .lang a { padding: 10px 6px; margin: -10px -6px; }
+/* Язык: земной шар, по щелчку список */
+.lang { position: relative; }
+.lang summary { display: flex; align-items: center; gap: 5px; height: 44px; padding: 0 8px; margin-right: -8px; cursor: pointer; list-style: none; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover, .lang[open] summary { color: var(--gold); }
+.lang[open] summary svg + svg { transform: scaleY(-1); }
+.top .lang ul { display: block; position: absolute; top: 100%; right: -8px; min-width: 148px; padding: 6px 0; background: var(--night); border: 1px solid #35312d; }
+.top .lang li a { display: block; padding: 10px 20px; line-height: 1.5; text-underline-offset: .35em; }
+.top .lang [aria-current] { color: var(--gold); text-decoration: none; }
 .top nav { grid-area: 1 / 1; }
 .top .name { grid-area: 1 / 2; display: flex; align-items: center; gap: 14px; padding: 0; font: 400 1.5rem/1 "GLS Serif", Georgia, serif; white-space: nowrap; }
 .name img { width: auto; height: 44px; }
@@ -130,11 +137,11 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .end { height: var(--space); }
 
 /* Страница работы: снимки слева стоят на месте, длинный текст справа прокручивается */
-.item { display: grid; grid-template-columns: 7fr 5fr; align-items: start; }
-.shots { position: sticky; top: 73px; min-width: 0; }
+.item { --air: clamp(16px, 2vw, 32px); display: grid; grid-template-columns: 7fr 5fr; align-items: start; }
+.shots { position: sticky; top: calc(73px + var(--air)); margin-top: var(--air); min-width: 0; }  /* отступ от шапки остаётся и при прокрутке */
 .shots img { background: var(--sand); }
-.shots > img { max-height: calc(100svh - 73px); object-fit: contain; }  /* один снимок: целиком под шапкой, пока закреплён */
-.reel { display: flex; gap: 2px; width: 100%; aspect-ratio: var(--r); max-height: calc(100svh - 137px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--sand); }
+.shots > img { max-height: calc(100svh - 73px - var(--air)); object-fit: contain; }  /* один снимок: целиком под шапкой, пока закреплён */
+.reel { display: flex; gap: 2px; width: 100%; aspect-ratio: var(--r); max-height: calc(100svh - 137px - var(--air)); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--sand); }
 .reel::-webkit-scrollbar { display: none; }
 .reel:focus-visible { outline-offset: -4px; }
 .reel img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; scroll-snap-align: start; scroll-snap-stop: always; }
@@ -204,9 +211,8 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
   .top .name { grid-area: 1 / 1 / 2 / -1; justify-self: start; font-size: 1.3125rem; }
   .top nav { grid-area: 2 / 1; }
   .top .side { grid-area: 2 / 2; }
-  /* на телефоне языки стоят справа в строке с названием */
-  .top .lang { position: absolute; top: 10px; right: var(--edge); gap: 10px; line-height: 36px; font-size: .875rem; }
-  .top .lang a { padding: 10px 5px; margin: -10px -5px; }
+  /* на телефоне язык стоит справа в строке с названием */
+  .top .lang { position: absolute; top: 6px; right: var(--edge); }
   .name img { height: 36px; }
   .hero .view { aspect-ratio: 4 / 5; }
   .next .card:nth-child(3) { display: none; }  /* в два столбца третья осталась бы одна */
@@ -223,5 +229,5 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 }
 main { overflow-wrap: break-word; }  /* длинное слово на узком телефоне переносится, а не распирает страницу */
 @media (max-width: 385px) { .top .name { gap: 10px; font-size: 1.125rem; } .about dl div { grid-template-columns: 7em minmax(0, 1fr); gap: 12px; } }
-@media (max-width: 355px) { .top .name img { width: 0; } .top .name { gap: 0; font-size: 1rem; } main h2 { font-size: 1.6875rem; } }
+@media (max-width: 355px) { main h2 { font-size: 1.6875rem; } }
 @media (prefers-reduced-motion: reduce) { .hero img { transition: none; } }
