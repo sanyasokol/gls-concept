@@ -118,6 +118,16 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 }
 @keyframes shade { 50% { filter: brightness(.6); } }
 
+/* Ролик из храма. 848px - ширина съёмки, крупнее он мылится */
+.temple { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 848px); align-items: center; gap: clamp(32px, 5vw, 88px); padding: var(--space) var(--edge) 0; }
+.temple .text p { max-width: 26em; margin-top: 20px; font-size: 1.125rem; color: var(--soft); text-wrap: pretty; }
+.player { position: relative; }
+.player video { display: block; width: 100%; height: auto; background: var(--ink); }
+.player button { display: grid; place-items: end start; padding: 20px; position: absolute; inset: 0; width: 100%; border: 0; background: none; cursor: pointer; }
+.player button[hidden] { display: none; }
+.player svg { width: 60px; height: 60px; padding: 16px 14px 16px 18px; box-sizing: border-box; border-radius: 50%; background: rgba(255, 255, 255, .92); fill: #1b1a18; transition: transform .25s; }
+.player button:hover svg { transform: scale(1.06); }
+
 /* Крупно */
 .near { display: grid; grid-template-columns: 2fr 1fr; align-items: end; gap: var(--gap); padding: var(--space) var(--edge); }
 .near figcaption { margin-top: 14px; color: var(--soft); font-size: .9375rem; }
@@ -140,6 +150,7 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .item { --air: clamp(16px, 2vw, 32px); display: grid; grid-template-columns: 7fr 5fr; align-items: start; }
 .shots { position: sticky; top: calc(73px + var(--air)); margin: var(--air) 0 0 var(--air); min-width: 0; }  /* сверху и сбоку поровну; отступ от шапки остаётся и при прокрутке */
 .shots img { background: var(--sand); }
+.cut img { background: #e9e5dd; }  /* фон самих вырезок */
 .shots > img { max-height: calc(100svh - 73px - var(--air)); object-fit: contain; }  /* один снимок: целиком под шапкой, пока закреплён */
 .reel { display: flex; gap: 2px; width: 100%; aspect-ratio: var(--r); max-height: calc(100svh - 137px - var(--air)); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--sand); }
 .reel::-webkit-scrollbar { display: none; }
@@ -221,6 +232,7 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
   .card.wide .pic { flex: none; aspect-ratio: 866 / 586; }
   .card :is(h2, h3) { font-size: 1.125rem; margin-top: 12px; }
   .near { grid-template-columns: 1fr; row-gap: 28px; }
+  .temple { grid-template-columns: minmax(0, 1fr); }
   .master, .pair, .rows section { grid-template-columns: 1fr; }
   .steps { display: flex; gap: 12px; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); }
   .steps figure { flex: 0 0 62%; scroll-snap-align: start; }

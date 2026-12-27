@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Նկարազարդ «Խորհրդավոր ընթրիք» | Gyumri Leather Studio</title>
+<meta name="description" content="Նկարազարդ «Խորհրդավոր ընթրիք»։ Գունավոր ռելիեֆ փայտե շրջանակի մեջ։ Ձեռքի աշխատանք, Գյումրի, Հայաստան։">
+<meta property="og:title" content="Նկարազարդ «Խորհրդավոր ընթրիք» | Gyumri Leather Studio">
+<meta property="og:description" content="Նկարազարդ «Խորհրդավոր ընթրիք»։ Գունավոր ռելիեֆ փայտե շրջանակի մեջ։ Ձեռքի աշխատանք, Գյումրի, Հայաստան։">
+<meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
+<link rel="icon" href="../../img/icon.png">
+<link rel="preload" href="../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=f5778755">
+</head>
+<body>
+<a class="skip" href="#main">Անցնել բովանդակությանը</a>
+<header class="top">
+<a class="name" href="index.html"><img src="../../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
+<nav aria-label="Գլխավոր ընտրացանկ"><ul><li><a href="collection.html">Կատալոգ</a></li><li><a href="studio.html">Արհեստանոց</a></li></ul></nav>
+<div class="side"><a class="write" href="https://wa.me/37494986573">Գրեք մեզ</a><details class="lang"><summary aria-label="Լեզու: Հայերեն"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="../last-supper-color.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../en/last-supper-color.html" hreflang="en" lang="en">English</a></li><li><a href="last-supper-color.html" lang="hy" aria-current="true">Հայերեն</a></li></ul></details><script>
+(function () {
+  var box = document.querySelector('.lang');
+  document.addEventListener('pointerdown', function (e) { if (!box.contains(e.target)) box.open = false; });
+  box.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (a) try { localStorage.setItem('gls-lang', a.lang); } catch (e) {}
+  });
+  box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) box.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !box.open) return;
+    if (box.contains(document.activeElement)) box.firstElementChild.focus();
+    box.open = false;
+  });
+})();
+</script></div>
+</header>
+<main id="main">
+<article class="item">
+<div class="shots" role="group" aria-label="Լուսանկարներ՝ Նկարազարդ «Խորհրդավոր ընթրիք»">
+<div class="reel" tabindex="0" style="--r: 1280/853"><img src="../img/supper-color.webp" width="1280" height="853" alt="Դրոշմազարդ կաշվե նկարազարդ «Խորհրդավոր ընթրիքը» մուգ փայտե շրջանակի մեջ" fetchpriority="high"><img src="../img/supper-color-corner.webp" width="1280" height="807" alt="Շրջանակի անկյունը մոտիկից՝ կաշվե կապիչ, ներկված կերպարներ, խաչվող փայտաձողեր"></div>
+<div class="turn"><button class="prev" type="button" aria-label="Նախորդ լուսանկարը"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<p class="num" aria-live="polite"><b>1</b> / 2</p>
+<button class="fwd" type="button" aria-label="Հաջորդ լուսանկարը"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+</div><script>
+
+(function () {
+  var box = document.querySelector('.shots'), reel = box.querySelector('.reel'), num = box.querySelector('.num b');
+  var n = reel.children.length, now = 0, timer;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function show(i) { now = (i + n) % n; num.textContent = now + 1; }
+  function go(step) {
+    show(now + step);
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
+  }
+  box.querySelector('.prev').onclick = function () { go(-1); };
+  box.querySelector('.fwd').onclick = function () { go(1); };
+  reel.addEventListener('keydown', function (e) {
+    var step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (step) { e.preventDefault(); go(step); }
+  });
+  reel.addEventListener('scroll', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { show(Math.round(reel.scrollLeft / reel.clientWidth)); }, 120);
+  });
+  box.classList.add('on');
+})();
+</script>
+<div class="about">
+<h1>Նկարազարդ «Խորհրդավոր ընթրիք»</h1>
+<p class="sub">Գունավոր ռելիեֆ փայտե շրջանակի մեջ</p>
+<p class="txt">Ներկված ռելիեֆ՝ ըստ Լեոնարդո դա Վինչիի «Խորհրդավոր ընթրիքի». առաքյալների հագուստը կապույտ, կանաչ և կարմիր է, մազերի ու մորուքների մի մասը՝ սպիտակ։ Կաշին մուգ փայտե շրջանակի մեջ ձգված է չորս կաշվե կապիչով։</p>
+<a class="btn" href="https://wa.me/37494986573">Հարցնել այս աշխատանքի մասին</a>
+<div class="story"><p>Լեոնարդոն «Խորհրդավոր ընթրիքը» նկարել է պատին՝ գույներով։ Այստեղ ներկված է կաշվի վրա դրոշմված ռելիեֆը։ Պատերը մնացել են շագանակագույն, գույնով ընդգծված են միայն առաստաղի հեծաններն ու բացվածքները, այդ պատճառով հայացքն անմիջապես գնում է դեպի սեղանը և դրա շուրջը նստածները։</p><p>Ներկն օգնում է տեսնել յուրաքանչյուրին առանձին։ Կապույտ թիկնոցը կարմիրի կողքին, սպիտակ մորուքը մուգի կողքին, և տասներկու աշակերտներն այլևս չեն ձուլվում մեկ խմբի մեջ։ Կաշվի եզրով անցնում է դրոշմված շրջագիծ, իսկ բուն եզրը թողնված է անհարթ։</p><p>Շրջանակի փայտաձողերը խաչվում են անկյուններում և դուրս են գալիս եզրերից։ Կաշվի և փայտի միջև բացվածք կա, որի միջով երևում է պատը։ Աշխատանքը հարմար է ճաշասենյակի և հյուրասենյակի համար, այն նվիրում են հարսանիքի, նոր տան և հոբելյանի առիթով։</p></div>
+<dl><div><dt>Տեխնիկա</dt><dd>Դրոշմում կաշվի վրա, նկարազարդում</dd></div><div><dt>Նյութեր</dt><dd>Կաշի, փայտ</dd></div><div><dt>Ինչ է պատկերված</dt><dd>Քրիստոսը և տասներկու աշակերտները</dd></div><div><dt>Ամրացում</dt><dd>Չորս կաշվե կապիչ</dd></div><div><dt>Որտեղ դնել</dt><dd>Ճաշասենյակ, հյուրասենյակ, աշխատասենյակ</dd></div><div><dt>Պատրաստ&shy;ման վայրը</dt><dd>Գյումրի, Հայաստան</dd></div></dl>
+</div>
+</article>
+<section class="next" aria-labelledby="next">
+<h2 id="next">Այլ աշխատանքներ</h2>
+<div class="grid"><a class="card " href="prayer.html">
+<div class="pic"><img src="../img/prayer.webp" width="1279" height="1600" alt="" loading="lazy"></div>
+<h3>Հայր մեր</h3>
+<p>Հայերեն</p>
+</a><a class="card tall" href="matrona.html">
+<div class="pic"><img class="small" src="../img/matrona-detail.webp" width="513" height="626" alt="" loading="lazy"></div>
+<h3>Մատրոնա Մոսկվացի</h3>
+<p>Սրբապատկեր</p>
+</a><a class="card " href="bible-cover.html">
+<div class="pic"><img src="../img/bible.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<h3>Աստվածաշնչի շապիկ</h3>
+<p>Ուղղափառ խաչով</p>
+</a></div>
+<div class="end"></div>
+</section>
+</main>
+<footer class="foot">
+<p>Gyumri Leather Studio, Գյումրի, Հայաստան</p>
+<ul><li><a href="collection.html">Կատալոգ</a></li><li><a href="studio.html">Արհեստանոց</a></li><li><a href="delivery.html">Առաքում և վերադարձ</a></li><li><a href="contacts.html">Կապ</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Ինստագրամ</a></li></ul>
+</footer>
+</body>
+</html>

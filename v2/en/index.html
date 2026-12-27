@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
 <link rel="icon" href="../../img/icon.png">
 <link rel="preload" href="../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=2f6022ef">
+<link rel="stylesheet" href="../style.css?v=f5778755">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -124,6 +124,25 @@ document.querySelectorAll('.box').forEach(function (box) {
     }
   }, { threshold: [0, .6] }).observe(box);
 });
+</script>
+</section>
+<section class="temple">
+<div class="text">
+<h2>A blessing in church</h2>
+<p>A priest reads a prayer and sprinkles pieces from the studio with holy water. Among them are an icon of Saint Matrona of Moscow, The Last Supper and a Bible cover with a cross.</p>
+</div>
+<div class="player">
+<video src="../img/temple.mp4" poster="../img/temple.webp" width="848" height="478" controls playsinline preload="none" aria-label="A priest blesses the studio’s leather pieces in church"></video>
+<button type="button" aria-label="Watch the video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+</div>
+<script>
+
+(function () {
+  var v = document.querySelector('.player video'), b = document.querySelector('.player button');
+  v.controls = false;
+  b.hidden = false;
+  b.onclick = function () { v.controls = true; b.hidden = true; v.focus(); v.play(); };
+})();
 </script>
 </section>
 <section class="near" aria-label="Close-ups">
