@@ -2,6 +2,19 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script>
+(function () {
+  if (document.referrer.indexOf(new URL('.', location.href).href) === 0) return;
+  var saved, lang = 'en';
+  try { saved = localStorage.getItem('gls-lang'); } catch (e) {}
+  [saved].concat(navigator.languages || navigator.language).some(function (l) {
+    var m = /^(ru|en|hy)/i.exec(l);
+    if (m) lang = m[1].toLowerCase();
+    return m;
+  });
+  if (lang !== 'ru') location.replace(lang + '/lords-prayer-tan.html' + location.search + location.hash);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>«Отче наш» на армянском, настенное панно из рыжей кожи | Gyumri Leather Studio</title>
@@ -22,6 +35,10 @@
 (function () {
   var box = document.querySelector('.lang');
   document.addEventListener('pointerdown', function (e) { if (!box.contains(e.target)) box.open = false; });
+  box.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (a) try { localStorage.setItem('gls-lang', a.lang); } catch (e) {}
+  });
   box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) box.open = false; });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape' || !box.open) return;
