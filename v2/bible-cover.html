@@ -1,44 +1,27 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<script>
-(function () {
-  if (document.referrer.indexOf(new URL('.', location.href).href) === 0) return;
-  var saved, lang = 'en';
-  try { saved = localStorage.getItem('gls-lang'); } catch (e) {}
-  [saved].concat(navigator.languages || navigator.language).some(function (l) {
-    var m = /^(ru|en|hy)/i.exec(l);
-    if (m) lang = m[1].toLowerCase();
-    return m;
-  });
-  if (lang !== 'ru') location.replace(lang + '/bible-cover.html' + location.search + location.hash);
-})();
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Обложка для Библии | Gyumri Leather Studio</title>
-<meta name="description" content="Обложка для Библии. С православным крестом. Ручная работа, Гюмри, Армения.">
-<meta property="og:title" content="Обложка для Библии | Gyumri Leather Studio">
-<meta property="og:description" content="Обложка для Библии. С православным крестом. Ручная работа, Гюмри, Армения.">
+<title>Orthodox Bible Cover in Olive Leather with Raised Cross</title>
+<meta name="description" content="Olive leather Bible cover with a raised Orthodox cross, an embossed border and an edge laced with cord. A gift for a baptism, name day or Easter.">
+<meta property="og:title" content="Orthodox Bible Cover in Olive Leather with Raised Cross">
+<meta property="og:description" content="Olive leather Bible cover with a raised Orthodox cross, an embossed border and an edge laced with cord. A gift for a baptism, name day or Easter.">
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
 <link rel="icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=b52a5f38">
 </head>
 <body>
-<a class="skip" href="#main">К содержанию</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <a class="name" href="index.html"><img src="../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
-<nav aria-label="Главное меню"><ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
-<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a><details class="lang"><summary aria-label="Язык: Русский"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="bible-cover.html" lang="ru" aria-current="true">Русский</a></li><li><a href="en/bible-cover.html" hreflang="en" lang="en">English</a></li><li><a href="hy/bible-cover.html" hreflang="hy" lang="hy">Հայերեն</a></li></ul></details><script>
+<nav aria-label="Main menu"><ul><li><a href="collection.html">Collection</a></li><li><a href="studio.html">The studio</a></li></ul></nav>
+<div class="side"><a class="write" href="https://wa.me/37494986573">Message us</a><details class="lang"><summary aria-label="Language: English"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="bible-cover.html" lang="en" aria-current="true">English</a></li><li><a href="ru/bible-cover.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="hy/bible-cover.html" hreflang="hy" lang="hy">Հայերեն</a></li></ul></details><script>
 (function () {
   var box = document.querySelector('.lang');
   document.addEventListener('pointerdown', function (e) { if (!box.contains(e.target)) box.open = false; });
-  box.addEventListener('click', function (e) {
-    var a = e.target.closest('a');
-    if (a) try { localStorage.setItem('gls-lang', a.lang); } catch (e) {}
-  });
   box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) box.open = false; });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape' || !box.open) return;
@@ -50,53 +33,53 @@
 </header>
 <main id="main">
 <article class="item">
-<div class="shots"><img src="img/bible.webp" width="960" height="1200" alt="Оливковая кожаная обложка для Библии с рельефным православным крестом" fetchpriority="high"></div>
+<div class="shots"><img src="img/bible.webp" width="960" height="1200" alt="Olive leather Bible cover with a raised Orthodox cross" fetchpriority="high"></div>
 <div class="about">
-<h1>Обложка для Библии</h1>
-<p class="sub">С православным крестом</p>
-<p class="txt">Оливковая кожа, в центре рельефный крест в тиснёной рамке. Край по всему периметру оплетён шнуром.</p>
-<a class="btn" href="https://wa.me/37494986573">Спросить об этой работе</a>
-<div class="story"><p>Книгу, которую открывают каждый день, хочется беречь. Обложка закрывает переплёт кожей, а крест на лицевой стороне сразу говорит, что внутри.</p><p>Крест здесь православный, с косой нижней перекладиной. Концы у него трёхлистные, в каждом лепестке расходятся лучи. Вокруг креста много свободного места, а дальше идёт узкая рамка с растительным узором. Оливковый цвет неровный: где-то светлее, где-то темнее, и на каждой коже эти пятна ложатся по-своему.</p><p>Край оплетён шнуром светлее самой кожи. Стежки идут наискось по всему краю и держат его, а заодно становятся частью рисунка. Обложка подойдёт для Библии, с которой ходят в храм, и для той, что лежит дома на столе. Её дарят на крещение, именины и Пасху.</p></div>
-<dl><div><dt>Техника</dt><dd>Тиснение, оплётка края</dd></div><div><dt>Материал</dt><dd>Кожа</dd></div><div><dt>Цвет</dt><dd>Оливковый</dd></div><div><dt>Что изображено</dt><dd>Православный крест в рамке</dd></div><div><dt>Край</dt><dd>Оплетён шнуром</dd></div><div><dt>Кому подарить</dt><dd>На крещение, именины, Пасху</dd></div><div><dt>Где сделано</dt><dd>Гюмри, Армения</dd></div></dl>
+<h1>Leather Bible cover</h1>
+<p class="sub">With an Orthodox cross</p>
+<p class="txt">Olive leather with a raised cross at the center, framed by an embossed border. The edge is laced with cord all the way around.</p>
+<a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
+<div class="story"><p>A book you open every day deserves some care. This cover wraps the binding in leather, and the cross on the front tells you at once what is inside.</p><p>The cross is Orthodox, with a slanted lower bar. Its ends are shaped like trefoils, with rays spreading across each petal. There is open space around the cross, then a narrow border with a foliate pattern. The olive color is uneven, lighter in some places and darker in others, and it settles differently on every hide.</p><p>The edge is laced with cord a shade lighter than the leather. The slanting stitches bind the edge all the way around and become part of the design. The cover suits a Bible you carry to church as well as one that stays on the table at home. Give it for a baptism, a name day or Easter.</p></div>
+<dl><div><dt>Technique</dt><dd>Embossing, laced edge</dd></div><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Color</dt><dd>Olive</dd></div><div><dt>Image</dt><dd>Orthodox cross within a border</dd></div><div><dt>Edge</dt><dd>Laced with cord</dd></div><div><dt>A gift for</dt><dd>For a baptism, name day or Easter</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl>
 </div>
 </article>
 <section class="next" aria-labelledby="next">
-<h2 id="next">Другие работы</h2>
+<h2 id="next">More from the collection</h2>
 <div class="grid"><a class="card tall" href="book-cover-khachkar.html">
 <div class="pic"><img src="img/cover-khachkar.webp" width="682" height="853" alt="" loading="lazy"></div>
-<h3>Обложка с хачкаром</h3>
-<p>Для книги, с армянским крестом</p>
+<h3>Khachkar book cover</h3>
+<p>For a book, with an Armenian cross</p>
 </a><a class="card tall" href="matrona.html">
 <div class="pic"><img class="small" src="img/matrona-detail.webp" width="513" height="626" alt="" loading="lazy"></div>
-<h3>Матрона Московская</h3>
-<p>Икона</p>
+<h3>Saint Matrona of Moscow</h3>
+<p>Icon</p>
 </a><a class="card " href="lords-prayer-slavonic.html">
 <div class="pic"><img src="img/prayer-slavonic.webp" width="960" height="1200" alt="" loading="lazy"></div>
-<h3>Отче наш</h3>
-<p>На церковнославянском языке</p>
+<h3>The Lord’s Prayer</h3>
+<p>In Church Slavonic</p>
 </a><a class="card " href="prayer.html">
 <div class="pic"><img src="img/prayer.webp" width="1279" height="1600" alt="" loading="lazy"></div>
-<h3>Отче наш</h3>
-<p>На армянском языке</p>
+<h3>The Lord’s Prayer</h3>
+<p>In Armenian</p>
 </a><a class="card wide" href="last-supper.html">
 <div class="pic"><img src="../img/last-supper-tray.webp" width="866" height="586" alt="" loading="lazy"></div>
-<h3>Тайная вечеря</h3>
-<p>По росписи Леонардо да Винчи</p>
+<h3>The Last Supper</h3>
+<p>After Leonardo da Vinci</p>
 </a><a class="card " href="lords-prayer-tan.html">
 <div class="pic"><img src="img/prayer-tan.webp" width="960" height="1200" alt="" loading="lazy"></div>
-<h3>Отче наш</h3>
-<p>На армянском языке, рыжая кожа</p>
+<h3>The Lord’s Prayer</h3>
+<p>In Armenian, tan leather</p>
 </a><a class="card " href="magnet-save-and-protect.html">
 <div class="pic"><img src="img/strip-spasi.webp" width="960" height="1200" alt="" loading="lazy"></div>
-<h3>Магнит «Спаси и сохрани»</h3>
-<p>На русском языке</p>
+<h3>“Save and Protect” magnet</h3>
+<p>In Russian</p>
 </a></div>
-<p class="more"><a class="link" href="collection.html">Все работы</a></p>
+<p class="more"><a class="link" href="collection.html">View all pieces</a></p>
 </section>
 </main>
 <footer class="foot">
-<p>Gyumri Leather Studio. Гюмри, Армения</p>
-<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+<p>Gyumri Leather Studio. Gyumri, Armenia</p>
+<ul><li><a href="collection.html">Collection</a></li><li><a href="studio.html">The studio</a></li><li><a href="delivery.html">Shipping and returns</a></li><li><a href="contacts.html">Contact</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Instagram</a></li></ul>
 </footer>
 </body>
 </html>

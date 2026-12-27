@@ -1,44 +1,27 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<script>
-(function () {
-  if (document.referrer.indexOf(new URL('.', location.href).href) === 0) return;
-  var saved, lang = 'en';
-  try { saved = localStorage.getItem('gls-lang'); } catch (e) {}
-  [saved].concat(navigator.languages || navigator.language).some(function (l) {
-    var m = /^(ru|en|hy)/i.exec(l);
-    if (m) lang = m[1].toLowerCase();
-    return m;
-  });
-  if (lang !== 'ru') location.replace(lang + '/bifold-wallet-tan.html' + location.search + location.hash);
-})();
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Рыжий складной кошелёк из кожи со светлой строчкой | Gyumri Leather Studio</title>
-<meta name="description" content="Рыжий складной кошелёк. Рыжая кожа и крупная светлая строчка по краю. Внутри карманы для карт слева и карман с клапаном справа. Ручная работа, Гюмри, Армения.">
-<meta property="og:title" content="Рыжий складной кошелёк из кожи со светлой строчкой | Gyumri Leather Studio">
-<meta property="og:description" content="Рыжий складной кошелёк. Рыжая кожа и крупная светлая строчка по краю. Внутри карманы для карт слева и карман с клапаном справа. Ручная работа, Гюмри, Армения.">
+<title>Tan Leather Bifold Wallet with Contrast Stitching</title>
+<meta name="description" content="Tan leather with bold cream stitching. Card pockets on the left, a pocket with a flap on the right. Handmade in Gyumri, Armenia.">
+<meta property="og:title" content="Tan Leather Bifold Wallet with Contrast Stitching">
+<meta property="og:description" content="Tan leather with bold cream stitching. Card pockets on the left, a pocket with a flap on the right. Handmade in Gyumri, Armenia.">
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
 <link rel="icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=b52a5f38">
 </head>
 <body>
-<a class="skip" href="#main">К содержанию</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <a class="name" href="index.html"><img src="../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
-<nav aria-label="Главное меню"><ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
-<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a><details class="lang"><summary aria-label="Язык: Русский"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="bifold-wallet-tan.html" lang="ru" aria-current="true">Русский</a></li><li><a href="en/bifold-wallet-tan.html" hreflang="en" lang="en">English</a></li><li><a href="hy/bifold-wallet-tan.html" hreflang="hy" lang="hy">Հայերեն</a></li></ul></details><script>
+<nav aria-label="Main menu"><ul><li><a href="collection.html">Collection</a></li><li><a href="studio.html">The studio</a></li></ul></nav>
+<div class="side"><a class="write" href="https://wa.me/37494986573">Message us</a><details class="lang"><summary aria-label="Language: English"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="bifold-wallet-tan.html" lang="en" aria-current="true">English</a></li><li><a href="ru/bifold-wallet-tan.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="hy/bifold-wallet-tan.html" hreflang="hy" lang="hy">Հայերեն</a></li></ul></details><script>
 (function () {
   var box = document.querySelector('.lang');
   document.addEventListener('pointerdown', function (e) { if (!box.contains(e.target)) box.open = false; });
-  box.addEventListener('click', function (e) {
-    var a = e.target.closest('a');
-    if (a) try { localStorage.setItem('gls-lang', a.lang); } catch (e) {}
-  });
   box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) box.open = false; });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape' || !box.open) return;
@@ -50,13 +33,13 @@
 </header>
 <main id="main">
 <article class="item">
-<div class="shots" role="group" aria-label="Снимки: Рыжий складной кошелёк">
-<div class="reel" tabindex="0" style="--r: 737/922"><img src="img/vremenno/bifold-tan.webp" width="711" height="888" alt="Рыжий складной кошелёк со светлой строчкой" fetchpriority="high"><img src="img/vremenno/bifold-tan-open.webp" width="737" height="922" alt="Раскрытый кошелёк: карманы для карт и карман с клапаном"></div>
-<div class="turn"><button class="prev" type="button" aria-label="Предыдущий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<div class="shots" role="group" aria-label="Photos: Tan bifold wallet">
+<div class="reel" tabindex="0" style="--r: 737/922"><img src="img/vremenno/bifold-tan.webp" width="711" height="888" alt="Tan bifold wallet with cream stitching" fetchpriority="high"><img src="img/vremenno/bifold-tan-open.webp" width="737" height="922" alt="The wallet open: card pockets and a pocket with a flap"></div>
+<div class="turn"><button class="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
 <p class="num" aria-live="polite"><b>1</b> / 2</p>
-<button class="fwd" type="button" aria-label="Следующий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+<button class="fwd" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
 </div><script>
-// Листалка: пальцем работает сама, скрипт добавляет стрелки и счётчик
+
 (function () {
   var box = document.querySelector('.shots'), reel = box.querySelector('.reel'), num = box.querySelector('.num b');
   var n = reel.children.length, now = 0, timer;
@@ -80,47 +63,47 @@
 })();
 </script>
 <div class="about">
-<h1>Рыжий складной кошелёк</h1>
-<p class="sub">Со светлой строчкой</p>
-<p class="txt">Рыжая кожа и крупная светлая строчка по краю. Внутри карманы для карт слева и карман с клапаном справа.</p>
-<a class="btn" href="https://wa.me/37494986573">Спросить об этой работе</a>
-<div class="story"><p>Главное здесь - строчка. Нить светлая и толстая, стежок длинный, и каждый видно отдельно. Она обводит кошелёк снаружи, а внутри повторяет контур каждого кармана, так что по ней можно рассмотреть, как вещь собрана.</p><p>Рыжая кожа внутри и снаружи разных оттенков: где-то медовая, где-то ближе к кирпичной. Светлая кожа обычно темнеет от рук и солнца, и со временем оттенок может измениться. Кому-то ради этого рыжий цвет и нравится.</p><p>Карман справа закрывается клапаном, и в него удобно положить монеты, сим-карту или запасной ключ. Карты стоят слева, купюры лежат сзади во всю длину. Кошелёк хорошо смотрится с джинсами, замшей и коричневой обувью.</p></div>
-<dl><div><dt>Материал</dt><dd>Кожа</dd></div><div><dt>Цвет</dt><dd>Рыжий</dd></div><div><dt>Внутри</dt><dd>Карманы для карт, карман с клапаном, отделение для купюр</dd></div><div><dt>Нить</dt><dd>Светлая, контрастная</dd></div><div><dt>Складывается</dt><dd>Пополам</dd></div><div><dt>Где сделано</dt><dd>Гюмри, Армения</dd></div></dl><p class="need"><b>Нужно от мастера, <span>вопросы 2.10, 4.1, 4.3</span></b>Снимок временный, с прежнего сайта. Нужны своё фото, размер и из чего сделана вещь</p>
+<h1>Tan bifold wallet</h1>
+<p class="sub">With cream stitching</p>
+<p class="txt">Tan leather with bold cream stitching along the edge. Inside, card pockets on the left and a pocket with a flap on the right.</p>
+<a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
+<div class="story"><p>The stitching is the point here. The thread is pale and thick, the stitch is long, and you can count each one. It outlines the wallet on the outside and follows every pocket inside, so you can trace how the piece was put together.</p><p>The tan leather varies in shade inside and out, honey in some places and closer to brick in others. Light leather usually darkens with handling and sunlight, so the shade may change over time. For some people that is the whole reason to choose tan.</p><p>The pocket on the right closes with a flap and is handy for coins, a SIM card or a spare key. Cards sit on the left, and banknotes lie at full length behind. The wallet looks good with jeans, suede and brown shoes.</p></div>
+<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Color</dt><dd>Tan</dd></div><div><dt>Inside</dt><dd>Card pockets, flap pocket, banknote compartment</dd></div><div><dt>Thread</dt><dd>Cream, contrasting</dd></div><div><dt>Fold</dt><dd>In half</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
 </div>
 </article>
 <section class="next" aria-labelledby="next">
-<h2 id="next">Другие работы</h2>
+<h2 id="next">More from the collection</h2>
 <div class="grid"><a class="card " href="bifold-wallet-smooth.html">
 <div class="pic"><img src="img/vremenno/bifold-black.webp" width="737" height="922" alt="" loading="lazy"></div>
-<h3>Складной кошелёк</h3>
-<p>Гладкая чёрная кожа</p>
+<h3>Bifold wallet</h3>
+<p>Smooth black leather</p>
 </a><a class="card " href="bifold-wallet-grain.html">
 <div class="pic"><img src="img/vremenno/bifold-grain.webp" width="765" height="956" alt="" loading="lazy"></div>
-<h3>Чёрный складной кошелёк</h3>
-<p>Зернистая кожа</p>
+<h3>Black bifold wallet</h3>
+<p>Grained leather</p>
 </a><a class="card " href="bifold-wallet-dotted.html">
 <div class="pic"><img src="img/vremenno/bifold-dots.webp" width="765" height="956" alt="" loading="lazy"></div>
-<h3>Складной кошелёк с фактурой</h3>
-<p>Чёрный, в мелкую точку</p>
+<h3>Textured bifold wallet</h3>
+<p>Black, with a fine dot pattern</p>
 </a><a class="card " href="belt-metal-buckle.html">
 <div class="pic"><img src="img/vremenno/belt-tan.webp" width="765" height="956" alt="" loading="lazy"></div>
-<h3>Ремень с металлической пряжкой</h3>
-<p>Красно-коричневый или чёрный</p>
+<h3>Belt with a metal buckle</h3>
+<p>Red-brown or black</p>
 </a><a class="card half" href="wallet.html">
 <div class="pic"><img src="img/wallet.webp" width="910" height="455" alt="" loading="lazy"></div>
-<h3>Длинный кошелёк</h3>
-<p>Рыжая кожа</p>
+<h3>Long wallet</h3>
+<p>Tan leather</p>
 </a><a class="card half" href="belts.html">
 <div class="pic"><img src="img/belts.webp" width="1590" height="795" alt="" loading="lazy"></div>
-<h3>Ремни</h3>
-<p>Рыжий, тёмно-коричневый, чёрный</p>
+<h3>Belts</h3>
+<p>Tan, dark brown, black</p>
 </a></div>
-<p class="more"><a class="link" href="collection.html">Все работы</a></p>
+<p class="more"><a class="link" href="collection.html">View all pieces</a></p>
 </section>
 </main>
 <footer class="foot">
-<p>Gyumri Leather Studio. Гюмри, Армения</p>
-<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+<p>Gyumri Leather Studio. Gyumri, Armenia</p>
+<ul><li><a href="collection.html">Collection</a></li><li><a href="studio.html">The studio</a></li><li><a href="delivery.html">Shipping and returns</a></li><li><a href="contacts.html">Contact</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Instagram</a></li></ul>
 </footer>
 </body>
 </html>

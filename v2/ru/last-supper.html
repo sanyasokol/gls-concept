@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Рельеф «Тайная вечеря» из кожи в деревянной раме</title>
+<meta name="description" content="Рельеф по росписи Леонардо да Винчи: тиснение по коже, деревянная рама, четыре кожаных ремешка, синяя коробка. Подарок на свадьбу или новоселье.">
+<meta property="og:title" content="Рельеф «Тайная вечеря» из кожи в деревянной раме">
+<meta property="og:description" content="Рельеф по росписи Леонардо да Винчи: тиснение по коже, деревянная рама, четыре кожаных ремешка, синяя коробка. Подарок на свадьбу или новоселье.">
+<meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
+<link rel="icon" href="../../img/icon.png">
+<link rel="preload" href="../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=b52a5f38">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="name" href="index.html"><img src="../../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
+<nav aria-label="Главное меню"><ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
+<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a><details class="lang"><summary aria-label="Язык: Русский"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="../last-supper.html" hreflang="en" lang="en">English</a></li><li><a href="last-supper.html" lang="ru" aria-current="true">Русский</a></li><li><a href="../hy/last-supper.html" hreflang="hy" lang="hy">Հայերեն</a></li></ul></details><script>
+(function () {
+  var box = document.querySelector('.lang');
+  document.addEventListener('pointerdown', function (e) { if (!box.contains(e.target)) box.open = false; });
+  box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) box.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !box.open) return;
+    if (box.contains(document.activeElement)) box.firstElementChild.focus();
+    box.open = false;
+  });
+})();
+</script></div>
+</header>
+<main id="main">
+<article class="item">
+<div class="shots" role="group" aria-label="Снимки: Тайная вечеря">
+<div class="reel" tabindex="0" style="--r: 1200/925"><img src="../img/last-supper.webp" width="632" height="358" alt="«Тайная вечеря», рельеф из тиснёной кожи крупно" fetchpriority="high"><img src="../../img/last-supper-tray.webp" width="866" height="586" alt="«Тайная вечеря» из тиснёной кожи в деревянной раме, в открытой коробке"><img src="../../img/last-supper-light.webp" width="1160" height="625" alt="«Тайная вечеря» под углом, виден рельеф фигур"><img src="../img/box-closed.webp" width="1200" height="925" alt="Закрытая синяя коробка с логотипом мастерской"></div>
+<div class="turn"><button class="prev" type="button" aria-label="Предыдущий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<p class="num" aria-live="polite"><b>1</b> / 4</p>
+<button class="fwd" type="button" aria-label="Следующий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+</div><script>
+// Листалка: пальцем работает сама, скрипт добавляет стрелки и счётчик
+(function () {
+  var box = document.querySelector('.shots'), reel = box.querySelector('.reel'), num = box.querySelector('.num b');
+  var n = reel.children.length, now = 0, timer;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function show(i) { now = (i + n) % n; num.textContent = now + 1; }
+  function go(step) {
+    show(now + step);
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
+  }
+  box.querySelector('.prev').onclick = function () { go(-1); };
+  box.querySelector('.fwd').onclick = function () { go(1); };
+  reel.addEventListener('keydown', function (e) {
+    var step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (step) { e.preventDefault(); go(step); }
+  });
+  reel.addEventListener('scroll', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { show(Math.round(reel.scrollLeft / reel.clientWidth)); }, 120);
+  });
+  box.classList.add('on');
+})();
+</script>
+<div class="about">
+<h1>Тайная вечеря</h1>
+<p class="sub">По росписи Леонардо да Винчи</p>
+<p class="txt">Рельеф держится в деревянной раме на четырёх кожаных ремешках и не касается дерева. Работа лежит в синей коробке с двумя створками, внутри золотистая подложка.</p>
+<a class="btn" href="https://wa.me/37494986573">Спросить об этой работе</a>
+<div class="story"><p>Леонардо написал «Тайную вечерю» в конце XV века на стене трапезной монастыря Санта-Мария-делле-Грацие в Милане. Он выбрал минуту, когда Христос говорит ученикам, что один из них предаст Его. За столом всё приходит в движение: кто-то вскакивает, кто-то переспрашивает соседа, кто-то отшатывается.</p><p>В коже эта сцена передана рельефом. Фигуры и складки одежды читаются за счёт света и тени, поэтому днём и вечером при лампе работа выглядит по-разному. Лучше всего рельеф виден, когда свет падает сбоку.</p><p>Сюжет связан с общей трапезой, и такую работу часто вешают в столовой. Она подойдёт и для гостиной, и для кабинета, и как подарок на свадьбу, новоселье или семейную годовщину.</p></div>
+<dl><div><dt>Техника</dt><dd>Тиснение по коже</dd></div><div><dt>Материалы</dt><dd>Кожа, дерево</dd></div><div><dt>Упаковка</dt><dd>Синяя коробка с двумя створками</dd></div><div><dt>Что изображено</dt><dd>Христос и двенадцать учеников</dd></div><div><dt>Крепление</dt><dd>Четыре кожаных ремешка</dd></div><div><dt>Как разместить</dt><dd>Столовая, гостиная, кабинет</dd></div><div><dt>Где сделано</dt><dd>Гюмри, Армения</dd></div></dl>
+</div>
+</article>
+<section class="next" aria-labelledby="next">
+<h2 id="next">Другие работы</h2>
+<div class="grid"><a class="card wide" href="last-supper-color.html">
+<div class="pic"><img src="../img/supper-color.webp" width="1280" height="853" alt="" loading="lazy"></div>
+<h3>Тайная вечеря с росписью</h3>
+<p>Цветной рельеф в деревянной раме</p>
+</a><a class="card tall" href="matrona.html">
+<div class="pic"><img class="small" src="../img/matrona-detail.webp" width="513" height="626" alt="" loading="lazy"></div>
+<h3>Матрона Московская</h3>
+<p>Икона</p>
+</a><a class="card " href="prayer.html">
+<div class="pic"><img src="../img/prayer.webp" width="1279" height="1600" alt="" loading="lazy"></div>
+<h3>Отче наш</h3>
+<p>На армянском языке</p>
+</a><a class="card " href="lords-prayer-tan.html">
+<div class="pic"><img src="../img/prayer-tan.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<h3>Отче наш</h3>
+<p>На армянском языке, рыжая кожа</p>
+</a><a class="card tall" href="book-cover-khachkar.html">
+<div class="pic"><img src="../img/cover-khachkar.webp" width="682" height="853" alt="" loading="lazy"></div>
+<h3>Обложка с хачкаром</h3>
+<p>Для книги, с армянским крестом</p>
+</a><a class="card " href="lords-prayer-slavonic.html">
+<div class="pic"><img src="../img/prayer-slavonic.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<h3>Отче наш</h3>
+<p>На церковнославянском языке</p>
+</a><a class="card " href="bible-cover.html">
+<div class="pic"><img src="../img/bible.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<h3>Обложка для Библии</h3>
+<p>С православным крестом</p>
+</a></div>
+<p class="more"><a class="link" href="collection.html">Все работы</a></p>
+</section>
+</main>
+<footer class="foot">
+<p>Gyumri Leather Studio. Гюмри, Армения</p>
+<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+</footer>
+</body>
+</html>

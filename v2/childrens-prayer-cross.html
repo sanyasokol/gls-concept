@@ -1,44 +1,27 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<script>
-(function () {
-  if (document.referrer.indexOf(new URL('.', location.href).href) === 0) return;
-  var saved, lang = 'en';
-  try { saved = localStorage.getItem('gls-lang'); } catch (e) {}
-  [saved].concat(navigator.languages || navigator.language).some(function (l) {
-    var m = /^(ru|en|hy)/i.exec(l);
-    if (m) lang = m[1].toLowerCase();
-    return m;
-  });
-  if (lang !== 'ru') location.replace(lang + '/childrens-prayer-cross.html' + location.search + location.hash);
-})();
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Подвеска в машину с крестом и армянской «Молитвой детей», кожа | Gyumri Leather Studio</title>
-<meta name="description" content="Подвеска «Молитва детей» с крестом. Две стороны: на охристой коже вытиснена молитва детей на армянском, на светлой закреплён крест латунного цвета. Подвеска на кожаном шнурке. Ручная работа, Гюмри, Армения.">
-<meta property="og:title" content="Подвеска в машину с крестом и армянской «Молитвой детей», кожа | Gyumri Leather Studio">
-<meta property="og:description" content="Подвеска «Молитва детей» с крестом. Две стороны: на охристой коже вытиснена молитва детей на армянском, на светлой закреплён крест латунного цвета. Подвеска на кожаном шнурке. Ручная работа, Гюмри, Армения.">
+<title>Rearview Mirror Cross with Armenian Prayer in Leather</title>
+<meta name="description" content="A brass-colored cross on pale leather; on the other side, the Children’s Prayer in Armenian embossed in ochre leather. Hangs on a leather cord.">
+<meta property="og:title" content="Rearview Mirror Cross with Armenian Prayer in Leather">
+<meta property="og:description" content="A brass-colored cross on pale leather; on the other side, the Children’s Prayer in Armenian embossed in ochre leather. Hangs on a leather cord.">
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
 <link rel="icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=b52a5f38">
 </head>
 <body>
-<a class="skip" href="#main">К содержанию</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <a class="name" href="index.html"><img src="../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
-<nav aria-label="Главное меню"><ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
-<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a><details class="lang"><summary aria-label="Язык: Русский"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="childrens-prayer-cross.html" lang="ru" aria-current="true">Русский</a></li><li><a href="en/childrens-prayer-cross.html" hreflang="en" lang="en">English</a></li><li><a href="hy/childrens-prayer-cross.html" hreflang="hy" lang="hy">Հայերեն</a></li></ul></details><script>
+<nav aria-label="Main menu"><ul><li><a href="collection.html">Collection</a></li><li><a href="studio.html">The studio</a></li></ul></nav>
+<div class="side"><a class="write" href="https://wa.me/37494986573">Message us</a><details class="lang"><summary aria-label="Language: English"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="childrens-prayer-cross.html" lang="en" aria-current="true">English</a></li><li><a href="ru/childrens-prayer-cross.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="hy/childrens-prayer-cross.html" hreflang="hy" lang="hy">Հայերեն</a></li></ul></details><script>
 (function () {
   var box = document.querySelector('.lang');
   document.addEventListener('pointerdown', function (e) { if (!box.contains(e.target)) box.open = false; });
-  box.addEventListener('click', function (e) {
-    var a = e.target.closest('a');
-    if (a) try { localStorage.setItem('gls-lang', a.lang); } catch (e) {}
-  });
   box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) box.open = false; });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape' || !box.open) return;
@@ -50,13 +33,13 @@
 </header>
 <main id="main">
 <article class="item">
-<div class="shots" role="group" aria-label="Снимки: Подвеска «Молитва детей» с крестом">
-<div class="reel" tabindex="0" style="--r: 703/879"><img src="img/vremenno/children-ochre.webp" width="703" height="879" alt="Подвеска из охристой кожи с молитвой детей на армянском языке" fetchpriority="high"><img src="img/vremenno/children-ochre-back.webp" width="703" height="879" alt="Обратная сторона подвески: крест латунного цвета на светлой коже"></div>
-<div class="turn"><button class="prev" type="button" aria-label="Предыдущий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<div class="shots" role="group" aria-label="Photos: Children’s Prayer charm with a cross">
+<div class="reel" tabindex="0" style="--r: 703/879"><img src="img/vremenno/children-ochre.webp" width="703" height="879" alt="Ochre leather charm with the Children’s Prayer in Armenian" fetchpriority="high"><img src="img/vremenno/children-ochre-back.webp" width="703" height="879" alt="The other side of the charm: a brass-colored cross on pale leather"></div>
+<div class="turn"><button class="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
 <p class="num" aria-live="polite"><b>1</b> / 2</p>
-<button class="fwd" type="button" aria-label="Следующий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+<button class="fwd" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
 </div><script>
-// Листалка: пальцем работает сама, скрипт добавляет стрелки и счётчик
+
 (function () {
   var box = document.querySelector('.shots'), reel = box.querySelector('.reel'), num = box.querySelector('.num b');
   var n = reel.children.length, now = 0, timer;
@@ -80,55 +63,55 @@
 })();
 </script>
 <div class="about">
-<h1>Подвеска «Молитва детей» с крестом</h1>
-<p class="sub">На армянском, охра</p>
-<p class="txt">Две стороны: на охристой коже вытиснена молитва детей на армянском, на светлой закреплён крест латунного цвета. Подвеска на кожаном шнурке.</p>
-<a class="btn" href="https://wa.me/37494986573">Спросить об этой работе</a>
-<div class="story"><p>Крест здесь самый простой: две гладкие полоски металла без узора. Он закреплён на светлой коже с бархатистой поверхностью, и вокруг него ничего нет. Такую сторону хорошо держать перед глазами в дороге.</p><p>На другой стороне слова, которые произносят дети. Они просят у Бога, давшего им отца и мать, благодати, скромности и любви к Нему. Буквы вытиснены в тон коже, без краски, поэтому молитва не бросается в глаза и открывается, когда берёшь подвеску в руки.</p><p>Рамка и крест одного латунного цвета, охра и светлая кожа к ним близки, и вся вещь выдержана в тёплых песочных тонах. Её можно подарить семье, в которой ждут ребёнка, или повесить в машине, где дети ездят каждый день.</p></div>
-<dl><div><dt>Материал</dt><dd>Кожа</dd></div><div><dt>Рамка и крест</dt><dd>Металл латунного цвета</dd></div><div><dt>Язык</dt><dd>Армянский</dd></div><div><dt>Стороны</dt><dd>Молитва и металлический крест</dd></div><div><dt>Цвет</dt><dd>Охра и светлая кожа</dd></div><div><dt>Подвес</dt><dd>Кожаный шнурок</dd></div><div><dt>Кому подарить</dt><dd>Семье с детьми</dd></div><div><dt>Где сделано</dt><dd>Гюмри, Армения</dd></div></dl><p class="need"><b>Нужно от мастера, <span>вопросы 2.10, 4.1, 4.3</span></b>Снимок временный, с прежнего сайта. Нужны своё фото, размер и из чего сделана вещь</p>
+<h1>Children’s Prayer charm with a cross</h1>
+<p class="sub">In Armenian, ochre</p>
+<p class="txt">Two sides: the Children’s Prayer in Armenian embossed in ochre leather, and a brass-colored cross mounted on pale leather. The charm hangs on a leather cord.</p>
+<a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
+<div class="story"><p>The cross here is as plain as can be: two smooth strips of metal, with no ornament. It is mounted on pale leather with a velvety surface, and nothing else surrounds it. It is a quiet side to have before your eyes on the road.</p><p>The other side holds words spoken by children. They ask God, who gave them a father and a mother, for grace, for modesty and for love of him. The letters are embossed tone on tone, without paint, so the prayer stays discreet until you take the charm in your hand.</p><p>The frame and the cross share one brass color, and the ochre and pale leathers stay close to it, so the whole piece is in warm sandy tones. Give it to a family expecting a child, or hang it in the car your children ride in every day.</p></div>
+<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Frame and cross</dt><dd>Brass-colored metal</dd></div><div><dt>Language</dt><dd>Armenian</dd></div><div><dt>Sides</dt><dd>Prayer on one, metal cross on the other</dd></div><div><dt>Color</dt><dd>Ochre and pale leather</dd></div><div><dt>Cord</dt><dd>Leather</dd></div><div><dt>A gift for</dt><dd>A family with children</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
 </div>
 </article>
 <section class="next" aria-labelledby="next">
-<h2 id="next">Другие работы</h2>
+<h2 id="next">More from the collection</h2>
 <div class="grid"><a class="card " href="childrens-prayer.html">
 <div class="pic"><img src="img/vremenno/children.webp" width="704" height="880" alt="" loading="lazy"></div>
-<h3>Подвеска «Молитва детей»</h3>
-<p>На армянском, красно-коричневая</p>
+<h3>Children’s Prayer charm</h3>
+<p>In Armenian, red-brown</p>
 </a><a class="card " href="travelers-prayer.html">
 <div class="pic"><img src="img/vremenno/road.webp" width="703" height="880" alt="" loading="lazy"></div>
-<h3>Подвеска «Молитва в дорогу»</h3>
-<p>В машину, на армянском языке</p>
+<h3>Traveler’s Prayer car charm</h3>
+<p>For the rearview mirror, in Armenian</p>
 </a><a class="card " href="prayer.html">
 <div class="pic"><img src="img/prayer.webp" width="1279" height="1600" alt="" loading="lazy"></div>
-<h3>Отче наш</h3>
-<p>На армянском языке</p>
+<h3>The Lord’s Prayer</h3>
+<p>In Armenian</p>
 </a><a class="card " href="lords-prayer-tan.html">
 <div class="pic"><img src="img/prayer-tan.webp" width="960" height="1200" alt="" loading="lazy"></div>
-<h3>Отче наш</h3>
-<p>На армянском языке, рыжая кожа</p>
+<h3>The Lord’s Prayer</h3>
+<p>In Armenian, tan leather</p>
 </a><a class="card tall" href="book-cover-khachkar.html">
 <div class="pic"><img src="img/cover-khachkar.webp" width="682" height="853" alt="" loading="lazy"></div>
-<h3>Обложка с хачкаром</h3>
-<p>Для книги, с армянским крестом</p>
+<h3>Khachkar book cover</h3>
+<p>For a book, with an Armenian cross</p>
 </a><a class="card " href="lords-prayer-slavonic.html">
 <div class="pic"><img src="img/prayer-slavonic.webp" width="960" height="1200" alt="" loading="lazy"></div>
-<h3>Отче наш</h3>
-<p>На церковнославянском языке</p>
+<h3>The Lord’s Prayer</h3>
+<p>In Church Slavonic</p>
 </a><a class="card " href="magnet-god-bless-our-home.html">
 <div class="pic"><img src="img/strip-god-bless.webp" width="960" height="1200" alt="" loading="lazy"></div>
-<h3>Магнит «God Bless Our Home»</h3>
-<p>С надписью на английском</p>
+<h3>“God Bless Our Home” magnet</h3>
+<p>With an English inscription</p>
 </a><a class="card " href="magnet-save-and-protect.html">
 <div class="pic"><img src="img/strip-spasi.webp" width="960" height="1200" alt="" loading="lazy"></div>
-<h3>Магнит «Спаси и сохрани»</h3>
-<p>На русском языке</p>
+<h3>“Save and Protect” magnet</h3>
+<p>In Russian</p>
 </a></div>
-<p class="more"><a class="link" href="collection.html">Все работы</a></p>
+<p class="more"><a class="link" href="collection.html">View all pieces</a></p>
 </section>
 </main>
 <footer class="foot">
-<p>Gyumri Leather Studio. Гюмри, Армения</p>
-<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+<p>Gyumri Leather Studio. Gyumri, Armenia</p>
+<ul><li><a href="collection.html">Collection</a></li><li><a href="studio.html">The studio</a></li><li><a href="delivery.html">Shipping and returns</a></li><li><a href="contacts.html">Contact</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Instagram</a></li></ul>
 </footer>
 </body>
 </html>

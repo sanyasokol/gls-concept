@@ -1,44 +1,27 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<script>
-(function () {
-  if (document.referrer.indexOf(new URL('.', location.href).href) === 0) return;
-  var saved, lang = 'en';
-  try { saved = localStorage.getItem('gls-lang'); } catch (e) {}
-  [saved].concat(navigator.languages || navigator.language).some(function (l) {
-    var m = /^(ru|en|hy)/i.exec(l);
-    if (m) lang = m[1].toLowerCase();
-    return m;
-  });
-  if (lang !== 'ru') location.replace(lang + '/matrona.html' + location.search + location.hash);
-})();
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Матрона Московская | Gyumri Leather Studio</title>
-<meta name="description" content="Матрона Московская. Икона. Ручная работа, Гюмри, Армения.">
-<meta property="og:title" content="Матрона Московская | Gyumri Leather Studio">
-<meta property="og:description" content="Матрона Московская. Икона. Ручная работа, Гюмри, Армения.">
+<title>Saint Matrona of Moscow Icon, Painted Leather Relief</title>
+<meta name="description" content="Icon of Saint Matrona of Moscow: embossed and painted leather in a gold-colored frame with a black edge, in a blue box with two doors. Made in Armenia.">
+<meta property="og:title" content="Saint Matrona of Moscow Icon, Painted Leather Relief">
+<meta property="og:description" content="Icon of Saint Matrona of Moscow: embossed and painted leather in a gold-colored frame with a black edge, in a blue box with two doors. Made in Armenia.">
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
 <link rel="icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=b52a5f38">
 </head>
 <body>
-<a class="skip" href="#main">К содержанию</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <a class="name" href="index.html"><img src="../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
-<nav aria-label="Главное меню"><ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
-<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a><details class="lang"><summary aria-label="Язык: Русский"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="matrona.html" lang="ru" aria-current="true">Русский</a></li><li><a href="en/matrona.html" hreflang="en" lang="en">English</a></li><li><a href="hy/matrona.html" hreflang="hy" lang="hy">Հայերեն</a></li></ul></details><script>
+<nav aria-label="Main menu"><ul><li><a href="collection.html">Collection</a></li><li><a href="studio.html">The studio</a></li></ul></nav>
+<div class="side"><a class="write" href="https://wa.me/37494986573">Message us</a><details class="lang"><summary aria-label="Language: English"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="matrona.html" lang="en" aria-current="true">English</a></li><li><a href="ru/matrona.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="hy/matrona.html" hreflang="hy" lang="hy">Հայերեն</a></li></ul></details><script>
 (function () {
   var box = document.querySelector('.lang');
   document.addEventListener('pointerdown', function (e) { if (!box.contains(e.target)) box.open = false; });
-  box.addEventListener('click', function (e) {
-    var a = e.target.closest('a');
-    if (a) try { localStorage.setItem('gls-lang', a.lang); } catch (e) {}
-  });
   box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) box.open = false; });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape' || !box.open) return;
@@ -50,13 +33,13 @@
 </header>
 <main id="main">
 <article class="item">
-<div class="shots" role="group" aria-label="Снимки: Матрона Московская">
-<div class="reel" tabindex="0" style="--r: 513/626"><img class="small" src="img/matrona-detail.webp" width="513" height="626" alt="Икона Матроны Московской из тиснёной кожи: рельеф одежды, нимб, тиснёный орнамент" fetchpriority="high"><img src="img/matrona-tray.webp" width="957" height="1040" alt="Икона в золотой раме с чёрным краем, в открытой коробке"><img src="img/box-closed-tall.webp" width="1117" height="1200" alt="Закрытая синяя коробка с логотипом мастерской"></div>
-<div class="turn"><button class="prev" type="button" aria-label="Предыдущий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<div class="shots" role="group" aria-label="Photos: Saint Matrona of Moscow">
+<div class="reel" tabindex="0" style="--r: 513/626"><img class="small" src="img/matrona-detail.webp" width="513" height="626" alt="Icon of Saint Matrona of Moscow in embossed leather: relief of the robes, halo, embossed ornament" fetchpriority="high"><img src="img/matrona-tray.webp" width="957" height="1040" alt="The icon in a gold-colored frame with a black edge, in its open box"><img src="img/box-closed-tall.webp" width="1117" height="1200" alt="The closed blue box with the studio logo"></div>
+<div class="turn"><button class="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
 <p class="num" aria-live="polite"><b>1</b> / 3</p>
-<button class="fwd" type="button" aria-label="Следующий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+<button class="fwd" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
 </div><script>
-// Листалка: пальцем работает сама, скрипт добавляет стрелки и счётчик
+
 (function () {
   var box = document.querySelector('.shots'), reel = box.querySelector('.reel'), num = box.querySelector('.num b');
   var n = reel.children.length, now = 0, timer;
@@ -80,47 +63,47 @@
 })();
 </script>
 <div class="about">
-<h1>Матрона Московская</h1>
-<p class="sub">Икона</p>
-<p class="txt">Рельеф на коричневой коже расписан: белый платок, зелёная одежда, золотой нимб. По краю идёт тиснёный орнамент, по сторонам от фигуры вытиснено имя святой. Икона лежит в синей коробке с двумя створками.</p>
-<a class="btn" href="https://wa.me/37494986573">Спросить об этой работе</a>
-<div class="story"><p>Матрона Московская родилась в селе Себино Тульской губернии и была незрячей от рождения. К ней приходили за молитвой и советом ещё при жизни. Умерла она 2 мая 1952 года, а сейчас её мощи находятся в Покровском монастыре в Москве, и туда каждый день идут люди.</p><p>На иконе она изображена с закрытыми глазами, в белом платке, завязанном под подбородком. Сначала рисунок вытиснен на коже, потом расписан, поэтому складки платка и одежды видны как рельеф и цвет сразу. Широкая золотая рама отделяет изображение от стены, снаружи её обводит чёрный край.</p><p>Икона найдёт место рядом с домашними образами. Её дарят маме, бабушке, крёстной или тому, кто сам носит имя Матрона.</p></div>
-<dl><div><dt>Техника</dt><dd>Тиснение по коже, роспись</dd></div><div><dt>Материал</dt><dd>Кожа</dd></div><div><dt>Рама</dt><dd>Золотая с чёрным краем</dd></div><div><dt>Упаковка</dt><dd>Синяя коробка с двумя створками</dd></div><div><dt>Что изображено</dt><dd>Святая Матрона Московская</dd></div><div><dt>Как разместить</dt><dd>Рядом с домашними иконами</dd></div><div><dt>Кому подарить</dt><dd>Маме, бабушке, крёстной</dd></div><div><dt>Где сделано</dt><dd>Гюмри, Армения</dd></div></dl>
+<h1>Saint Matrona of Moscow</h1>
+<p class="sub">Icon</p>
+<p class="txt">The relief on brown leather is painted: a white headscarf, green robes, a gold halo. An embossed decorative border runs around the edge, and the saint’s name is embossed across both sides of the figure. The icon comes in a blue box with two doors.</p>
+<a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
+<div class="story"><p>Matrona was born blind in the village of Sebino, in Russia’s Tula province. People came to her for prayer and advice during her lifetime. She died on May 2, 1952. Her relics now rest at the Pokrovsky Convent in Moscow, where people come to pray to her every day.</p><p>The icon shows her with closed eyes, in a white headscarf tied under the chin. The image is embossed first and then painted, so the folds of the scarf and robes are both raised and colored. A wide gold-colored frame sets the image off from the wall, with a black border around the outside.</p><p>It can join the icons you already have at home. It is a gift for a mother, a grandmother, a godmother, or for someone who bears the saint’s name.</p></div>
+<dl><div><dt>Technique</dt><dd>Embossed and painted leather</dd></div><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Frame</dt><dd>Gold-colored, with a black edge</dd></div><div><dt>Packaging</dt><dd>Blue box with two doors</dd></div><div><dt>Image</dt><dd>Saint Matrona of Moscow</dd></div><div><dt>Placement</dt><dd>With your home icons</dd></div><div><dt>A gift for</dt><dd>A mother, grandmother or godmother</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl>
 </div>
 </article>
 <section class="next" aria-labelledby="next">
-<h2 id="next">Другие работы</h2>
+<h2 id="next">More from the collection</h2>
 <div class="grid"><a class="card " href="lords-prayer-slavonic.html">
 <div class="pic"><img src="img/prayer-slavonic.webp" width="960" height="1200" alt="" loading="lazy"></div>
-<h3>Отче наш</h3>
-<p>На церковнославянском языке</p>
+<h3>The Lord’s Prayer</h3>
+<p>In Church Slavonic</p>
 </a><a class="card " href="bible-cover.html">
 <div class="pic"><img src="img/bible.webp" width="960" height="1200" alt="" loading="lazy"></div>
-<h3>Обложка для Библии</h3>
-<p>С православным крестом</p>
+<h3>Bible cover</h3>
+<p>With an Orthodox cross</p>
 </a><a class="card wide" href="last-supper.html">
 <div class="pic"><img src="../img/last-supper-tray.webp" width="866" height="586" alt="" loading="lazy"></div>
-<h3>Тайная вечеря</h3>
-<p>По росписи Леонардо да Винчи</p>
+<h3>The Last Supper</h3>
+<p>After Leonardo da Vinci</p>
 </a><a class="card " href="magnet-save-and-protect.html">
 <div class="pic"><img src="img/strip-spasi.webp" width="960" height="1200" alt="" loading="lazy"></div>
-<h3>Магнит «Спаси и сохрани»</h3>
-<p>На русском языке</p>
+<h3>“Save and Protect” magnet</h3>
+<p>In Russian</p>
 </a><a class="card " href="prayer.html">
 <div class="pic"><img src="img/prayer.webp" width="1279" height="1600" alt="" loading="lazy"></div>
-<h3>Отче наш</h3>
-<p>На армянском языке</p>
+<h3>The Lord’s Prayer</h3>
+<p>In Armenian</p>
 </a><a class="card wide" href="last-supper-color.html">
 <div class="pic"><img src="img/supper-color.webp" width="1280" height="853" alt="" loading="lazy"></div>
-<h3>Тайная вечеря с росписью</h3>
-<p>Цветной рельеф в деревянной раме</p>
+<h3>Painted Last Supper</h3>
+<p>Color relief in a wooden frame</p>
 </a></div>
-<p class="more"><a class="link" href="collection.html">Все работы</a></p>
+<p class="more"><a class="link" href="collection.html">View all pieces</a></p>
 </section>
 </main>
 <footer class="foot">
-<p>Gyumri Leather Studio. Гюмри, Армения</p>
-<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+<p>Gyumri Leather Studio. Gyumri, Armenia</p>
+<ul><li><a href="collection.html">Collection</a></li><li><a href="studio.html">The studio</a></li><li><a href="delivery.html">Shipping and returns</a></li><li><a href="contacts.html">Contact</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Instagram</a></li></ul>
 </footer>
 </body>
 </html>

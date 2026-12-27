@@ -1,44 +1,27 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<script>
-(function () {
-  if (document.referrer.indexOf(new URL('.', location.href).href) === 0) return;
-  var saved, lang = 'en';
-  try { saved = localStorage.getItem('gls-lang'); } catch (e) {}
-  [saved].concat(navigator.languages || navigator.language).some(function (l) {
-    var m = /^(ru|en|hy)/i.exec(l);
-    if (m) lang = m[1].toLowerCase();
-    return m;
-  });
-  if (lang !== 'ru') location.replace(lang + '/lords-prayer-tan.html' + location.search + location.hash);
-})();
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>«Отче наш» на армянском, настенное панно из рыжей кожи | Gyumri Leather Studio</title>
-<meta name="description" content="Отче наш. Армянский текст вытиснен на рыжей коже под аркой, в верхних углах медальоны с крестами. Рама прошита нитью медового цвета, её углы сшиты крест-накрест, сверху два кожаных язычка с отверстиями. Ручная работа, Гюмри, Армения.">
-<meta property="og:title" content="«Отче наш» на армянском, настенное панно из рыжей кожи | Gyumri Leather Studio">
-<meta property="og:description" content="Отче наш. Армянский текст вытиснен на рыжей коже под аркой, в верхних углах медальоны с крестами. Рама прошита нитью медового цвета, её углы сшиты крест-накрест, сверху два кожаных язычка с отверстиями. Ручная работа, Гюмри, Армения.">
+<title>Hayr Mer Prayer in Tan Leather, Armenian Wall Art</title>
+<meta name="description" content="Hayr Mer, the Lord’s Prayer in Armenian, embossed in tan leather beneath an arch with cross medallions. Stitched frame. Made in Gyumri, Armenia.">
+<meta property="og:title" content="Hayr Mer Prayer in Tan Leather, Armenian Wall Art">
+<meta property="og:description" content="Hayr Mer, the Lord’s Prayer in Armenian, embossed in tan leather beneath an arch with cross medallions. Stitched frame. Made in Gyumri, Armenia.">
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
 <link rel="icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=b52a5f38">
 </head>
 <body>
-<a class="skip" href="#main">К содержанию</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <a class="name" href="index.html"><img src="../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
-<nav aria-label="Главное меню"><ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
-<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a><details class="lang"><summary aria-label="Язык: Русский"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="lords-prayer-tan.html" lang="ru" aria-current="true">Русский</a></li><li><a href="en/lords-prayer-tan.html" hreflang="en" lang="en">English</a></li><li><a href="hy/lords-prayer-tan.html" hreflang="hy" lang="hy">Հայերեն</a></li></ul></details><script>
+<nav aria-label="Main menu"><ul><li><a href="collection.html">Collection</a></li><li><a href="studio.html">The studio</a></li></ul></nav>
+<div class="side"><a class="write" href="https://wa.me/37494986573">Message us</a><details class="lang"><summary aria-label="Language: English"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="lords-prayer-tan.html" lang="en" aria-current="true">English</a></li><li><a href="ru/lords-prayer-tan.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="hy/lords-prayer-tan.html" hreflang="hy" lang="hy">Հայերեն</a></li></ul></details><script>
 (function () {
   var box = document.querySelector('.lang');
   document.addEventListener('pointerdown', function (e) { if (!box.contains(e.target)) box.open = false; });
-  box.addEventListener('click', function (e) {
-    var a = e.target.closest('a');
-    if (a) try { localStorage.setItem('gls-lang', a.lang); } catch (e) {}
-  });
   box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) box.open = false; });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape' || !box.open) return;
@@ -50,53 +33,53 @@
 </header>
 <main id="main">
 <article class="item">
-<div class="shots cut"><img src="img/prayer-tan.webp" width="960" height="1200" alt="«Отче наш» на армянском языке в прошитой раме из рыжей кожи с двумя язычками сверху" fetchpriority="high"></div>
+<div class="shots cut"><img src="img/prayer-tan.webp" width="960" height="1200" alt="The Lord’s Prayer in Armenian in a stitched tan leather frame with two tabs at the top" fetchpriority="high"></div>
 <div class="about">
-<h1>Отче наш</h1>
-<p class="sub">На армянском языке, рыжая кожа</p>
-<p class="txt">Армянский текст вытиснен на рыжей коже под аркой, в верхних углах медальоны с крестами. Рама прошита нитью медового цвета, её углы сшиты крест-накрест, сверху два кожаных язычка с отверстиями.</p>
-<a class="btn" href="https://wa.me/37494986573">Спросить об этой работе</a>
-<div class="story"><p>Вверху заголовок «Молитва Господня» по-армянски, под ним весь текст, до последнего «Аминь». Буквы вытиснены на той же рыжей коже, из которой сделана рама. Их видно по тени и можно прочесть пальцами.</p><p>Армянский алфавит создал Месроп Маштоц в начале V века, и Библия стала одной из первых книг на нём. Поэтому молитва, записанная этими буквами, для армян значит больше, чем просто текст. Арка и кресты в медальонах продолжают ту же мысль: страница похожа на вход в церковь.</p><p>От другой нашей армянской молитвы эта отличается цветом: здесь и рама, и текст одного тёплого рыжего тона. По раме идёт крупная строчка медового цвета. Над заголовком расходятся лучи, под ними маленький крест. Она будет к месту на светлой стене, рядом с деревом и тканью.</p></div>
-<dl><div><dt>Техника</dt><dd>Тиснение</dd></div><div><dt>Материал</dt><dd>Кожа</dd></div><div><dt>Язык</dt><dd>Армянский</dd></div><div><dt>Надпись</dt><dd>Молитва «Отче наш» полностью</dd></div><div><dt>Цвет</dt><dd>Рыже-коричневый</dd></div><div><dt>Край</dt><dd>Прошит нитью медового цвета</dd></div><div><dt>Как разместить</dt><dd>На стену</dd></div><div><dt>Где сделано</dt><dd>Гюмри, Армения</dd></div></dl>
+<h1>Hayr Mer in tan leather</h1>
+<p class="sub">In Armenian</p>
+<p class="txt">The Armenian text is embossed in tan leather beneath an arch, with cross medallions in the upper corners. The frame is stitched with honey-colored thread, its corners are joined with crisscross stitches, and two leather tabs with holes rise at the top.</p>
+<a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
+<div class="story"><p>The heading, “The Lord’s Prayer” in Armenian, stands at the top, with the whole text below it down to the final “Amen.” The letters are embossed in the same tan leather as the frame. You see them by their shadow, and you can read them with your fingertips.</p><p>Mesrop Mashtots created the Armenian alphabet in the early 5th century, and the Bible was among the first books written in it. That is why a prayer in these letters means more to Armenians than the words alone. The arch and the medallion crosses carry the thought further: the page resembles the entrance to a church.</p><p>It differs from our other Armenian prayer in its color: here the frame and the text panel share one warm tan. Large honey-colored stitches run around the frame. Above the heading, rays spread out over a small cross. The piece sits well on a pale wall, near wood and fabric.</p></div>
+<dl><div><dt>Technique</dt><dd>Embossing</dd></div><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Language</dt><dd>Armenian</dd></div><div><dt>Inscription</dt><dd>The full text of the Lord’s Prayer</dd></div><div><dt>Color</dt><dd>Tan-brown</dd></div><div><dt>Edge</dt><dd>Stitched in honey-colored thread</dd></div><div><dt>Placement</dt><dd>On the wall</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl>
 </div>
 </article>
 <section class="next" aria-labelledby="next">
-<h2 id="next">Другие работы</h2>
+<h2 id="next">More from the collection</h2>
 <div class="grid"><a class="card " href="prayer.html">
 <div class="pic"><img src="img/prayer.webp" width="1279" height="1600" alt="" loading="lazy"></div>
-<h3>Отче наш</h3>
-<p>На армянском языке</p>
+<h3>The Lord’s Prayer</h3>
+<p>In Armenian</p>
 </a><a class="card " href="lords-prayer-slavonic.html">
 <div class="pic"><img src="img/prayer-slavonic.webp" width="960" height="1200" alt="" loading="lazy"></div>
-<h3>Отче наш</h3>
-<p>На церковнославянском языке</p>
+<h3>The Lord’s Prayer</h3>
+<p>In Church Slavonic</p>
 </a><a class="card tall" href="book-cover-khachkar.html">
 <div class="pic"><img src="img/cover-khachkar.webp" width="682" height="853" alt="" loading="lazy"></div>
-<h3>Обложка с хачкаром</h3>
-<p>Для книги, с армянским крестом</p>
+<h3>Khachkar book cover</h3>
+<p>For a book, with an Armenian cross</p>
 </a><a class="card " href="travelers-prayer.html">
 <div class="pic"><img src="img/vremenno/road.webp" width="703" height="880" alt="" loading="lazy"></div>
-<h3>Подвеска «Молитва в дорогу»</h3>
-<p>В машину, на армянском языке</p>
+<h3>Traveler’s Prayer car charm</h3>
+<p>For the rearview mirror, in Armenian</p>
 </a><a class="card wide" href="last-supper.html">
 <div class="pic"><img src="../img/last-supper-tray.webp" width="866" height="586" alt="" loading="lazy"></div>
-<h3>Тайная вечеря</h3>
-<p>По росписи Леонардо да Винчи</p>
+<h3>The Last Supper</h3>
+<p>After Leonardo da Vinci</p>
 </a><a class="card " href="childrens-prayer.html">
 <div class="pic"><img src="img/vremenno/children.webp" width="704" height="880" alt="" loading="lazy"></div>
-<h3>Подвеска «Молитва детей»</h3>
-<p>На армянском, красно-коричневая</p>
+<h3>Children’s Prayer charm</h3>
+<p>In Armenian, red-brown</p>
 </a><a class="card tall" href="matrona.html">
 <div class="pic"><img class="small" src="img/matrona-detail.webp" width="513" height="626" alt="" loading="lazy"></div>
-<h3>Матрона Московская</h3>
-<p>Икона</p>
+<h3>Saint Matrona of Moscow</h3>
+<p>Icon</p>
 </a></div>
-<p class="more"><a class="link" href="collection.html">Все работы</a></p>
+<p class="more"><a class="link" href="collection.html">View all pieces</a></p>
 </section>
 </main>
 <footer class="foot">
-<p>Gyumri Leather Studio. Гюмри, Армения</p>
-<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+<p>Gyumri Leather Studio. Gyumri, Armenia</p>
+<ul><li><a href="collection.html">Collection</a></li><li><a href="studio.html">The studio</a></li><li><a href="delivery.html">Shipping and returns</a></li><li><a href="contacts.html">Contact</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Instagram</a></li></ul>
 </footer>
 </body>
 </html>
