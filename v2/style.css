@@ -1,6 +1,8 @@
 /* Gyumri Leather Studio, второй облик. Шрифты общие с первым прототипом. */
 @font-face { font-family: "GLS Serif"; src: url(../fonts/source-serif-cyrillic.woff2) format("woff2"); font-weight: 300 500; font-display: swap; }
 @font-face { font-family: "GLS Sans"; src: url(../fonts/commissioner.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: "GLS Serif"; src: url(../fonts/noto-serif-armenian.ttf) format("truetype"); font-weight: 300 500; font-display: swap; unicode-range: U+0530-058F, U+FB13-FB17; }
+@font-face { font-family: "GLS Sans"; src: url(../fonts/noto-sans-armenian.woff2) format("woff2"); font-weight: 400 600; font-display: swap; unicode-range: U+0530-058F, U+FB13-FB17; }
 :root {
   --blue: #1b3460;   /* ткань коробки в тени */
   --gold: #dcc27a;   /* накладка на коробке */
@@ -24,6 +26,7 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .blue :focus-visible { outline-color: #fff; }
 h1, h2 { font: 300 clamp(2.125rem, 4vw, 3.75rem)/1.1 "GLS Serif", Georgia, serif; letter-spacing: -.015em; text-wrap: balance; }
+:lang(hy) :is(h1, h2) { font-weight: 400; }  /* армянский шрифт одной толщины, латиница рядом не должна быть тоньше */
 h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 10px; top: 10px; z-index: 9; padding: 10px 16px; background: var(--page); }
@@ -151,7 +154,7 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .about .story { margin-top: 36px; }
 .about .story p + p { margin-top: 1em; }
 .about dl { margin-top: 36px; border-top: 1px solid var(--line); }
-.about dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: .9375rem; }
+.about dl div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: .9375rem; }
 .about dt { color: var(--soft); }
 .next { padding-top: var(--space); }
 .next h2 { text-align: center; margin-bottom: clamp(32px, 4vw, 56px); }
@@ -189,7 +192,7 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 
 @media (max-width: 1000px) {
   .all .card:not(.wide, .tall, .half) { grid-column: span 6; }
-  .item { grid-template-columns: 1fr; }
+  .item { grid-template-columns: minmax(0, 1fr); }
   .shots { position: relative; top: 0; }
   .shots > img { max-height: none; }
   .hero { grid-template-columns: 1fr; height: auto; min-height: 0; max-height: none; }
@@ -198,13 +201,12 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 }
 @media (max-width: 760px) {
   .top { grid-template-columns: 1fr auto; padding-block: 10px 4px; }
-  .top .name { grid-area: 1 / 1 / 2 / -1; justify-self: center; font-size: 1.3125rem; }
+  .top .name { grid-area: 1 / 1 / 2 / -1; justify-self: start; font-size: 1.3125rem; }
   .top nav { grid-area: 2 / 1; }
   .top .side { grid-area: 2 / 2; }
-  /* на телефоне в строке с названием - только второй язык */
-  .top .lang { position: absolute; top: 5px; right: var(--edge); }
-  .top .lang span { display: none; }
-  .top .lang a { padding: 12px; margin: 0 -12px 0 0; }
+  /* на телефоне языки стоят справа в строке с названием */
+  .top .lang { position: absolute; top: 10px; right: var(--edge); gap: 10px; line-height: 36px; font-size: .875rem; }
+  .top .lang a { padding: 10px 5px; margin: -10px -5px; }
   .name img { height: 36px; }
   .hero .view { aspect-ratio: 4 / 5; }
   .next .card:nth-child(3) { display: none; }  /* в два столбца третья осталась бы одна */
@@ -219,5 +221,7 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
   .box { --h: calc((100vw - 2 * var(--edge)) / 1.478); }
   .box.tall { --h: 84vw; }
 }
-@media (max-width: 370px) { .top .name { justify-self: start; } }
+main { overflow-wrap: break-word; }  /* длинное слово на узком телефоне переносится, а не распирает страницу */
+@media (max-width: 385px) { .top .name { gap: 10px; font-size: 1.125rem; } .about dl div { grid-template-columns: 7em minmax(0, 1fr); gap: 12px; } }
+@media (max-width: 355px) { .top .name img { width: 0; } .top .name { gap: 0; font-size: 1rem; } main h2 { font-size: 1.6875rem; } }
 @media (prefers-reduced-motion: reduce) { .hero img { transition: none; } }
