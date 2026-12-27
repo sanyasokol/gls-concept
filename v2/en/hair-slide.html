@@ -36,7 +36,7 @@
   function show(i) { now = (i + n) % n; num.textContent = now + 1; }
   function go(step) {
     show(now + step);
-    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   box.querySelector('.prev').onclick = function () { go(-1); };
   box.querySelector('.fwd').onclick = function () { go(1); };
@@ -56,7 +56,8 @@
 <p class="sub">Leather with a wooden stick</p>
 <p class="txt">A curved piece of brown leather with a cut-out flower pattern. A wooden stick passes through two holes to hold the hair.</p>
 <a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
-<dl><div><dt>Materials</dt><dd>Leather, wood</dd></div><div><dt>Color</dt><dd>Brown</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
+<div class="story"><p>The barrette comes in two parts, with no springs or clasps. Gather your hair, lay the leather piece over it, and slide the stick in through one hole, under the hair and out through the other. To let your hair down, just pull the stick out.</p><p>The pattern is cut right through: round holes at the center and six diamonds around them make a flower, and the color of your hair shows through. The edges of the leather are wavy and much darker than the middle. The stick is carved from pale wood, tapers toward the tip and ends in a shaped head at the top.</p><p>Use it for a bun, a half-up style, or to hold a thick ponytail. It goes with a linen dress, a sweater or a simple shirt. A gift for someone with long hair and a love of wood and leather.</p></div>
+<dl><div><dt>Materials</dt><dd>Leather, wood</dd></div><div><dt>Color</dt><dd>Brown</dd></div><div><dt>Parts</dt><dd>Leather piece and stick</dd></div><div><dt>Pattern</dt><dd>Cut-out flower</dd></div><div><dt>Use</dt><dd>Bun, ponytail, half-up hair</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
 </div>
 </article>
 <section class="next" aria-labelledby="next">

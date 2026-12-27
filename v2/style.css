@@ -126,11 +126,12 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .head { padding: clamp(48px, 6vw, 92px) var(--edge) clamp(36px, 4vw, 60px); text-align: center; }
 .end { height: var(--space); }
 
-/* Страница работы: снимки слева, текст стоит справа */
+/* Страница работы: снимки слева стоят на месте, длинный текст справа прокручивается */
 .item { display: grid; grid-template-columns: 7fr 5fr; align-items: start; }
-.shots { position: relative; min-width: 0; }
+.shots { position: sticky; top: 73px; min-width: 0; }
 .shots img { background: var(--sand); }
-.reel { display: flex; width: 100%; aspect-ratio: var(--r); max-height: calc(100svh - 137px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--sand); }
+.shots > img { max-height: calc(100svh - 73px); object-fit: contain; }  /* один снимок: целиком под шапкой, пока закреплён */
+.reel { display: flex; gap: 2px; width: 100%; aspect-ratio: var(--r); max-height: calc(100svh - 137px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--sand); }
 .reel::-webkit-scrollbar { display: none; }
 .reel:focus-visible { outline-offset: -4px; }
 .reel img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; scroll-snap-align: start; scroll-snap-stop: always; }
@@ -142,11 +143,13 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .num { min-width: 3.5em; text-align: center; font-variant-numeric: tabular-nums; }
 @media (hover: hover) { .turn button:hover { background: var(--ink); color: var(--page); } }
 .num b { font-weight: 400; }
-.about { position: sticky; top: 73px; padding: clamp(32px, 5vw, 84px) clamp(24px, 5vw, 88px); }
+.about { padding: clamp(32px, 5vw, 84px) clamp(24px, 5vw, 88px); }
 .about h1 { font-size: clamp(2rem, 3vw, 3rem); }
 .about .sub { margin-top: 12px; color: var(--soft); font-size: 1.0625rem; }
 .about .txt { margin: 28px 0; }
 .about .btn { display: block; text-align: center; }
+.about .story { margin-top: 36px; }
+.about .story p + p { margin-top: 1em; }
 .about dl { margin-top: 36px; border-top: 1px solid var(--line); }
 .about dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: .9375rem; }
 .about dt { color: var(--soft); }
@@ -187,7 +190,8 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 @media (max-width: 1000px) {
   .all .card:not(.wide, .tall, .half) { grid-column: span 6; }
   .item { grid-template-columns: 1fr; }
-  .about { position: static; }
+  .shots { position: relative; top: 0; }
+  .shots > img { max-height: none; }
   .hero { grid-template-columns: 1fr; height: auto; min-height: 0; max-height: none; }
   .hero .view { grid-area: auto; height: auto; aspect-ratio: 1; -webkit-mask: none; mask: none; }
   .hero .words { grid-area: auto; padding: 32px var(--edge) 56px; }

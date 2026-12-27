@@ -36,7 +36,7 @@
   function show(i) { now = (i + n) % n; num.textContent = now + 1; }
   function go(step) {
     show(now + step);
-    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   box.querySelector('.prev').onclick = function () { go(-1); };
   box.querySelector('.fwd').onclick = function () { go(1); };
@@ -56,7 +56,8 @@
 <p class="sub">Red-brown or black</p>
 <p class="txt">A leather belt with a stitched edge and two keeper loops. The rectangular buckle has the color of aged brass.</p>
 <a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
-<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Colors</dt><dd>Red-brown, black</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
+<div class="story"><p>A belt for every day, with a large open buckle. The metal has an aged look, dark on the frame and lighter along the edges. With a buckle like this, the belt does not look too formal, and it is easier to wear with ordinary clothes.</p><p>The red-brown belt has tan stitching that stands out against the glossy leather. On the black one the thread is black too, which gives it a dressier look. The tip is angled on both sides, a metal rivet sits by the buckle, and two loops hold the loose end.</p><p>Wear it with jeans, chinos or work pants, the brown with brown shoes and the black with black. To get the length right, measure a belt that fits you, from the base of the prong to the hole you use, and message us with that size.</p></div>
+<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Colors</dt><dd>Red-brown, black</dd></div><div><dt>Buckle</dt><dd>Rectangular, aged-brass color</dd></div><div><dt>Thread</dt><dd>Tan or black</dd></div><div><dt>Use</dt><dd>Jeans, chinos, work pants</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
 </div>
 </article>
 <section class="next" aria-labelledby="next">

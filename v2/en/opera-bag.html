@@ -36,7 +36,7 @@
   function show(i) { now = (i + n) % n; num.textContent = now + 1; }
   function go(step) {
     show(now + step);
-    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   box.querySelector('.prev').onclick = function () { go(-1); };
   box.querySelector('.fwd').onclick = function () { go(1); };
@@ -56,7 +56,8 @@
 <p class="sub">Embossed leather</p>
 <p class="txt">The façade of the Yerevan Opera House is embossed on the front. The leather handles are laced with cord, and the top closes with a zipper.</p>
 <a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
-<dl><div><dt>Technique</dt><dd>Embossing</dd></div><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Closure</dt><dd>Zipper</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl>
+<div class="story"><p>The opera house in Yerevan was designed by Alexander Tamanian, the architect who shaped the Armenian capital, and opened in 1933. Two halls share one roof: the Spendiaryan opera theater and the Khachaturian concert hall. The square beside it is one of the city’s favorite meeting places.</p><p>The building is embossed on a patch pocket, with its rounded façade and rows of arches and windows. The handles are rolled from leather and laced along their full length, then fixed at the base with shaped tabs. The stitching along the edges is lighter than the leather and outlines the shape of the bag.</p><p>The bag keeps its shape and works for every day: the office, a walk, an evening at the theater. The outside pocket is handy for tickets and small things you want within reach. It is also a gift for someone who loves Yerevan, or who has not been back in years.</p></div>
+<dl><div><dt>Technique</dt><dd>Embossing</dd></div><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Closure</dt><dd>Zipper</dd></div><div><dt>Image</dt><dd>Yerevan Opera House</dd></div><div><dt>Pocket</dt><dd>Patch pocket on the front</dd></div><div><dt>Handles</dt><dd>Leather, laced with cord</dd></div><div><dt>Color</dt><dd>Brown</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl>
 </div>
 </article>
 <section class="next" aria-labelledby="next">

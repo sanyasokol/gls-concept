@@ -36,7 +36,7 @@
   function show(i) { now = (i + n) % n; num.textContent = now + 1; }
   function go(step) {
     show(now + step);
-    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   box.querySelector('.prev').onclick = function () { go(-1); };
   box.querySelector('.fwd').onclick = function () { go(1); };
@@ -56,7 +56,8 @@
 <p class="sub">Black, with a fine dot pattern</p>
 <p class="txt">The leather outside is covered in fine dots, repeated on the front pockets inside. The rest of the interior is smooth, and the edge is stitched in black thread.</p>
 <a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
-<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Color</dt><dd>Black</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
+<div class="story"><p>From a distance the wallet is simply black. Up close you see that it is covered in small dots, set in even rows. The pattern brings to mind carbon fiber or the grip of a sports steering wheel. The dots catch the light, and the surface keeps shifting a little.</p><p>Open it, and the pattern carries on across the two front pockets. The leather next to them is smooth, so the pocket edges are easy to tell apart by eye and by touch. Cards stand one behind another on the left, a pocket with an arched edge sits on the right, and a long compartment for banknotes runs behind.</p><p>It looks modern, with little of the old classic about it. Choose it for someone who likes cars, technology and clean lines. It lies flat in the pocket of jeans or a jacket.</p></div>
+<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Color</dt><dd>Black</dd></div><div><dt>Inside</dt><dd>Card pockets, banknote compartment</dd></div><div><dt>Surface</dt><dd>Fine dots in rows</dd></div><div><dt>Fold</dt><dd>In half</dd></div><div><dt>Thread</dt><dd>Black</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
 </div>
 </article>
 <section class="next" aria-labelledby="next">

@@ -36,7 +36,7 @@
   function show(i) { now = (i + n) % n; num.textContent = now + 1; }
   function go(step) {
     show(now + step);
-    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   box.querySelector('.prev').onclick = function () { go(-1); };
   box.querySelector('.fwd').onclick = function () { go(1); };
@@ -56,7 +56,8 @@
 <p class="sub">In Armenian</p>
 <p class="txt">The text of the prayer sits beneath an arch, with cross medallions in the upper corners. The frame hangs by leather loops from a bar with a foliate ornament, and its corners are joined with crisscross stitching.</p>
 <a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
-<dl><div><dt>Frame</dt><dd>Leather, stitched along the edge</dd></div><div><dt>Language</dt><dd>Armenian</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl>
+<div class="story"><p>The Lord’s Prayer is the one Christ taught his disciples. It appears in the Gospels of Matthew and Luke. Armenians say it in Grabar, the ancient language of their Church, where it opens with the words “Hayr mer,” “Our Father.”</p><p>The arch above the text recalls a church portal, as if you were stepping into the prayer. Cross medallions stand on either side of it, like carving in stone. The panel is dark with a bronze sheen, and the tan frame looks brighter beside it. The large stitches on the frame are left in plain sight, and the corners are sewn crosswise.</p><p>It belongs where the family gathers, or in the room where they pray. For an Armenian family living far from Armenia, it also puts their own alphabet on the wall. It is a gift for a christening, a wedding or a first home.</p></div>
+<dl><div><dt>Frame</dt><dd>Leather, stitched along the edge</dd></div><div><dt>Language</dt><dd>Armenian</dd></div><div><dt>Inscription</dt><dd>The full text of the Lord’s Prayer</dd></div><div><dt>Fastening</dt><dd>Hung from the bar by leather loops</dd></div><div><dt>Placement</dt><dd>On the wall</dd></div><div><dt>A gift for</dt><dd>For a christening, wedding or new home</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl>
 </div>
 </article>
 <section class="next" aria-labelledby="next">

@@ -36,7 +36,7 @@
   function show(i) { now = (i + n) % n; num.textContent = now + 1; }
   function go(step) {
     show(now + step);
-    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   box.querySelector('.prev').onclick = function () { go(-1); };
   box.querySelector('.fwd').onclick = function () { go(1); };
@@ -56,7 +56,8 @@
 <p class="sub">With cream stitching</p>
 <p class="txt">Tan leather with bold cream stitching along the edge. Inside, card pockets on the left and a pocket with a flap on the right.</p>
 <a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
-<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Color</dt><dd>Tan</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
+<div class="story"><p>The stitching is the point here. The thread is pale and thick, the stitch is long, and you can count each one. It outlines the wallet on the outside and follows every pocket inside, so you can trace how the piece was put together.</p><p>The tan leather varies in shade inside and out, honey in some places and closer to brick in others. Light leather usually darkens with handling and sunlight, so the shade may change over time. For some people that is the whole reason to choose tan.</p><p>The pocket on the right closes with a flap and is handy for coins, a SIM card or a spare key. Cards sit on the left, and banknotes lie at full length behind. The wallet looks good with jeans, suede and brown shoes.</p></div>
+<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Color</dt><dd>Tan</dd></div><div><dt>Inside</dt><dd>Card pockets, flap pocket, banknote compartment</dd></div><div><dt>Thread</dt><dd>Cream, contrasting</dd></div><div><dt>Fold</dt><dd>In half</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
 </div>
 </article>
 <section class="next" aria-labelledby="next">

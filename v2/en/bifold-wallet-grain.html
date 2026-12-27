@@ -36,7 +36,7 @@
   function show(i) { now = (i + n) % n; num.textContent = now + 1; }
   function go(step) {
     show(now + step);
-    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   box.querySelector('.prev').onclick = function () { go(-1); };
   box.querySelector('.fwd').onclick = function () { go(1); };
@@ -56,7 +56,8 @@
 <p class="sub">Grained leather</p>
 <p class="txt">The wallet folds in half. There are three card pockets on each side, and the edge is stitched in black thread.</p>
 <a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
-<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Color</dt><dd>Black</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
+<div class="story"><p>This is a wallet you want to hold. The leather is grained and uneven to the touch, and small scratches show less on it than on a smooth surface. Your fingers know it in a pocket without looking.</p><p>Inside, everything is symmetrical: cards can be split between the two sides, say work on the left and personal on the right. The pockets are cut in a wave, so each card offers a corner to your thumb. Behind them runs a compartment for banknotes.</p><p>Every pocket is in plain view. The wallet is for someone who uses cards every day and rarely carries coins. The black color and calm shape make it an easy gift for a father, a brother or a colleague.</p></div>
+<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Color</dt><dd>Black</dd></div><div><dt>Inside</dt><dd>Six card pockets, banknote compartment</dd></div><div><dt>Surface</dt><dd>Grained, matte</dd></div><div><dt>Fold</dt><dd>In half</dd></div><div><dt>Thread</dt><dd>Black</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
 </div>
 </article>
 <section class="next" aria-labelledby="next">

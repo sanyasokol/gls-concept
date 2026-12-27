@@ -36,7 +36,7 @@
   function show(i) { now = (i + n) % n; num.textContent = now + 1; }
   function go(step) {
     show(now + step);
-    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   box.querySelector('.prev').onclick = function () { go(-1); };
   box.querySelector('.fwd').onclick = function () { go(1); };
@@ -56,7 +56,8 @@
 <p class="sub">After Leonardo da Vinci</p>
 <p class="txt">Four leather ties hold the relief inside a wooden frame, so it never touches the wood. The piece comes in a blue box with two doors and a gold-colored lining.</p>
 <a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
-<dl><div><dt>Technique</dt><dd>Embossed leather</dd></div><div><dt>Materials</dt><dd>Leather, wood</dd></div><div><dt>Packaging</dt><dd>Blue box with two doors</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl>
+<div class="story"><p>Leonardo painted The Last Supper at the end of the 15th century on the refectory wall of the Santa Maria delle Grazie convent in Milan. He chose the moment when Christ tells the disciples that one of them will betray him. The whole table stirs: one man jumps to his feet, another questions his neighbor, a third draws back.</p><p>In leather the scene is told through relief. Light and shadow bring out the figures and the folds of their clothes, so the piece looks different by day and by lamplight. The relief shows best when the light comes from the side.</p><p>The subject is a shared meal, so the dining room is a natural place for it. It suits a living room or a study just as well, and makes a gift for a wedding, a new home or an anniversary.</p></div>
+<dl><div><dt>Technique</dt><dd>Embossed leather</dd></div><div><dt>Materials</dt><dd>Leather, wood</dd></div><div><dt>Packaging</dt><dd>Blue box with two doors</dd></div><div><dt>Image</dt><dd>Christ and the twelve disciples</dd></div><div><dt>Fastening</dt><dd>Four leather ties</dd></div><div><dt>Placement</dt><dd>Dining room, living room, study</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl>
 </div>
 </article>
 <section class="next" aria-labelledby="next">

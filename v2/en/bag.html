@@ -36,7 +36,7 @@
   function show(i) { now = (i + n) % n; num.textContent = now + 1; }
   function go(step) {
     show(now + step);
-    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   box.querySelector('.prev').onclick = function () { go(-1); };
   box.querySelector('.fwd').onclick = function () { go(1); };
@@ -56,7 +56,8 @@
 <p class="sub">Brown, with a zipper</p>
 <p class="txt">The front is left plain, showing the color of the leather and the stitching along the edge. The leather handles are laced with cord.</p>
 <a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
-<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Closure</dt><dd>Zipper</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl>
+<div class="story"><p>This bag carries no picture and no lettering, so the leather itself is what you see. The brown shifts from honey to dark, with natural lines and patches here and there. They are how you tell one bag from another.</p><p>Seen from above, the layout is clear. A compartment with a metal zipper runs down the middle, with open space on either side. Wallet, keys and phone go behind the zipper, while a book, a folder or a scarf fits next to it. The side panels fold inward.</p><p>The round handles are laced with cord and comfortable to hold. The edges are stitched. The bag is not tied to a season or an occasion: wear it with a coat or with jeans, to work or on the weekend.</p></div>
+<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Closure</dt><dd>Zipper</dd></div><div><dt>Color</dt><dd>Brown</dd></div><div><dt>Inside</dt><dd>Zippered compartment with open space on both sides</dd></div><div><dt>Handles</dt><dd>Leather, laced with cord</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl>
 </div>
 </article>
 <section class="next" aria-labelledby="next">

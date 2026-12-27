@@ -36,7 +36,7 @@
   function show(i) { now = (i + n) % n; num.textContent = now + 1; }
   function go(step) {
     show(now + step);
-    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   box.querySelector('.prev').onclick = function () { go(-1); };
   box.querySelector('.fwd').onclick = function () { go(1); };
@@ -56,7 +56,8 @@
 <p class="sub">Icon</p>
 <p class="txt">The relief on brown leather is painted: a white headscarf, green robes, a gold halo. An embossed decorative border runs around the edge, and the saint’s name is embossed across both sides of the figure. The icon comes in a blue box with two doors.</p>
 <a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
-<dl><div><dt>Technique</dt><dd>Embossed and painted leather</dd></div><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Frame</dt><dd>Gold with a black edge</dd></div><div><dt>Packaging</dt><dd>Blue box with two doors</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl>
+<div class="story"><p>Matrona was born blind in the village of Sebino, in Russia’s Tula province. People came to her for prayer and advice during her lifetime. She died on May 2, 1952. Her relics now rest at the Pokrovsky Convent in Moscow, where people come to pray to her every day.</p><p>The icon shows her with closed eyes, in a white headscarf tied under the chin. The image is embossed first and then painted, so the folds of the scarf and robes are both raised and colored. A wide gold frame sets the image off from the wall, with a black border around the outside.</p><p>It can join the icons you already have at home. It is a gift for a mother, a grandmother, a godmother, or for someone who bears the saint’s name.</p></div>
+<dl><div><dt>Technique</dt><dd>Embossed and painted leather</dd></div><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Frame</dt><dd>Gold with a black edge</dd></div><div><dt>Packaging</dt><dd>Blue box with two doors</dd></div><div><dt>Image</dt><dd>Saint Matrona of Moscow</dd></div><div><dt>Placement</dt><dd>With your home icons</dd></div><div><dt>A gift for</dt><dd>A mother, grandmother or godmother</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl>
 </div>
 </article>
 <section class="next" aria-labelledby="next">

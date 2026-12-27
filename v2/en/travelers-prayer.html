@@ -36,7 +36,7 @@
   function show(i) { now = (i + n) % n; num.textContent = now + 1; }
   function go(step) {
     show(now + step);
-    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   box.querySelector('.prev').onclick = function () { go(-1); };
   box.querySelector('.fwd').onclick = function () { go(1); };
@@ -56,7 +56,8 @@
 <p class="sub">For the rearview mirror, in Armenian</p>
 <p class="txt">A prayer for the road in Armenian on one side, a raised cross beneath an arch on the other. The leather is held in a brass-colored frame and hangs on a leather cord.</p>
 <a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
-<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Frame</dt><dd>Brass-colored metal</dd></div><div><dt>Language</dt><dd>Armenian</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
+<div class="story"><p>This is a prayer of the Armenian Church. It asks the Lord to direct our steps into the way of peace, and to lead our souls, and those of all the faithful, along the path of righteousness to eternal life. The text is short enough to fit the charm in full, together with its heading, “Prayer for the Road.”</p><p>The frame is made of four metal rods that cross at the corners. The leather inside does not touch them: it is stretched on four twisted wires, one at each corner. Turn the charm over and you find a cross on a tall stem beneath a curved arch, in the spirit of the crosses carved on Armenian stones known as khachkars.</p><p>Hang it from the rearview mirror, or at home by the door, where you will see it on your way out. Give it to someone with a first car, a long commute or a long journey ahead.</p></div>
+<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Frame</dt><dd>Brass-colored metal</dd></div><div><dt>Language</dt><dd>Armenian</dd></div><div><dt>Sides</dt><dd>Prayer on one, cross beneath an arch on the other</dd></div><div><dt>Fastening</dt><dd>Leather stretched on twisted wire</dd></div><div><dt>Cord</dt><dd>Leather</dd></div><div><dt>A gift for</dt><dd>A driver or a traveler</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
 </div>
 </article>
 <section class="next" aria-labelledby="next">

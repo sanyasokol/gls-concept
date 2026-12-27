@@ -36,7 +36,7 @@
   function show(i) { now = (i + n) % n; num.textContent = now + 1; }
   function go(step) {
     show(now + step);
-    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   box.querySelector('.prev').onclick = function () { go(-1); };
   box.querySelector('.fwd').onclick = function () { go(1); };
@@ -56,7 +56,8 @@
 <p class="sub">Коричневая, на молнии</p>
 <p class="txt">Лицевая сторона без рисунка: видны цвет кожи и шов по краю. Ручки из кожи прошиты шнуром.</p>
 <a class="btn" href="https://wa.me/37494986573">Спросить об этой работе</a>
-<dl><div><dt>Материал</dt><dd>Кожа</dd></div><div><dt>Застёжка</dt><dd>Молния</dd></div><div><dt>Где сделано</dt><dd>Гюмри, Армения</dd></div></dl>
+<div class="story"><p>На этой сумке нет ни рисунка, ни надписи. Смотреть остаётся на саму кожу: коричневый цвет переходит от медового к тёмному, местами видны естественные линии и пятна. Именно по ним одну сумку отличишь от другой.</p><p>Сверху видно, как она устроена. Посередине отделение на металлической молнии, по обе стороны от него открытые отделения. В закрытое удобно убрать кошелёк, ключи и телефон, а книгу, папку или шарф положить рядом. Боковые стенки складываются внутрь.</p><p>Ручки круглые, обшиты шнуром, их удобно держать в руке. Края прошиты. Сумка не привязана ни к сезону, ни к поводу: её можно носить с пальто и с джинсами, на работу и в выходные.</p></div>
+<dl><div><dt>Материал</dt><dd>Кожа</dd></div><div><dt>Застёжка</dt><dd>Молния</dd></div><div><dt>Цвет</dt><dd>Коричневый</dd></div><div><dt>Внутри</dt><dd>Отделение на молнии и открытые по бокам</dd></div><div><dt>Ручки</dt><dd>Кожаные, обшиты шнуром</dd></div><div><dt>Где сделано</dt><dd>Гюмри, Армения</dd></div></dl>
 </div>
 </article>
 <section class="next" aria-labelledby="next">

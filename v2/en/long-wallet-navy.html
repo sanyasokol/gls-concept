@@ -36,7 +36,7 @@
   function show(i) { now = (i + n) % n; num.textContent = now + 1; }
   function go(step) {
     show(now + step);
-    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   box.querySelector('.prev').onclick = function () { go(-1); };
   box.querySelector('.fwd').onclick = function () { go(1); };
@@ -56,7 +56,8 @@
 <p class="sub">Long, with curved pockets</p>
 <p class="txt">Plain navy leather outside, with fine creases visible on the surface. Inside, one large pocket with a rounded corner on the left; on the right, three layered pockets cut with a curved edge.</p>
 <a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
-<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Color</dt><dd>Navy</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
+<div class="story"><p>On a trip, documents are best kept together. The large pocket on the left is for papers: tickets, insurance, a folded hotel booking. Its rounded cut lets you catch them with a finger and slide them out without creasing anything.</p><p>On the right, three card pockets are layered one behind another, each cut in a soft wave. Behind them there is one more space for banknotes or receipts. The wave is the wallet’s only decoration, and only its owner sees it.</p><p>In shade the leather looks almost black, and in the light the blue comes through. The stitching matches and stays in the background. It suits anyone who finds plain black too formal, and anyone who wears blue: jeans, a blazer, a coat.</p></div>
+<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Color</dt><dd>Navy</dd></div><div><dt>Inside</dt><dd>One large pocket and three card pockets</dd></div><div><dt>Thread</dt><dd>Matches the leather</dd></div><div><dt>Use</dt><dd>Tickets, papers, banknotes, cards</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
 </div>
 </article>
 <section class="next" aria-labelledby="next">

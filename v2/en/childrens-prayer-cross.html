@@ -36,7 +36,7 @@
   function show(i) { now = (i + n) % n; num.textContent = now + 1; }
   function go(step) {
     show(now + step);
-    reel.scrollTo({ left: now * reel.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   box.querySelector('.prev').onclick = function () { go(-1); };
   box.querySelector('.fwd').onclick = function () { go(1); };
@@ -56,7 +56,8 @@
 <p class="sub">In Armenian, ochre</p>
 <p class="txt">Two sides: the Children’s Prayer in Armenian embossed in ochre leather, and a brass-colored cross mounted on pale leather. The charm hangs on a leather cord.</p>
 <a class="btn" href="https://wa.me/37494986573">Ask about this piece</a>
-<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Frame and cross</dt><dd>Brass-colored metal</dd></div><div><dt>Language</dt><dd>Armenian</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
+<div class="story"><p>The cross here is as plain as can be: two smooth strips of metal, with no ornament. It is mounted on pale leather with a velvety surface, and nothing else surrounds it. It is a quiet side to have before your eyes on the road.</p><p>The other side holds words spoken by children. They ask God, who gave them a father and a mother, for grace, for modesty and for love of him. The letters are embossed tone on tone, without paint, so the prayer stays discreet until you take the charm in your hand.</p><p>The frame and the cross share one brass color, and the ochre and pale leathers stay close to it, so the whole piece is in warm sandy tones. Give it to a family expecting a child, or hang it in the car your children ride in every day.</p></div>
+<dl><div><dt>Material</dt><dd>Leather</dd></div><div><dt>Frame and cross</dt><dd>Brass-colored metal</dd></div><div><dt>Language</dt><dd>Armenian</dd></div><div><dt>Sides</dt><dd>Prayer on one, metal cross on the other</dd></div><div><dt>Color</dt><dd>Ochre and pale leather</dd></div><div><dt>Cord</dt><dd>Leather</dd></div><div><dt>A gift for</dt><dd>A family with children</dd></div><div><dt>Made in</dt><dd>Gyumri, Armenia</dd></div></dl><p class="need"><b>Needed from the maker, <span>questions 2.10, 4.1, 4.3</span></b>Temporary photo from the previous site. Our own photo is needed, plus the size and what the piece is made of</p>
 </div>
 </article>
 <section class="next" aria-labelledby="next">
