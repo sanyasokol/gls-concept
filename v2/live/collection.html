@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
 <link rel="icon" href="../../img/icon.png">
 <link rel="preload" href="../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=2cd2bd12">
-<link rel="stylesheet" href="live.css?v=a78d3bc7">
+<link rel="stylesheet" href="../style.css?v=0b0cd182">
+<link rel="stylesheet" href="live.css?v=cde30af2">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   root.classList.add('live');
@@ -29,6 +29,7 @@
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
   }
@@ -50,24 +51,24 @@
 <script defer src="gsap.min.js?v=ff86cb55" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="ScrollTrigger.min.js?v=2e3b8c36" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="SplitText.min.js?v=6631fa05" onerror="document.documentElement.classList.remove('live')"></script>
-<script defer src="live.js?v=c3b11fe4" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="live.js?v=7e35b103" onerror="document.documentElement.classList.remove('live')"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
 <a class="name" href="index.html"><img src="../../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
 <nav aria-label="Главное меню"><ul><li><a href="collection.html" aria-current="page">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
-<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a></div>
+<div class="side"><a target="_blank" rel="noopener" class="write" href="https://wa.me/37494986573">Написать нам</a></div>
 </header>
 <main id="main">
 <div class="head"><h1>Каталог</h1></div>
 <div class="grid all">
 <a class="card wide" href="last-supper.html">
-<div class="pic"><img src="../../img/last-supper-tray.webp" width="866" height="586" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/last-supper-frame.webp" width="1880" height="1148" alt="" loading="lazy"></div>
 <h2>Тайная вечеря</h2>
 <p>По росписи Леонардо да Винчи</p>
 </a><a class="card tall" href="matrona.html">
-<div class="pic"><img class="small" src="../img/matrona-detail.webp" width="513" height="626" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/matrona-frame.webp" width="928" height="1160" alt="" loading="lazy"></div>
 <h2>Матрона Московская</h2>
 <p>Икона</p>
 </a><a class="card " href="prayer.html">
@@ -79,7 +80,7 @@
 <h2>Обложка для Библии</h2>
 <p>С православным крестом</p>
 </a><a class="card " href="opera-bag.html">
-<div class="pic"><img src="../../img/opera-bag.webp" width="1084" height="1230" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/opera-bag-main.webp" width="1084" height="1354" alt="" loading="lazy"></div>
 <h2>Сумка «Ереванская опера»</h2>
 <p>Тиснёная кожа</p>
 </a><a class="card " href="bag.html">
@@ -87,7 +88,7 @@
 <h2>Сумка из гладкой кожи</h2>
 <p>Коричневая, на молнии</p>
 </a><a class="card wide" href="last-supper-color.html">
-<div class="pic"><img src="../img/supper-color.webp" width="1280" height="853" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/supper-color-main.webp" width="1352" height="853" alt="" loading="lazy"></div>
 <h2>Тайная вечеря с росписью</h2>
 <p>Цветной рельеф в деревянной раме</p>
 </a><a class="card tall" href="book-cover-khachkar.html">
@@ -95,7 +96,7 @@
 <h2>Обложка с хачкаром</h2>
 <p>Для книги, с армянским крестом</p>
 </a><a class="card half" href="wallet.html">
-<div class="pic"><img src="../img/wallet.webp" width="910" height="455" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/wallet-main.webp" width="1320" height="660" alt="" loading="lazy"></div>
 <h2>Длинный кошелёк</h2>
 <p>Рыжая кожа</p>
 </a><a class="card half" href="belts.html">
@@ -119,7 +120,7 @@
 <h2>Подвеска «Молитва детей»</h2>
 <p>На армянском, красно-коричневая</p>
 </a><a class="card " href="childrens-prayer-cross.html">
-<div class="pic"><img src="../img/vremenno/children-ochre.webp" width="703" height="879" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/vremenno/children-ochre-back.webp" width="703" height="879" alt="" loading="lazy"></div>
 <h2>Подвеска «Молитва детей» с крестом</h2>
 <p>На армянском, охра</p>
 </a><a class="card " href="magnet-god-bless-our-home.html">
@@ -172,7 +173,7 @@
 </main>
 <footer class="foot" id="foot">
 <p>Gyumri Leather Studio. Гюмри, Армения</p>
-<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a target="_blank" rel="noopener" href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
 </footer>
 </body>
 </html>

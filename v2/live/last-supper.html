@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
 <link rel="icon" href="../../img/icon.png">
 <link rel="preload" href="../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=2cd2bd12">
-<link rel="stylesheet" href="live.css?v=a78d3bc7">
+<link rel="stylesheet" href="../style.css?v=0b0cd182">
+<link rel="stylesheet" href="live.css?v=cde30af2">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   root.classList.add('live');
@@ -29,6 +29,7 @@
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
   }
@@ -50,21 +51,21 @@
 <script defer src="gsap.min.js?v=ff86cb55" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="ScrollTrigger.min.js?v=2e3b8c36" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="SplitText.min.js?v=6631fa05" onerror="document.documentElement.classList.remove('live')"></script>
-<script defer src="live.js?v=c3b11fe4" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="live.js?v=7e35b103" onerror="document.documentElement.classList.remove('live')"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
 <a class="name" href="index.html"><img src="../../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
 <nav aria-label="Главное меню"><ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
-<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a></div>
+<div class="side"><a target="_blank" rel="noopener" class="write" href="https://wa.me/37494986573">Написать нам</a></div>
 </header>
 <main id="main">
 <article class="item">
 <div class="shots" role="group" aria-label="Снимки: Тайная вечеря">
-<div class="reel" tabindex="0" style="--r: 1200/925"><img src="../img/last-supper.webp" width="632" height="358" alt="«Тайная вечеря», рельеф из тиснёной кожи крупно" fetchpriority="high"><img src="../../img/last-supper-tray.webp" width="866" height="586" alt="«Тайная вечеря» из тиснёной кожи в деревянной раме, в открытой коробке"><img src="../../img/last-supper-light.webp" width="1160" height="625" alt="«Тайная вечеря» под углом, виден рельеф фигур"><img src="../img/box-closed.webp" width="1200" height="925" alt="Закрытая синяя коробка с логотипом мастерской"></div>
+<div class="reel" tabindex="0" style="--r: 1200/925"><img src="../img/last-supper-frame.webp" width="1880" height="1148" alt="«Тайная вечеря» из тиснёной кожи в деревянной раме" fetchpriority="high"><img src="../img/last-supper.webp" width="632" height="358" alt="«Тайная вечеря», рельеф из тиснёной кожи крупно"><img src="../../img/last-supper-light.webp" width="1160" height="625" alt="«Тайная вечеря» под углом, виден рельеф фигур"><img src="../../img/last-supper-tray.webp" width="866" height="586" alt="«Тайная вечеря» из тиснёной кожи в деревянной раме, в открытой коробке"><img src="../img/box-closed.webp" width="1200" height="925" alt="Закрытая синяя коробка с логотипом мастерской"></div>
 <div class="turn"><button class="prev" type="button" aria-label="Предыдущий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-<p class="num" aria-live="polite"><b>1</b> / 4</p>
+<p class="num" aria-live="polite"><b>1</b> / 5</p>
 <button class="fwd" type="button" aria-label="Следующий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
 </div><script>
 // Листалка: пальцем работает сама, скрипт добавляет стрелки и счётчик
@@ -94,7 +95,7 @@
 <h1>Тайная вечеря</h1>
 <p class="sub">По росписи Леонардо да Винчи</p>
 <p class="txt">Рельеф держится в деревянной раме на четырёх кожаных ремешках и не касается дерева. Работа лежит в синей коробке с двумя створками, внутри золотистая подложка.</p>
-<a class="btn" href="https://wa.me/37494986573">Спросить об этой работе</a>
+<a target="_blank" rel="noopener" class="btn" href="https://wa.me/37494986573?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BE%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B5%3A%20%D0%A2%D0%B0%D0%B9%D0%BD%D0%B0%D1%8F%20%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D1%8F%20%28%D0%BF%D0%BE%20%D1%80%D0%BE%D1%81%D0%BF%D0%B8%D1%81%D0%B8%20%D0%9B%D0%B5%D0%BE%D0%BD%D0%B0%D1%80%D0%B4%D0%BE%20%D0%B4%D0%B0%20%D0%92%D0%B8%D0%BD%D1%87%D0%B8%29">Спросить об этой работе</a>
 <div class="story"><p>Леонардо написал «Тайную вечерю» в конце XV века на стене трапезной монастыря Санта-Мария-делле-Грацие в Милане. Он выбрал минуту, когда Христос говорит ученикам, что один из них предаст Его. За столом всё приходит в движение: кто-то вскакивает, кто-то переспрашивает соседа, кто-то отшатывается.</p><p>В коже эта сцена передана рельефом. Фигуры и складки одежды читаются за счёт света и тени, поэтому днём и вечером при лампе работа выглядит по-разному. Лучше всего рельеф виден, когда свет падает сбоку.</p><p>Сюжет связан с общей трапезой, и такую работу часто вешают в столовой. Она подойдёт и для гостиной, и для кабинета, и как подарок на свадьбу, новоселье или семейную годовщину.</p></div>
 <dl><div><dt>Техника</dt><dd>Тиснение по коже</dd></div><div><dt>Материалы</dt><dd>Кожа, дерево</dd></div><div><dt>Упаковка</dt><dd>Синяя коробка с двумя створками</dd></div><div><dt>Что изображено</dt><dd>Христос и двенадцать учеников</dd></div><div><dt>Крепление</dt><dd>Четыре кожаных ремешка</dd></div><div><dt>Как разместить</dt><dd>Столовая, гостиная, кабинет</dd></div><div><dt>Где сделано</dt><dd>Гюмри, Армения</dd></div></dl>
 </div>
@@ -107,11 +108,11 @@
 <section class="next" aria-labelledby="next">
 <h2 id="next">Другие работы</h2>
 <div class="grid"><a class="card wide" href="last-supper-color.html">
-<div class="pic"><img src="../img/supper-color.webp" width="1280" height="853" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/supper-color-main.webp" width="1352" height="853" alt="" loading="lazy"></div>
 <h3>Тайная вечеря с росписью</h3>
 <p>Цветной рельеф в деревянной раме</p>
 </a><a class="card tall" href="matrona.html">
-<div class="pic"><img class="small" src="../img/matrona-detail.webp" width="513" height="626" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/matrona-frame.webp" width="928" height="1160" alt="" loading="lazy"></div>
 <h3>Матрона Московская</h3>
 <p>Икона</p>
 </a><a class="card " href="prayer.html">
@@ -140,7 +141,7 @@
 </main>
 <footer class="foot" id="foot">
 <p>Gyumri Leather Studio. Гюмри, Армения</p>
-<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a target="_blank" rel="noopener" href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
 </footer>
 </body>
 </html>

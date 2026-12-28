@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
 <link rel="icon" href="../../img/icon.png">
 <link rel="preload" href="../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=2cd2bd12">
-<link rel="stylesheet" href="live.css?v=a78d3bc7">
+<link rel="stylesheet" href="../style.css?v=0b0cd182">
+<link rel="stylesheet" href="live.css?v=cde30af2">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   root.classList.add('live');
@@ -29,6 +29,7 @@
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
   }
@@ -50,23 +51,23 @@
 <script defer src="gsap.min.js?v=ff86cb55" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="ScrollTrigger.min.js?v=2e3b8c36" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="SplitText.min.js?v=6631fa05" onerror="document.documentElement.classList.remove('live')"></script>
-<script defer src="live.js?v=c3b11fe4" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="live.js?v=7e35b103" onerror="document.documentElement.classList.remove('live')"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
 <a class="name" href="index.html"><img src="../../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
 <nav aria-label="Главное меню"><ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
-<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a></div>
+<div class="side"><a target="_blank" rel="noopener" class="write" href="https://wa.me/37494986573">Написать нам</a></div>
 </header>
 <main id="main">
 <p class="draft">Это черновик. В пунктирных рамках то, чего пока не хватает. Номера взяты из списка вопросов мастеру.</p><div class="head"><h1>Доставка и возврат</h1></div>
-<div class="rows"><section><h2>Как заказать</h2><div><p>Спросить о любой вещи можно <a href="https://wa.me/37494986573">в WhatsApp</a>.</p><p class="need"><b>Нужно от мастера, <span>вопрос 5.1</span></b>Как оформить заказ. Кто отвечает и на каких языках</p></div></section><section><h2>Оплата</h2><div><p class="need"><b>Решаем сами</b>Чем можно заплатить и в какой валюте</p></div></section><section><h2>Срок изготовления</h2><div><p class="need"><b>Нужно от мастера, <span>вопрос 4.4</span></b>Какие вещи есть готовые, какие делаются под заказ и за сколько дней</p></div></section><section><h2>Заказ под вас</h2><div><p class="need"><b>Нужно от мастера, <span>вопрос 4.15</span></b>На каких вещах можно добавить имя, инициалы или дату</p><p class="need"><b>Нужно от мастера, <span>вопрос 4.11</span></b>На каких языках можно сделать «Отче наш»</p><p class="need"><b>Нужно от мастера, <span>вопрос 4.13</span></b>Можно ли сделать обложку под книгу покупателя</p></div></section><section><h2>Упаковка</h2><div><p>«Тайная вечеря» и икона Матроны Московской лежат в синих коробках с двумя створками.</p><p class="need"><b>Нужно от мастера, <span>вопрос 4.7</span></b>Какие ещё вещи идут в фирменной коробке</p></div></section><section><h2>Доставка</h2><div><p class="need"><b>Нужно от мастера, <span>вопрос 5.2</span></b>Чем отправляем за границу, сколько это стоит и сколько идёт</p><p class="need"><b>Нужно от мастера, <span>вопрос 4.2</span></b>Вес и размер каждой вещи в упаковке, чтобы посчитать доставку</p><p class="need"><b>Решаем сами</b>В какие страны отправляем</p></div></section><section><h2>Пошлина и налоги</h2><div><p class="need"><b>Решаем сами</b>Кто их платит, мы или покупатель, и сколько это примерно</p></div></section><section><h2>Если вещь пришла повреждённой</h2><div><p class="need"><b>Нужно от мастера, <span>вопрос 5.3</span></b>Что делаем: чиним, меняем или возвращаем деньги</p><p class="need"><b>Решаем сами</b>За сколько дней нужно нам сообщить</p></div></section><section><h2>Если вещь не подошла</h2><div><p class="need"><b>Нужно от мастера, <span>вопрос 5.4</span></b>Принимаем ли возврат и как быть с вещью, сделанной на заказ</p><p class="need"><b>Решаем сами</b>Сколько дней есть на возврат и кто платит за обратную пересылку</p></div></section></div>
+<div class="rows"><section><h2>Как заказать</h2><div><p>Спросить о любой вещи можно <a target="_blank" rel="noopener" href="https://wa.me/37494986573">в WhatsApp</a>.</p><p class="need"><b>Нужно от мастера, <span>вопрос 5.1</span></b>Как оформить заказ. Кто отвечает и на каких языках</p></div></section><section><h2>Оплата</h2><div><p class="need"><b>Решаем сами</b>Чем можно заплатить и в какой валюте</p></div></section><section><h2>Срок изготовления</h2><div><p class="need"><b>Нужно от мастера, <span>вопрос 4.4</span></b>Какие вещи есть готовые, какие делаются под заказ и за сколько дней</p></div></section><section><h2>Заказ под вас</h2><div><p class="need"><b>Нужно от мастера, <span>вопрос 4.15</span></b>На каких вещах можно добавить имя, инициалы или дату</p><p class="need"><b>Нужно от мастера, <span>вопрос 4.11</span></b>На каких языках можно сделать «Отче наш»</p><p class="need"><b>Нужно от мастера, <span>вопрос 4.13</span></b>Можно ли сделать обложку под книгу покупателя</p></div></section><section><h2>Упаковка</h2><div><p>«Тайная вечеря» и икона Матроны Московской лежат в синих коробках с двумя створками.</p><p class="need"><b>Нужно от мастера, <span>вопрос 4.7</span></b>Какие ещё вещи идут в фирменной коробке</p></div></section><section><h2>Доставка</h2><div><p class="need"><b>Нужно от мастера, <span>вопрос 5.2</span></b>Чем отправляем за границу, сколько это стоит и сколько идёт</p><p class="need"><b>Нужно от мастера, <span>вопрос 4.2</span></b>Вес и размер каждой вещи в упаковке, чтобы посчитать доставку</p><p class="need"><b>Решаем сами</b>В какие страны отправляем</p></div></section><section><h2>Пошлина и налоги</h2><div><p class="need"><b>Решаем сами</b>Кто их платит, мы или покупатель, и сколько это примерно</p></div></section><section><h2>Если вещь пришла повреждённой</h2><div><p class="need"><b>Нужно от мастера, <span>вопрос 5.3</span></b>Что делаем: чиним, меняем или возвращаем деньги</p><p class="need"><b>Решаем сами</b>За сколько дней нужно нам сообщить</p></div></section><section><h2>Если вещь не подошла</h2><div><p class="need"><b>Нужно от мастера, <span>вопрос 5.4</span></b>Принимаем ли возврат и как быть с вещью, сделанной на заказ</p><p class="need"><b>Решаем сами</b>Сколько дней есть на возврат и кто платит за обратную пересылку</p></div></section></div>
 <div class="end"></div>
 </main>
 <footer class="foot" id="foot">
 <p>Gyumri Leather Studio. Гюмри, Армения</p>
-<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a target="_blank" rel="noopener" href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
 </footer>
 </body>
 </html>

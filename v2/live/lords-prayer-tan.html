@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
 <link rel="icon" href="../../img/icon.png">
 <link rel="preload" href="../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=2cd2bd12">
-<link rel="stylesheet" href="live.css?v=a78d3bc7">
+<link rel="stylesheet" href="../style.css?v=0b0cd182">
+<link rel="stylesheet" href="live.css?v=cde30af2">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   root.classList.add('live');
@@ -29,6 +29,7 @@
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
   }
@@ -50,14 +51,14 @@
 <script defer src="gsap.min.js?v=ff86cb55" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="ScrollTrigger.min.js?v=2e3b8c36" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="SplitText.min.js?v=6631fa05" onerror="document.documentElement.classList.remove('live')"></script>
-<script defer src="live.js?v=c3b11fe4" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="live.js?v=7e35b103" onerror="document.documentElement.classList.remove('live')"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
 <a class="name" href="index.html"><img src="../../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
 <nav aria-label="Главное меню"><ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
-<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a></div>
+<div class="side"><a target="_blank" rel="noopener" class="write" href="https://wa.me/37494986573">Написать нам</a></div>
 </header>
 <main id="main">
 <article class="item">
@@ -66,7 +67,7 @@
 <h1>«Айр мер», рыжая кожа</h1>
 <p class="sub">На армянском языке</p>
 <p class="txt">Армянский текст вытиснен на рыжей коже под аркой, в верхних углах медальоны с крестами. Рама прошита нитью медового цвета, её углы сшиты крест-накрест, сверху два кожаных язычка с отверстиями.</p>
-<a class="btn" href="https://wa.me/37494986573">Спросить об этой работе</a>
+<a target="_blank" rel="noopener" class="btn" href="https://wa.me/37494986573?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BE%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B5%3A%20%C2%AB%D0%90%D0%B9%D1%80%20%D0%BC%D0%B5%D1%80%C2%BB%2C%20%D1%80%D1%8B%D0%B6%D0%B0%D1%8F%20%D0%BA%D0%BE%D0%B6%D0%B0%20%28%D0%BD%D0%B0%20%D0%B0%D1%80%D0%BC%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%BC%20%D1%8F%D0%B7%D1%8B%D0%BA%D0%B5%29">Спросить об этой работе</a>
 <div class="story"><p>Вверху заголовок «Молитва Господня» по-армянски, под ним весь текст, до последнего «Аминь». Буквы вытиснены на той же рыжей коже, из которой сделана рама. Их видно по тени и можно прочесть пальцами.</p><p>Армянский алфавит создал Месроп Маштоц в начале V века, и Библия стала одной из первых книг на нём. Поэтому молитва, записанная этими буквами, для армян значит больше, чем просто текст. Арка и кресты в медальонах продолжают ту же мысль: страница похожа на вход в церковь.</p><p>От другой нашей армянской молитвы эта отличается цветом: здесь и рама, и текст одного тёплого рыжего тона. По раме идёт крупная строчка медового цвета. Над заголовком расходятся лучи, под ними маленький крест. Она будет к месту на светлой стене, рядом с деревом и тканью.</p></div>
 <dl><div><dt>Техника</dt><dd>Тиснение</dd></div><div><dt>Материал</dt><dd>Кожа</dd></div><div><dt>Язык</dt><dd>Армянский</dd></div><div><dt>Надпись</dt><dd>Молитва «Отче наш» полностью</dd></div><div><dt>Цвет</dt><dd>Рыже-коричневый</dd></div><div><dt>Край</dt><dd>Прошит нитью медового цвета</dd></div><div><dt>Как разместить</dt><dd>На стену</dd></div><div><dt>Где сделано</dt><dd>Гюмри, Армения</dd></div></dl>
 </div>
@@ -90,7 +91,7 @@
 <h3>Подвеска «Молитва в дорогу»</h3>
 <p>В машину, на армянском языке</p>
 </a><a class="card wide" href="last-supper.html">
-<div class="pic"><img src="../../img/last-supper-tray.webp" width="866" height="586" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/last-supper-frame.webp" width="1880" height="1148" alt="" loading="lazy"></div>
 <h3>Тайная вечеря</h3>
 <p>По росписи Леонардо да Винчи</p>
 </a><a class="card " href="childrens-prayer.html">
@@ -98,7 +99,7 @@
 <h3>Подвеска «Молитва детей»</h3>
 <p>На армянском, красно-коричневая</p>
 </a><a class="card tall" href="matrona.html">
-<div class="pic"><img class="small" src="../img/matrona-detail.webp" width="513" height="626" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/matrona-frame.webp" width="928" height="1160" alt="" loading="lazy"></div>
 <h3>Матрона Московская</h3>
 <p>Икона</p>
 </a></div>
@@ -107,7 +108,7 @@
 </main>
 <footer class="foot" id="foot">
 <p>Gyumri Leather Studio. Гюмри, Армения</p>
-<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a target="_blank" rel="noopener" href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
 </footer>
 </body>
 </html>

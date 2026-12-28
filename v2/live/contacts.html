@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
 <link rel="icon" href="../../img/icon.png">
 <link rel="preload" href="../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=2cd2bd12">
-<link rel="stylesheet" href="live.css?v=a78d3bc7">
+<link rel="stylesheet" href="../style.css?v=0b0cd182">
+<link rel="stylesheet" href="live.css?v=cde30af2">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   root.classList.add('live');
@@ -29,6 +29,7 @@
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
   }
@@ -50,23 +51,23 @@
 <script defer src="gsap.min.js?v=ff86cb55" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="ScrollTrigger.min.js?v=2e3b8c36" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="SplitText.min.js?v=6631fa05" onerror="document.documentElement.classList.remove('live')"></script>
-<script defer src="live.js?v=c3b11fe4" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="live.js?v=7e35b103" onerror="document.documentElement.classList.remove('live')"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
 <a class="name" href="index.html"><img src="../../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
 <nav aria-label="Главное меню"><ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
-<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a></div>
+<div class="side"><a target="_blank" rel="noopener" class="write" href="https://wa.me/37494986573">Написать нам</a></div>
 </header>
 <main id="main">
 <p class="draft">Это черновик. В пунктирных рамках то, чего пока не хватает. Номера взяты из списка вопросов мастеру.</p><div class="head"><h1>Контакты</h1></div>
-<div class="rows"><section><h2>WhatsApp</h2><div><p><a href="https://wa.me/37494986573">+374 94 986573</a></p></div></section><section><h2>Инстаграм</h2><div><p><a href="https://www.instagram.com/gyumri_leather__studio">gyumri_leather__studio</a></p></div></section><section><h2>Почта</h2><div><p class="need"><b>Решаем сами</b>Адрес почты на домене сайта, вида имя@gyumrileatherstudio.store</p></div></section><section><h2>Кто отвечает</h2><div><p class="need"><b>Нужно от мастера, <span>вопрос 5.1</span></b>Имя и языки, на которых можно писать</p></div></section><section><h2>Где мы</h2><div><p>Гюмри, Армения</p><p class="need"><b>Нужно от мастера, <span>вопрос 3.7</span></b>Адрес мастерской: показывать ли его и можно ли приехать</p></div></section><section><h2>Продавец</h2><div><p class="need"><b>Нужно от мастера, <span>вопрос 6.3</span></b>Данные продавца</p></div></section></div>
+<div class="rows"><section><h2>WhatsApp</h2><div><p><a target="_blank" rel="noopener" href="https://wa.me/37494986573">+374 94 986573</a></p></div></section><section><h2>Инстаграм</h2><div><p><a target="_blank" rel="noopener" href="https://www.instagram.com/gyumri_leather__studio">gyumri_leather__studio</a></p></div></section><section><h2>Почта</h2><div><p class="need"><b>Решаем сами</b>Адрес почты на домене сайта, вида имя@gyumrileatherstudio.store</p></div></section><section><h2>Кто отвечает</h2><div><p class="need"><b>Нужно от мастера, <span>вопрос 5.1</span></b>Имя и языки, на которых можно писать</p></div></section><section><h2>Где мы</h2><div><p>Гюмри, Армения</p><p class="need"><b>Нужно от мастера, <span>вопрос 3.7</span></b>Адрес мастерской: показывать ли его и можно ли приехать</p></div></section><section><h2>Продавец</h2><div><p class="need"><b>Нужно от мастера, <span>вопрос 6.3</span></b>Данные продавца</p></div></section></div>
 <div class="end"></div>
 </main>
 <footer class="foot" id="foot">
 <p>Gyumri Leather Studio. Гюмри, Армения</p>
-<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a target="_blank" rel="noopener" href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
 </footer>
 </body>
 </html>

@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
 <link rel="icon" href="../../img/icon.png">
 <link rel="preload" href="../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=2cd2bd12">
-<link rel="stylesheet" href="live.css?v=a78d3bc7">
+<link rel="stylesheet" href="../style.css?v=0b0cd182">
+<link rel="stylesheet" href="live.css?v=cde30af2">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   root.classList.add('live');
@@ -29,6 +29,7 @@
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
   }
@@ -50,20 +51,20 @@
 <script defer src="gsap.min.js?v=ff86cb55" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="ScrollTrigger.min.js?v=2e3b8c36" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="SplitText.min.js?v=6631fa05" onerror="document.documentElement.classList.remove('live')"></script>
-<script defer src="live.js?v=c3b11fe4" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="live.js?v=7e35b103" onerror="document.documentElement.classList.remove('live')"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
 <a class="name" href="index.html"><img src="../../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
 <nav aria-label="Главное меню"><ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
-<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a></div>
+<div class="side"><a target="_blank" rel="noopener" class="write" href="https://wa.me/37494986573">Написать нам</a></div>
 </header>
 <main id="main">
 <section class="hero">
 <a class="view" href="prayer.html">
-<img src="../img/prayer-hero.webp" width="1599" height="1600" alt="«Отче наш» на армянском языке в кожаной раме" fetchpriority="high">
-<img class="lit" src="../img/prayer-hero.webp" width="1599" height="1600" alt="">
+<img src="../img/prayer-hero-wide.webp" width="3039" height="1600" alt="«Отче наш» на армянском языке в кожаной раме" fetchpriority="high">
+<img class="lit" src="../img/prayer-hero-wide.webp" width="3039" height="1600" alt="">
 </a>
 <div class="words">
 <h1>Кожаные вещи ручной работы из Гюмри</h1>
@@ -86,7 +87,7 @@
 <section aria-label="Работы">
 <div class="grid">
 <a class="card wide" href="last-supper.html">
-<div class="pic"><img src="../../img/last-supper-tray.webp" width="866" height="586" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/last-supper-frame.webp" width="1880" height="1148" alt="" loading="lazy"></div>
 <h2>Тайная вечеря</h2>
 <p>По росписи Леонардо да Винчи</p>
 </a><a class="card " href="prayer.html">
@@ -98,7 +99,7 @@
 <h2>Обложка для Библии</h2>
 <p>С православным крестом</p>
 </a><a class="card " href="opera-bag.html">
-<div class="pic"><img src="../../img/opera-bag.webp" width="1084" height="1230" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/opera-bag-main.webp" width="1084" height="1354" alt="" loading="lazy"></div>
 <h2>Сумка «Ереванская опера»</h2>
 <p>Тиснёная кожа</p>
 </a><a class="card " href="bag.html">
@@ -177,13 +178,13 @@ document.querySelectorAll('.box').forEach(function (box) {
 <img src="../../img/logo.webp" width="513" height="531" alt="" loading="lazy">
 <h2>Мастерская в Гюмри</h2>
 <p>Гюмри - город на северо-западе Армении. Спросить о любой вещи можно в WhatsApp.</p>
-<a class="btn" href="https://wa.me/37494986573">Написать в мастерскую</a>
+<a target="_blank" rel="noopener" class="btn" href="https://wa.me/37494986573">Написать в мастерскую</a>
 <p class="also"><a class="link" href="studio.html">Подробнее о мастерской</a></p>
 </section>
 </main>
 <footer class="foot" id="foot">
 <p>Gyumri Leather Studio. Гюмри, Армения</p>
-<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a target="_blank" rel="noopener" href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
 </footer>
 </body>
 </html>

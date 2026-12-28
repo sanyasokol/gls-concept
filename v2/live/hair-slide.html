@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
 <link rel="icon" href="../../img/icon.png">
 <link rel="preload" href="../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=2cd2bd12">
-<link rel="stylesheet" href="live.css?v=a78d3bc7">
+<link rel="stylesheet" href="../style.css?v=0b0cd182">
+<link rel="stylesheet" href="live.css?v=cde30af2">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   root.classList.add('live');
@@ -29,6 +29,7 @@
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
   }
@@ -50,14 +51,14 @@
 <script defer src="gsap.min.js?v=ff86cb55" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="ScrollTrigger.min.js?v=2e3b8c36" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="SplitText.min.js?v=6631fa05" onerror="document.documentElement.classList.remove('live')"></script>
-<script defer src="live.js?v=c3b11fe4" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="live.js?v=7e35b103" onerror="document.documentElement.classList.remove('live')"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
 <a class="name" href="index.html"><img src="../../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
 <nav aria-label="Главное меню"><ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
-<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a></div>
+<div class="side"><a target="_blank" rel="noopener" class="write" href="https://wa.me/37494986573">Написать нам</a></div>
 </header>
 <main id="main">
 <article class="item">
@@ -94,7 +95,7 @@
 <h1>Заколка для волос</h1>
 <p class="sub">Кожа и деревянная шпилька</p>
 <p class="txt">Изогнутая пластина из коричневой кожи с прорезным узором в виде цветка. Волосы держит деревянная шпилька, она проходит через два отверстия.</p>
-<a class="btn" href="https://wa.me/37494986573">Спросить об этой работе</a>
+<a target="_blank" rel="noopener" class="btn" href="https://wa.me/37494986573?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BE%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B5%3A%20%D0%97%D0%B0%D0%BA%D0%BE%D0%BB%D0%BA%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B2%D0%BE%D0%BB%D0%BE%D1%81%20%28%D0%BA%D0%BE%D0%B6%D0%B0%20%D0%B8%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D1%8F%D0%BD%D0%BD%D0%B0%D1%8F%20%D1%88%D0%BF%D0%B8%D0%BB%D1%8C%D0%BA%D0%B0%29">Спросить об этой работе</a>
 <div class="story"><p>Заколка состоит из двух частей, в ней нет ни пружин, ни замков. Соберите волосы, накройте их кожаной пластиной и проведите шпильку в одно отверстие, под волосами и наружу через другое. Чтобы распустить причёску, достаточно вынуть шпильку.</p><p>Узор прорезан насквозь: в центре круглые отверстия, вокруг них шесть ромбов, вместе получается цветок. Сквозь прорези виден цвет волос. Края у пластины волнистые и заметно темнее середины. Шпилька вырезана из светлого дерева, к концу сужается, а сверху у неё фигурная головка.</p><p>С ней можно собрать пучок, убрать волосы с лица, оставив часть распущенными, или закрепить густой хвост. Она идёт к льняному платью, свитеру, простой рубашке. Подарок для той, у кого длинные волосы и кто любит вещи из дерева и кожи.</p></div>
 <dl><div><dt>Материалы</dt><dd>Кожа, дерево</dd></div><div><dt>Цвет</dt><dd>Коричневый</dd></div><div><dt>Из чего состоит</dt><dd>Кожаная пластина и шпилька</dd></div><div><dt>Узор</dt><dd>Прорезной цветок</dd></div><div><dt>Для чего</dt><dd>Пучок, хвост, полусобранные волосы</dd></div><div><dt>Где сделано</dt><dd>Гюмри, Армения</dd></div></dl><p class="need"><b>Нужно от мастера, <span>вопросы 2.10, 4.1, 4.3</span></b>Снимок временный, с прежнего сайта. Нужны своё фото, размер и из чего сделана вещь</p>
 </div>
@@ -102,7 +103,7 @@
 <section class="next" aria-labelledby="next">
 <h2 id="next">Другие работы</h2>
 <div class="grid"><a class="card " href="opera-bag.html">
-<div class="pic"><img src="../../img/opera-bag.webp" width="1084" height="1230" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/opera-bag-main.webp" width="1084" height="1354" alt="" loading="lazy"></div>
 <h3>Сумка «Ереванская опера»</h3>
 <p>Тиснёная кожа</p>
 </a><a class="card " href="bag.html">
@@ -118,7 +119,7 @@
 <h3>Ремень с металлической пряжкой</h3>
 <p>Красно-коричневый или чёрный</p>
 </a><a class="card half" href="wallet.html">
-<div class="pic"><img src="../img/wallet.webp" width="910" height="455" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/wallet-main.webp" width="1320" height="660" alt="" loading="lazy"></div>
 <h3>Длинный кошелёк</h3>
 <p>Рыжая кожа</p>
 </a><a class="card half" href="belts.html">
@@ -131,7 +132,7 @@
 </main>
 <footer class="foot" id="foot">
 <p>Gyumri Leather Studio. Гюмри, Армения</p>
-<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a target="_blank" rel="noopener" href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
 </footer>
 </body>
 </html>

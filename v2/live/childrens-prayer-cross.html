@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
 <link rel="icon" href="../../img/icon.png">
 <link rel="preload" href="../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=2cd2bd12">
-<link rel="stylesheet" href="live.css?v=a78d3bc7">
+<link rel="stylesheet" href="../style.css?v=0b0cd182">
+<link rel="stylesheet" href="live.css?v=cde30af2">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   root.classList.add('live');
@@ -29,6 +29,7 @@
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
   }
@@ -50,19 +51,19 @@
 <script defer src="gsap.min.js?v=ff86cb55" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="ScrollTrigger.min.js?v=2e3b8c36" onerror="document.documentElement.classList.remove('live')"></script>
 <script defer src="SplitText.min.js?v=6631fa05" onerror="document.documentElement.classList.remove('live')"></script>
-<script defer src="live.js?v=c3b11fe4" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="live.js?v=7e35b103" onerror="document.documentElement.classList.remove('live')"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
 <a class="name" href="index.html"><img src="../../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
 <nav aria-label="Главное меню"><ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
-<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a></div>
+<div class="side"><a target="_blank" rel="noopener" class="write" href="https://wa.me/37494986573">Написать нам</a></div>
 </header>
 <main id="main">
 <article class="item">
 <div class="shots" role="group" aria-label="Снимки: Подвеска «Молитва детей» с крестом">
-<div class="reel" tabindex="0" style="--r: 703/879"><img src="../img/vremenno/children-ochre.webp" width="703" height="879" alt="Подвеска из охристой кожи с молитвой детей на армянском языке" fetchpriority="high"><img src="../img/vremenno/children-ochre-back.webp" width="703" height="879" alt="Другая сторона подвески: крест латунного цвета на светлой коже"></div>
+<div class="reel" tabindex="0" style="--r: 703/879"><img src="../img/vremenno/children-ochre-back.webp" width="703" height="879" alt="Подвеска «Молитва детей»: крест латунного цвета на светлой коже" fetchpriority="high"><img src="../img/vremenno/children-ochre.webp" width="703" height="879" alt="Другая сторона подвески: молитва детей на армянском языке на охристой коже"></div>
 <div class="turn"><button class="prev" type="button" aria-label="Предыдущий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
 <p class="num" aria-live="polite"><b>1</b> / 2</p>
 <button class="fwd" type="button" aria-label="Следующий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -94,7 +95,7 @@
 <h1>Подвеска «Молитва детей» с крестом</h1>
 <p class="sub">На армянском, охра</p>
 <p class="txt">Две стороны: на охристой коже вытиснена молитва детей на армянском, на светлой закреплён крест латунного цвета. Подвеска на кожаном шнурке.</p>
-<a class="btn" href="https://wa.me/37494986573">Спросить об этой работе</a>
+<a target="_blank" rel="noopener" class="btn" href="https://wa.me/37494986573?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BE%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B5%3A%20%D0%9F%D0%BE%D0%B4%D0%B2%D0%B5%D1%81%D0%BA%D0%B0%20%C2%AB%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%B2%D0%B0%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9%C2%BB%20%D1%81%20%D0%BA%D1%80%D0%B5%D1%81%D1%82%D0%BE%D0%BC%20%28%D0%BD%D0%B0%20%D0%B0%D1%80%D0%BC%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%BC%2C%20%D0%BE%D1%85%D1%80%D0%B0%29">Спросить об этой работе</a>
 <div class="story"><p>Крест здесь самый простой: две гладкие полоски металла без узора. Он закреплён на светлой коже с бархатистой поверхностью, и вокруг него ничего нет. Такую сторону хорошо держать перед глазами в дороге.</p><p>На другой стороне слова, которые произносят дети. Они просят у Бога, давшего им отца и мать, благодати, скромности и любви к Нему. Буквы вытиснены в тон коже, без краски, поэтому молитва не бросается в глаза и открывается, когда берёшь подвеску в руки.</p><p>Рамка и крест одного латунного цвета, охра и светлая кожа к ним близки, и вся вещь выдержана в тёплых песочных тонах. Её можно подарить семье, в которой ждут ребёнка, или повесить в машине, где дети ездят каждый день.</p></div>
 <dl><div><dt>Материал</dt><dd>Кожа</dd></div><div><dt>Рамка и крест</dt><dd>Металл латунного цвета</dd></div><div><dt>Язык</dt><dd>Армянский</dd></div><div><dt>Стороны</dt><dd>Молитва и металлический крест</dd></div><div><dt>Цвет</dt><dd>Охра и светлая кожа</dd></div><div><dt>Подвес</dt><dd>Кожаный шнурок</dd></div><div><dt>Кому подарить</dt><dd>Семье с детьми</dd></div><div><dt>Где сделано</dt><dd>Гюмри, Армения</dd></div></dl><p class="need"><b>Нужно от мастера, <span>вопросы 2.10, 4.1, 4.3</span></b>Снимок временный, с прежнего сайта. Нужны своё фото, размер и из чего сделана вещь</p>
 </div>
@@ -139,7 +140,7 @@
 </main>
 <footer class="foot" id="foot">
 <p>Gyumri Leather Studio. Гюмри, Армения</p>
-<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a target="_blank" rel="noopener" href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
 </footer>
 </body>
 </html>

@@ -2,7 +2,9 @@
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 .live .top { view-transition-name: top; }
 ::view-transition-group(work) { animation-duration: .7s; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+/* Окно снимка на странице и в карточке разной формы. Слепок страницы обрезаем по рамке, слепок карточки вписываем: вещь на обоих одного размера и не двоится */
 ::view-transition-old(work), ::view-transition-new(work) { height: 100%; object-fit: cover; overflow: clip; }
+.vt:not(.vt-card)::view-transition-old(work), .vt-card::view-transition-new(work) { object-fit: contain; }
 
 /* До запуска скрипта (.go) спрятано то, что появится движением. После перелёта (.vt) страница видна сразу */
 .live:not(.go, .vt) :is(.hero .view, .hero .words > *, main h1, main h2, .card :is(h3, p), .about > *, .place > *, .rows section) { opacity: 0; }
