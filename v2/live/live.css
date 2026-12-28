@@ -25,7 +25,7 @@
 .live .hold::before { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, rgb(220 194 122 / .3), #0000); opacity: var(--glow, 0); pointer-events: none; }
 .hold > * { position: relative; }
 .live .pack:has(.pin) { padding-block: 0; }
-.stand.pin { height: calc(200svh - var(--top)); }
+.stand.pin { height: calc(340svh - var(--top)); }  /* 2,4 экрана прокрутки на одну коробку */
 .stand.pin + .stand.pin { margin-top: 0; }
 .pin .hold { position: sticky; top: var(--top); height: calc(100svh - var(--top)); display: flex; flex-direction: column; justify-content: center; }
 
