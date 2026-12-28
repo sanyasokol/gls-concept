@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Кожаная заколка для волос с деревянной палочкой</title>
+<meta name="description" content="Изогнутая пластина из коричневой кожи с прорезным цветком, волосы держит деревянная шпилька. Ручная работа, Гюмри, Армения.">
+<meta property="og:title" content="Кожаная заколка для волос с деревянной палочкой">
+<meta property="og:description" content="Изогнутая пластина из коричневой кожи с прорезным цветком, волосы держит деревянная шпилька. Ручная работа, Гюмри, Армения.">
+<meta property="og:image" content="https://sanyasokol.github.io/gls-concept/img/share.jpg">
+<link rel="icon" href="../../img/icon.png">
+<link rel="preload" href="../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=2cd2bd12">
+<link rel="stylesheet" href="live.css?v=eab0d002">
+<script>(function (root) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.classList.add('live');
+  // Работа перелетает из каталога на свою страницу и обратно. Где браузер так не умеет - обычный переход
+  var seen = function (el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight ? el : null; };
+  function flying(url) {
+    var path = url && new URL(url).pathname, pic = null;
+    document.querySelectorAll('.card').forEach(function (c) { if (!pic && c.pathname === path) pic = seen(c.querySelector('.pic')); });
+    var shot = document.querySelector('.reel, .shots > img');
+    return pic || (shot && seen(shot));
+  }
+  function name(e, url) {
+    e.viewTransition.ready.catch(function () {});  // браузер отменил перелёт - будет обычный переход, это не ошибка
+    var el = flying(url);
+    if (!el) return;
+    el.style.viewTransitionName = 'work';
+    var clear = function () { el.style.viewTransitionName = ''; };
+    e.viewTransition.finished.then(clear, clear);
+  }
+  addEventListener('pageswap', function (e) { if (e.viewTransition && e.activation) name(e, e.activation.entry.url); });
+  window.shown = 'onpagereveal' in window ? new Promise(function (go) {
+    addEventListener('pagereveal', function (e) {
+      if (e.viewTransition) {
+        root.classList.add('vt');
+        var from = window.navigation && navigation.activation && navigation.activation.from;
+        name(e, from && from.url);
+      }
+      go();
+    });
+  }) : Promise.resolve();
+  // Слабая связь: движение не запустилось за 3,5 секунды - показываем обычную страницу
+  shown.then(function () { setTimeout(function () { if (!window.LIVE) root.classList.remove('live'); }, 3500); });
+})(document.documentElement);</script>
+<link rel="expect" href="#foot" blocking="render">
+<script defer src="gsap.min.js?v=ff86cb55" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="ScrollTrigger.min.js?v=2e3b8c36" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="SplitText.min.js?v=6631fa05" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="live.js?v=e713b78d" onerror="document.documentElement.classList.remove('live')"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="name" href="index.html"><img src="../../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
+<nav aria-label="Главное меню"><ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li></ul></nav>
+<div class="side"><a class="write" href="https://wa.me/37494986573">Написать нам</a></div>
+</header>
+<main id="main">
+<article class="item">
+<div class="shots" role="group" aria-label="Снимки: Заколка для волос">
+<div class="reel" tabindex="0" style="--r: 683/854"><img src="../img/vremenno/hair-slide.webp" width="683" height="854" alt="Коричневая кожаная заколка с прорезным узором и деревянной шпилькой" fetchpriority="high"><img src="../img/vremenno/hair-slide-parts.webp" width="643" height="803" alt="Заколка по частям: деревянная шпилька и кожаная пластина с двумя отверстиями"></div>
+<div class="turn"><button class="prev" type="button" aria-label="Предыдущий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<p class="num" aria-live="polite"><b>1</b> / 2</p>
+<button class="fwd" type="button" aria-label="Следующий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+</div><script>
+// Листалка: пальцем работает сама, скрипт добавляет стрелки и счётчик
+(function () {
+  var box = document.querySelector('.shots'), reel = box.querySelector('.reel'), num = box.querySelector('.num b');
+  var n = reel.children.length, now = 0, timer;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function show(i) { now = (i + n) % n; num.textContent = now + 1; }
+  function go(step) {
+    show(now + step);
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
+  }
+  box.querySelector('.prev').onclick = function () { go(-1); };
+  box.querySelector('.fwd').onclick = function () { go(1); };
+  reel.addEventListener('keydown', function (e) {
+    var step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (step) { e.preventDefault(); go(step); }
+  });
+  reel.addEventListener('scroll', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { show(Math.round(reel.scrollLeft / reel.clientWidth)); }, 120);
+  });
+  box.classList.add('on');
+})();
+</script>
+<div class="about">
+<h1>Заколка для волос</h1>
+<p class="sub">Кожа и деревянная шпилька</p>
+<p class="txt">Изогнутая пластина из коричневой кожи с прорезным узором в виде цветка. Волосы держит деревянная шпилька, она проходит через два отверстия.</p>
+<a class="btn" href="https://wa.me/37494986573">Спросить об этой работе</a>
+<div class="story"><p>Заколка состоит из двух частей, в ней нет ни пружин, ни замков. Соберите волосы, накройте их кожаной пластиной и проведите шпильку в одно отверстие, под волосами и наружу через другое. Чтобы распустить причёску, достаточно вынуть шпильку.</p><p>Узор прорезан насквозь: в центре круглые отверстия, вокруг них шесть ромбов, вместе получается цветок. Сквозь прорези виден цвет волос. Края у пластины волнистые и заметно темнее середины. Шпилька вырезана из светлого дерева, к концу сужается, а сверху у неё фигурная головка.</p><p>С ней можно собрать пучок, убрать волосы с лица, оставив часть распущенными, или закрепить густой хвост. Она идёт к льняному платью, свитеру, простой рубашке. Подарок для той, у кого длинные волосы и кто любит вещи из дерева и кожи.</p></div>
+<dl><div><dt>Материалы</dt><dd>Кожа, дерево</dd></div><div><dt>Цвет</dt><dd>Коричневый</dd></div><div><dt>Из чего состоит</dt><dd>Кожаная пластина и шпилька</dd></div><div><dt>Узор</dt><dd>Прорезной цветок</dd></div><div><dt>Для чего</dt><dd>Пучок, хвост, полусобранные волосы</dd></div><div><dt>Где сделано</dt><dd>Гюмри, Армения</dd></div></dl><p class="need"><b>Нужно от мастера, <span>вопросы 2.10, 4.1, 4.3</span></b>Снимок временный, с прежнего сайта. Нужны своё фото, размер и из чего сделана вещь</p>
+</div>
+</article>
+<section class="next" aria-labelledby="next">
+<h2 id="next">Другие работы</h2>
+<div class="grid"><a class="card " href="opera-bag.html">
+<div class="pic"><img src="../../img/opera-bag.webp" width="1084" height="1230" alt="" loading="lazy"></div>
+<h3>Сумка «Ереванская опера»</h3>
+<p>Тиснёная кожа</p>
+</a><a class="card " href="bag.html">
+<div class="pic"><img src="../img/bag.webp" width="1040" height="1300" alt="" loading="lazy"></div>
+<h3>Сумка из гладкой кожи</h3>
+<p>Коричневая, на молнии</p>
+</a><a class="card " href="bifold-wallet-tan.html">
+<div class="pic"><img src="../img/vremenno/bifold-tan.webp" width="711" height="888" alt="" loading="lazy"></div>
+<h3>Рыжий складной кошелёк</h3>
+<p>Со светлой строчкой</p>
+</a><a class="card " href="belt-metal-buckle.html">
+<div class="pic"><img src="../img/vremenno/belt-tan.webp" width="765" height="956" alt="" loading="lazy"></div>
+<h3>Ремень с металлической пряжкой</h3>
+<p>Красно-коричневый или чёрный</p>
+</a><a class="card half" href="wallet.html">
+<div class="pic"><img src="../img/wallet.webp" width="910" height="455" alt="" loading="lazy"></div>
+<h3>Длинный кошелёк</h3>
+<p>Рыжая кожа</p>
+</a><a class="card half" href="belts.html">
+<div class="pic"><img src="../img/belts.webp" width="1590" height="795" alt="" loading="lazy"></div>
+<h3>Ремни</h3>
+<p>Рыжий, тёмно-коричневый, чёрный</p>
+</a></div>
+<p class="more"><a class="link" href="collection.html">Все работы</a></p>
+</section>
+</main>
+<footer class="foot" id="foot">
+<p>Gyumri Leather Studio. Гюмри, Армения</p>
+<ul><li><a href="collection.html">Каталог</a></li><li><a href="studio.html">Мастерская</a></li><li><a href="delivery.html">Доставка и возврат</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="https://www.instagram.com/gyumri_leather__studio">Инстаграм</a></li></ul>
+</footer>
+</body>
+</html>

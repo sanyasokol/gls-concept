@@ -1,0 +1,42 @@
+/* Живая версия. Всё под .live: без скрипта и при "меньше движения" страница обычная */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+.live .top { view-transition-name: top; }
+::view-transition-group(work) { animation-duration: .7s; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+::view-transition-old(work), ::view-transition-new(work) { height: 100%; object-fit: cover; overflow: clip; }
+
+/* До запуска скрипта (.go) спрятано то, что появится движением. После перелёта (.vt) страница видна сразу */
+.live:not(.go, .vt) :is(.hero .view, .hero .words > *, main h1, main h2, .card :is(h3, p), .about > *, .place > *, .rows section) { opacity: 0; }
+.live:not(.go, .vt) :is(.card .pic, .reel, .shots > img) { clip-path: inset(100% 0 0); }
+
+/* Строки заголовка выезжают из-под края; запас снизу, чтобы не срезать хвосты букв */
+.line { white-space: nowrap; }
+.line-mask { padding-bottom: .22em; margin-bottom: -.22em; }
+
+/* Первый экран: свет разгорается. На телефоне пятно растёт на весь снимок */
+.live .hero .lit { opacity: 1; }
+.dawn .view img:not(.lit) { filter: brightness(.22); }
+.dawn .lit { --spot: radial-gradient(circle var(--rad, 0px) at var(--x, 50%) var(--y, 45%), #000 30%, #0000); -webkit-mask: var(--spot); mask: var(--spot); }
+
+/* Коробки: створки ведёт прокрутка, а не таймер */
+.stand + .stand { margin-top: clamp(80px, 9vw, 144px); }
+.live .leaf, .live .shut .leaf { transition: none; }
+.live .box .leaf > img { animation: none !important; }
+.hold { position: relative; }
+.live .hold::before { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, rgb(220 194 122 / .3), #0000); opacity: var(--glow, 0); pointer-events: none; }
+.hold > * { position: relative; }
+.live .pack:has(.pin) { padding-block: 0; }
+.stand.pin { height: calc(200svh - var(--top)); }
+.stand.pin + .stand.pin { margin-top: 0; }
+.pin .hold { position: sticky; top: var(--top); height: calc(100svh - var(--top)); display: flex; flex-direction: column; justify-content: center; }
+
+.zoom, .live .hero .view { overflow: hidden; }
+
+@media (max-width: 760px) {
+  /* чтобы коробка с подписью помещалась и на iPhone с открытой панелью браузера */
+  .live .hold .text { padding-top: 24px; }
+  .live .hold .text p { margin: 12px auto 20px; font-size: 1rem; }
+  .live .hold .box.tall { --h: min(84vw, max(46vw, 100svh - var(--top, 97px) - 262px)); }
+}
+
+/* В общих стилях на планшете и телефоне боком ролик из храма съедает колонку текста до нуля */
+@media (min-width: 761px) { .temple { grid-template-columns: minmax(17rem, 1fr) minmax(0, 848px); } }
