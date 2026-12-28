@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Կապ արհեստանոցի հետ | Gyumri Leather Studio</title>
+<meta name="description" content="Հարցրեք կաշվե իրի կամ պատվերի մասին. գրեք Gyumri Leather Studio արհեստանոցին WhatsApp-ով կամ Instagram-ով։ Գյումրի, Հայաստան։">
+<meta property="og:title" content="Կապ արհեստանոցի հետ | Gyumri Leather Studio">
+<meta property="og:description" content="Հարցրեք կաշվե իրի կամ պատվերի մասին. գրեք Gyumri Leather Studio արհեստանոցին WhatsApp-ով կամ Instagram-ով։ Գյումրի, Հայաստան։">
+<meta property="og:image" content="https://sanyasokol.github.io/gls-concept/v2/img/share-hy.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="../../../img/icon.png">
+<link rel="preload" href="../../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=0b0cd182">
+<link rel="stylesheet" href="../live.css?v=39d5d0f3">
+<script>(function (root) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.classList.add('live');
+  // Работа перелетает из каталога на свою страницу и обратно. Где браузер так не умеет - обычный переход
+  var seen = function (el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight ? el : null; };
+  function flying(url) {
+    var path = url && new URL(url).pathname, pic = null;
+    document.querySelectorAll('.card').forEach(function (c) { if (!pic && c.pathname === path) pic = seen(c.querySelector('.pic')); });
+    var shot = document.querySelector('.reel, .shots > img');
+    return pic || (shot && seen(shot));
+  }
+  function name(e, url) {
+    e.viewTransition.ready.catch(function () {});  // браузер отменил перелёт - будет обычный переход, это не ошибка
+    var el = flying(url);
+    if (!el) return;
+    el.style.viewTransitionName = 'work';
+    root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
+    var clear = function () { el.style.viewTransitionName = ''; };
+    e.viewTransition.finished.then(clear, clear);
+  }
+  addEventListener('pageswap', function (e) { if (e.viewTransition && e.activation) name(e, e.activation.entry.url); });
+  window.shown = 'onpagereveal' in window ? new Promise(function (go) {
+    addEventListener('pagereveal', function (e) {
+      if (e.viewTransition) {
+        root.classList.add('vt');
+        var from = window.navigation && navigation.activation && navigation.activation.from;
+        name(e, from && from.url);
+      }
+      go();
+    });
+  }) : Promise.resolve();
+  // Слабая связь: движение не запустилось за 3,5 секунды - показываем обычную страницу
+  shown.then(function () { setTimeout(function () { if (!window.LIVE) root.classList.remove('live'); }, 3500); });
+})(document.documentElement);</script>
+<link rel="expect" href="#foot" blocking="render">
+<script defer src="../gsap.min.js?v=ff86cb55" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="../ScrollTrigger.min.js?v=2e3b8c36" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="../SplitText.min.js?v=6631fa05" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="../live.js?v=3018a1c5" onerror="document.documentElement.classList.remove('live')"></script>
+</head>
+<body>
+<a class="skip" href="#main">Անցնել բովանդակությանը</a>
+<header class="top">
+<a class="name" href="index.html"><img src="../../../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
+<nav aria-label="Գլխավոր ընտրացանկ"><ul><li><a href="collection.html">Կատալոգ</a></li><li><a href="studio.html">Արհեստանոց</a></li></ul></nav>
+<div class="side"><a target="_blank" rel="noopener" class="write" href="https://wa.me/37494986573">Գրեք մեզ</a><details class="lang"><summary aria-label="Լեզու: Հայերեն"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="../en/contacts.html" hreflang="en" lang="en">English</a></li><li><a href="../contacts.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="contacts.html" lang="hy" aria-current="true">Հայերեն</a></li></ul></details><script>
+(function () {
+  var box = document.querySelector('.lang');
+  document.addEventListener('pointerdown', function (e) { if (!box.contains(e.target)) box.open = false; });
+  box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) box.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !box.open) return;
+    if (box.contains(document.activeElement)) box.firstElementChild.focus();
+    box.open = false;
+  });
+})();
+</script></div>
+</header>
+<main id="main">
+<p class="draft">Սա սևագիր է։ Կետագծով շրջանակներում այն է, ինչ դեռ պակասում է։ Համարները վարպետին ուղղված հարցերի ցանկից են։</p><div class="head"><h1>Կապ</h1></div>
+<div class="rows"><section><h2>WhatsApp</h2><div><p><a target="_blank" rel="noopener" href="https://wa.me/37494986573">+374 94 986573</a></p></div></section><section><h2>Ինստագրամ</h2><div><p><a target="_blank" rel="noopener" href="https://www.instagram.com/gyumri_leather__studio">gyumri_leather__studio</a></p></div></section><section><h2>Էլփոստ</h2><div><p class="need"><b>Որոշում ենք մենք</b>Էլփոստի հասցե կայքի դոմենով, օրինակ՝ name@gyumrileatherstudio.store</p></div></section><section><h2>Ով է պատասխանում</h2><div><p class="need"><b>Պետք է վարպետից, <span>հարց 5.1</span></b>Անունը և լեզուները, որոնցով կարելի է գրել</p></div></section><section><h2>Որտեղ ենք մենք</h2><div><p>Գյումրի, Հայաստան</p><p class="need"><b>Պետք է վարպետից, <span>հարց 3.7</span></b>Արհեստանոցի հասցեն՝ ցույց տա՞լ այն, և կարելի՞ է այցելել</p></div></section><section><h2>Վաճառող</h2><div><p class="need"><b>Պետք է վարպետից, <span>հարց 6.3</span></b>Վաճառողի տվյալները</p></div></section></div>
+<div class="end"></div>
+</main>
+<footer class="foot" id="foot">
+<p>Gyumri Leather Studio, Գյումրի, Հայաստան</p>
+<ul><li><a href="collection.html">Կատալոգ</a></li><li><a href="studio.html">Արհեստանոց</a></li><li><a href="delivery.html">Առաքում և վերադարձ</a></li><li><a href="contacts.html">Կապ</a></li><li><a target="_blank" rel="noopener" href="https://www.instagram.com/gyumri_leather__studio">Ինստագրամ</a></li></ul>
+</footer>
+</body>
+</html>

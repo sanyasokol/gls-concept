@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Կաշվե իրերի արհեստանոց Գյումրիում | Gyumri Leather Studio</title>
+<meta name="description" content="Gyumri Leather Studio արհեստանոց, Գյումրի, Հայաստան։ Ով է պատրաստում կաշվե աղոթքները և պայուսակները, և ինչպես է ընթանում աշխատանքը։">
+<meta property="og:title" content="Կաշվե իրերի արհեստանոց Գյումրիում | Gyumri Leather Studio">
+<meta property="og:description" content="Gyumri Leather Studio արհեստանոց, Գյումրի, Հայաստան։ Ով է պատրաստում կաշվե աղոթքները և պայուսակները, և ինչպես է ընթանում աշխատանքը։">
+<meta property="og:image" content="https://sanyasokol.github.io/gls-concept/v2/img/share-hy.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="../../../img/icon.png">
+<link rel="preload" href="../../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=0b0cd182">
+<link rel="stylesheet" href="../live.css?v=39d5d0f3">
+<script>(function (root) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.classList.add('live');
+  // Работа перелетает из каталога на свою страницу и обратно. Где браузер так не умеет - обычный переход
+  var seen = function (el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight ? el : null; };
+  function flying(url) {
+    var path = url && new URL(url).pathname, pic = null;
+    document.querySelectorAll('.card').forEach(function (c) { if (!pic && c.pathname === path) pic = seen(c.querySelector('.pic')); });
+    var shot = document.querySelector('.reel, .shots > img');
+    return pic || (shot && seen(shot));
+  }
+  function name(e, url) {
+    e.viewTransition.ready.catch(function () {});  // браузер отменил перелёт - будет обычный переход, это не ошибка
+    var el = flying(url);
+    if (!el) return;
+    el.style.viewTransitionName = 'work';
+    root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
+    var clear = function () { el.style.viewTransitionName = ''; };
+    e.viewTransition.finished.then(clear, clear);
+  }
+  addEventListener('pageswap', function (e) { if (e.viewTransition && e.activation) name(e, e.activation.entry.url); });
+  window.shown = 'onpagereveal' in window ? new Promise(function (go) {
+    addEventListener('pagereveal', function (e) {
+      if (e.viewTransition) {
+        root.classList.add('vt');
+        var from = window.navigation && navigation.activation && navigation.activation.from;
+        name(e, from && from.url);
+      }
+      go();
+    });
+  }) : Promise.resolve();
+  // Слабая связь: движение не запустилось за 3,5 секунды - показываем обычную страницу
+  shown.then(function () { setTimeout(function () { if (!window.LIVE) root.classList.remove('live'); }, 3500); });
+})(document.documentElement);</script>
+<link rel="expect" href="#foot" blocking="render">
+<script defer src="../gsap.min.js?v=ff86cb55" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="../ScrollTrigger.min.js?v=2e3b8c36" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="../SplitText.min.js?v=6631fa05" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="../live.js?v=3018a1c5" onerror="document.documentElement.classList.remove('live')"></script>
+</head>
+<body>
+<a class="skip" href="#main">Անցնել բովանդակությանը</a>
+<header class="top">
+<a class="name" href="index.html"><img src="../../../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
+<nav aria-label="Գլխավոր ընտրացանկ"><ul><li><a href="collection.html">Կատալոգ</a></li><li><a href="studio.html" aria-current="page">Արհեստանոց</a></li></ul></nav>
+<div class="side"><a target="_blank" rel="noopener" class="write" href="https://wa.me/37494986573">Գրեք մեզ</a><details class="lang"><summary aria-label="Լեզու: Հայերեն"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="../en/studio.html" hreflang="en" lang="en">English</a></li><li><a href="../studio.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="studio.html" lang="hy" aria-current="true">Հայերեն</a></li></ul></details><script>
+(function () {
+  var box = document.querySelector('.lang');
+  document.addEventListener('pointerdown', function (e) { if (!box.contains(e.target)) box.open = false; });
+  box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) box.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !box.open) return;
+    if (box.contains(document.activeElement)) box.firstElementChild.focus();
+    box.open = false;
+  });
+})();
+</script></div>
+</header>
+<main id="main">
+<p class="draft">Սա սևագիր է։ Կետագծով շրջանակներում այն է, ինչ դեռ պակասում է։ Համարները վարպետին ուղղված հարցերի ցանկից են։</p>
+<section class="master">
+<div class="slot" style="aspect-ratio: 4 / 5"><p class="need"><b>Պետք է վարպետից, <span>հարց 1.1</span></b>Դիմանկար արհեստանոցում՝ մինչև գոտկատեղը, դեմքով դեպի պատուհանը, աշխատանքային հագուստով</p></div>
+<div class="text">
+<h1>Արհեստանոցը Գյումրիում</h1>
+<p>Այստեղ կաշվե իրեր են պատրաստում՝ «Հայր մեր», «Խորհրդավոր ընթրիք», Մատրոնա Մոսկվացու սրբապատկեր, Աստվածաշնչի շապիկներ, պայուսակներ, դրամապանակներ և գոտիներ։ Գյումրին քաղաք է Հայաստանի հյուսիս-արևմուտքում։</p>
+<p class="need"><b>Պետք է վարպետից, <span>հարցեր 3.1, 1.7</span></b>Վարպետի անունն ու ազգանունը՝ հայերեն, ռուսերեն և լատինատառ։ Կարելի՞ է կայքում ցույց տալ անունը և դեմքը</p>
+<p class="need"><b>Պետք է վարպետից, <span>հարց 3.2</span></b>Որ թվականից է վարպետը կաշվի հետ աշխատում, ով է սովորեցրել</p>
+<p class="need"><b>Պետք է վարպետից, <span>հարց 3.3</span></b>Ինչից սկսվեց ամեն ինչ և ինչու հենց կաշի</p>
+<p class="need"><b>Պետք է վարպետից, <span>հարց 3.4</span></b>Ինչու աղոթքներ և սրբապատկերներ, որ աշխատանքն է ամենակարևորը</p>
+</div>
+</section>
+<section class="part">
+<h2>Ինչպես է ստեղծվում իրը</h2>
+<div class="steps"><figure><div class="slot" style="aspect-ratio: 4 / 5"><p class="need"><b>Պետք է վարպետից, <span>հարց 1.5</span></b>Լուսանկար</p></div><figcaption>Մաքուր կաշի</figcaption></figure><figure><div class="slot" style="aspect-ratio: 4 / 5"><p class="need"><b>Պետք է վարպետից, <span>հարց 1.5</span></b>Լուսանկար</p></div><figcaption>Նախշը կաշվի վրա</figcaption></figure><figure><div class="slot" style="aspect-ratio: 4 / 5"><p class="need"><b>Պետք է վարպետից, <span>հարց 1.5</span></b>Լուսանկար</p></div><figcaption>Դրոշմում</figcaption></figure><figure><div class="slot" style="aspect-ratio: 4 / 5"><p class="need"><b>Պետք է վարպետից, <span>հարց 1.5</span></b>Լուսանկար</p></div><figcaption>Ներկում</figcaption></figure><figure><div class="slot" style="aspect-ratio: 4 / 5"><p class="need"><b>Պետք է վարպետից, <span>հարց 1.5</span></b>Լուսանկար</p></div><figcaption>Պատրաստի աշխատանք</figcaption></figure></div>
+<div class="pair">
+<p class="need"><b>Պետք է վարպետից, <span>հարց 3.5</span></b>Պատմություն քայլ առ քայլ՝ կաշվի կտորից մինչև տուփ։ Ինչն է արվում ձեռքով, ինչը՝ հաստոցով կամ մամլիչով։ Վերևի քայլերը նախնական են</p>
+<p class="need"><b>Պետք է վարպետից, <span>հարց 3.6</span></b>Ինչն է ամենադժվարը և ինչի վրա է ամենաշատ ժամանակ գնում</p>
+</div>
+</section>
+<section class="film">
+<div class="slot" style="aspect-ratio: 16 / 9"><p class="need"><b>Պետք է վարպետից, <span>հարց 1.4</span></b>Աշխատանքի տեսանյութ՝ 4-6 հոլովակ, 15-30 վայրկյան, հեռախոսն անշարժ դրված</p></div>
+</section>
+<section class="near" aria-label="Աշխատանքները մոտիկից">
+<figure><div class="zoom"><img src="../../../img/lords-prayer-detail.webp" width="780" height="700" alt="«Հայր մեր» աշխատանքի վերին մասը՝ զարդանախշ, մեդալիոններ, կարեր" loading="lazy"></div><figcaption>«Հայր մեր», վերին մասը։ Շրջանակի անկյունները կարված են խաչաձև։</figcaption></figure>
+<figure><div class="zoom"><img class="small" src="../../../img/opera-bag-detail.webp" width="570" height="392" alt="Օպերային թատրոնի դրոշմված ճակատը և քուղով կարված բռնակը" loading="lazy"></div><figcaption>Երևանի օպերայի ճակատը պայուսակի վրա։</figcaption></figure>
+</section>
+<section class="part last">
+<h2>Աշխատանքի ընթացքում</h2>
+<div class="pair">
+<div class="slot" style="aspect-ratio: 4 / 3"><p class="need"><b>Պետք է վարպետից, <span>հարց 1.2</span></b>Ձեռքերը մոտիկից՝ դրոշմում, կար, եզրի հյուսք, նկարազարդում</p></div>
+<div class="slot" style="aspect-ratio: 4 / 3"><p class="need"><b>Պետք է վարպետից, <span>հարց 1.3</span></b>Արհեստանոցը՝ ընդհանուր տեսք, աշխատասեղան, գործիքներ, կաշի</p></div>
+</div>
+<div class="pair">
+<p class="need"><b>Պետք է վարպետից, <span>հարցեր 3.7, 3.8</span></b>Երբ է բացվել արհեստանոցը, արդյոք կան օգնականներ</p>
+<p class="need"><b>Պետք է վարպետից, <span>հարցեր 3.9, 1.6</span></b>Ցուցահանդեսներ, մրցանակներ, հոդվածներ, աշխատանքներ եկեղեցիների համար։ Հին լուսանկարներ</p>
+</div>
+<h2>Կարծիքներ</h2>
+<p class="need"><b>Պետք է վարպետից, <span>հարց 3.10</span></b>Գնորդների կարծիքներ, որոնք կարելի է ցույց տալ</p>
+</section>
+<section class="place">
+<h2>Հարց ունե՞ք որևէ աշխատանքի մասին</h2>
+<p>Ցանկացած աշխատանքի մասին կարող եք հարցնել WhatsApp-ով։</p>
+<a target="_blank" rel="noopener" class="btn" href="https://wa.me/37494986573">Գրել արհեստանոց</a>
+</section>
+</main>
+<footer class="foot" id="foot">
+<p>Gyumri Leather Studio, Գյումրի, Հայաստան</p>
+<ul><li><a href="collection.html">Կատալոգ</a></li><li><a href="studio.html">Արհեստանոց</a></li><li><a href="delivery.html">Առաքում և վերադարձ</a></li><li><a href="contacts.html">Կապ</a></li><li><a target="_blank" rel="noopener" href="https://www.instagram.com/gyumri_leather__studio">Ինստագրամ</a></li></ul>
+</footer>
+</body>
+</html>

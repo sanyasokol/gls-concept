@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Շագանակագույն կաշվե պայուսակ՝ կայծակաճարմանդով</title>
+<meta name="description" content="Հարթ կաշի՝ առանց նախշի։ Ներսում կայծակաճարմանդով բաժին է, բռնակները պատված են քուղով։ Ձեռքի աշխատանք, Գյումրի, Հայաստան։">
+<meta property="og:title" content="Շագանակագույն կաշվե պայուսակ՝ կայծակաճարմանդով">
+<meta property="og:description" content="Հարթ կաշի՝ առանց նախշի։ Ներսում կայծակաճարմանդով բաժին է, բռնակները պատված են քուղով։ Ձեռքի աշխատանք, Գյումրի, Հայաստան։">
+<meta property="og:image" content="https://sanyasokol.github.io/gls-concept/v2/img/share-hy.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="../../../img/icon.png">
+<link rel="preload" href="../../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=0b0cd182">
+<link rel="stylesheet" href="../live.css?v=39d5d0f3">
+<script>(function (root) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.classList.add('live');
+  // Работа перелетает из каталога на свою страницу и обратно. Где браузер так не умеет - обычный переход
+  var seen = function (el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight ? el : null; };
+  function flying(url) {
+    var path = url && new URL(url).pathname, pic = null;
+    document.querySelectorAll('.card').forEach(function (c) { if (!pic && c.pathname === path) pic = seen(c.querySelector('.pic')); });
+    var shot = document.querySelector('.reel, .shots > img');
+    return pic || (shot && seen(shot));
+  }
+  function name(e, url) {
+    e.viewTransition.ready.catch(function () {});  // браузер отменил перелёт - будет обычный переход, это не ошибка
+    var el = flying(url);
+    if (!el) return;
+    el.style.viewTransitionName = 'work';
+    root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
+    var clear = function () { el.style.viewTransitionName = ''; };
+    e.viewTransition.finished.then(clear, clear);
+  }
+  addEventListener('pageswap', function (e) { if (e.viewTransition && e.activation) name(e, e.activation.entry.url); });
+  window.shown = 'onpagereveal' in window ? new Promise(function (go) {
+    addEventListener('pagereveal', function (e) {
+      if (e.viewTransition) {
+        root.classList.add('vt');
+        var from = window.navigation && navigation.activation && navigation.activation.from;
+        name(e, from && from.url);
+      }
+      go();
+    });
+  }) : Promise.resolve();
+  // Слабая связь: движение не запустилось за 3,5 секунды - показываем обычную страницу
+  shown.then(function () { setTimeout(function () { if (!window.LIVE) root.classList.remove('live'); }, 3500); });
+})(document.documentElement);</script>
+<link rel="expect" href="#foot" blocking="render">
+<script defer src="../gsap.min.js?v=ff86cb55" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="../ScrollTrigger.min.js?v=2e3b8c36" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="../SplitText.min.js?v=6631fa05" onerror="document.documentElement.classList.remove('live')"></script>
+<script defer src="../live.js?v=3018a1c5" onerror="document.documentElement.classList.remove('live')"></script>
+</head>
+<body>
+<a class="skip" href="#main">Անցնել բովանդակությանը</a>
+<header class="top">
+<a class="name" href="index.html"><img src="../../../img/logo-mark-light.webp" width="193" height="355" alt="">Gyumri Leather Studio</a>
+<nav aria-label="Գլխավոր ընտրացանկ"><ul><li><a href="collection.html">Կատալոգ</a></li><li><a href="studio.html">Արհեստանոց</a></li></ul></nav>
+<div class="side"><a target="_blank" rel="noopener" class="write" href="https://wa.me/37494986573">Գրեք մեզ</a><details class="lang"><summary aria-label="Լեզու: Հայերեն"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="../en/bag.html" hreflang="en" lang="en">English</a></li><li><a href="../bag.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="bag.html" lang="hy" aria-current="true">Հայերեն</a></li></ul></details><script>
+(function () {
+  var box = document.querySelector('.lang');
+  document.addEventListener('pointerdown', function (e) { if (!box.contains(e.target)) box.open = false; });
+  box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) box.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !box.open) return;
+    if (box.contains(document.activeElement)) box.firstElementChild.focus();
+    box.open = false;
+  });
+})();
+</script></div>
+</header>
+<main id="main">
+<article class="item">
+<div class="shots" role="group" aria-label="Լուսանկարներ՝ Հարթ կաշվից պայուսակ">
+<div class="reel" tabindex="0" style="--r: 1040/1300"><img src="../../img/bag.webp" width="1040" height="1300" alt="Հարթ կաշվից շագանակագույն պայուսակ՝ քուղով կարված բռնակներով" fetchpriority="high"><img src="../../../img/plain-bag-top.webp" width="950" height="1120" alt="Պայուսակը վերևից՝ կայծակաճարմանդը և ներսի մասը"></div>
+<div class="turn"><button class="prev" type="button" aria-label="Նախորդ լուսանկարը"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<p class="num" aria-live="polite"><b>1</b> / 2</p>
+<button class="fwd" type="button" aria-label="Հաջորդ լուսանկարը"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+</div><script>
+
+(function () {
+  var box = document.querySelector('.shots'), reel = box.querySelector('.reel'), num = box.querySelector('.num b');
+  var n = reel.children.length, now = 0, timer;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function show(i) { now = (i + n) % n; num.textContent = now + 1; }
+  function go(step) {
+    show(now + step);
+    reel.scrollTo({ left: reel.children[now].offsetLeft - reel.children[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
+  }
+  box.querySelector('.prev').onclick = function () { go(-1); };
+  box.querySelector('.fwd').onclick = function () { go(1); };
+  reel.addEventListener('keydown', function (e) {
+    var step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (step) { e.preventDefault(); go(step); }
+  });
+  reel.addEventListener('scroll', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { show(Math.round(reel.scrollLeft / reel.clientWidth)); }, 120);
+  });
+  box.classList.add('on');
+})();
+</script>
+<div class="about">
+<h1>Ձեռագործ կաշվե պայուսակ</h1>
+<p class="sub">Շագանակագույն, կայծակա&shy;ճարմանդով</p>
+<p class="txt">Դիմացի կողմն առանց նախշի է՝ երևում են կաշվի գույնը և եզրի կարը։ Կաշվե բռնակները կարված են քուղով։</p>
+<a target="_blank" rel="noopener" class="btn" href="https://wa.me/37494986573?text=%D4%B2%D5%A1%D6%80%D6%87%20%D5%81%D5%A5%D5%A6%D6%89%20%D5%80%D5%A1%D6%80%D6%81%20%D5%A1%D5%B5%D5%BD%20%D5%A1%D5%B7%D5%AD%D5%A1%D5%BF%D5%A1%D5%B6%D6%84%D5%AB%20%D5%B4%D5%A1%D5%BD%D5%AB%D5%B6%D5%9D%20%D5%81%D5%A5%D5%BC%D5%A1%D5%A3%D5%B8%D6%80%D5%AE%20%D5%AF%D5%A1%D5%B7%D5%BE%D5%A5%20%D5%BA%D5%A1%D5%B5%D5%B8%D6%82%D5%BD%D5%A1%D5%AF%20%28%D5%B7%D5%A1%D5%A3%D5%A1%D5%B6%D5%A1%D5%AF%D5%A1%D5%A3%D5%B8%D6%82%D5%B5%D5%B6%2C%20%D5%AF%D5%A1%D5%B5%D5%AE%D5%A1%D5%AF%D5%A1%D5%B3%D5%A1%D6%80%D5%B4%D5%A1%D5%B6%D5%A4%D5%B8%D5%BE%29">Հարցնել այս աշխատանքի մասին</a>
+<div class="story"><p>Այս պայուսակի վրա ո՛չ նկար կա, ո՛չ գրություն։ Մնում է նայել հենց կաշվին՝ շագանակագույնը մեղրագույնից անցնում է մուգի, տեղ-տեղ երևում են բնական գծեր և բծեր։ Հենց դրանցով էլ մի պայուսակը կտարբերես մյուսից։</p><p>Վերևից երևում է, թե ինչպես է այն կառուցված։ Մեջտեղում մետաղյա կայծակաճարմանդով բաժինն է, դրա երկու կողմերում՝ բաց բաժիններ։ Փակ բաժնում հարմար է պահել դրամապանակը, բանալիները և հեռախոսը, իսկ գիրքը, թղթապանակը կամ շարֆը դնել կողքին։ Կողային պատերը ծալվում են դեպի ներս։</p><p>Բռնակները կլոր են, պատված քուղով, դրանք հարմար է ձեռքում պահել։ Եզրերը կարված են։ Պայուսակը կապված չէ ո՛չ տարվա եղանակի, ո՛չ առիթի հետ՝ այն կարելի է կրել վերարկուի և ջինսի հետ, աշխատանքի գնալիս և հանգստյան օրերին։</p></div>
+<dl><div><dt>Նյութ</dt><dd>Կաշի</dd></div><div><dt>Փականք</dt><dd>Կայծակաճարմանդ</dd></div><div><dt>Գույն</dt><dd>Շագանակագույն</dd></div><div><dt>Ներսում</dt><dd>Կայծակաճարմանդով բաժին և բաց բաժիններ կողքերին</dd></div><div><dt>Բռնակներ</dt><dd>Կաշվե, քուղով պատված</dd></div><div><dt>Պատրաստ&shy;ման վայրը</dt><dd>Գյումրի, Հայաստան</dd></div></dl>
+</div>
+</article>
+<section class="next" aria-labelledby="next">
+<h2 id="next">Այլ աշխատանքներ</h2>
+<div class="grid"><a class="card " href="opera-bag.html">
+<div class="pic"><img src="../../img/opera-bag-main.webp" width="1084" height="1354" alt="" loading="lazy"></div>
+<h3>«Երևանի օպերա» պայուսակ</h3>
+<p>Դրոշմազարդ կաշի</p>
+</a><a class="card " href="hair-slide.html">
+<div class="pic"><img src="../../img/vremenno/hair-slide.webp" width="683" height="854" alt="" loading="lazy"></div>
+<h3>Մազակալ</h3>
+<p>Կաշի և փայտե ձողիկ</p>
+</a><a class="card " href="long-wallet-navy.html">
+<div class="pic"><img src="../../img/vremenno/long-blue.webp" width="765" height="956" alt="" loading="lazy"></div>
+<h3>Մուգ կապույտ պորտմոնե</h3>
+<p>Երկար, ալիքաձև գրպաններով</p>
+</a><a class="card " href="bifold-wallet-tan.html">
+<div class="pic"><img src="../../img/vremenno/bifold-tan.webp" width="711" height="888" alt="" loading="lazy"></div>
+<h3>Բաց շագանակագույն ծալվող դրամապանակ</h3>
+<p>Բաց գույնի կարով</p>
+</a><a class="card half" href="wallet.html">
+<div class="pic"><img src="../../img/wallet-main.webp" width="1320" height="660" alt="" loading="lazy"></div>
+<h3>Երկար դրամապանակ</h3>
+<p>Բաց շագանակագույն կաշի</p>
+</a><a class="card half" href="belts.html">
+<div class="pic"><img src="../../img/belts.webp" width="1590" height="795" alt="" loading="lazy"></div>
+<h3>Գոտիներ</h3>
+<p>Բաց շագանակագույն, մուգ շագանակագույն, սև</p>
+</a></div>
+<p class="more"><a class="link" href="collection.html">Բոլոր աշխատանքները</a></p>
+</section>
+</main>
+<footer class="foot" id="foot">
+<p>Gyumri Leather Studio, Գյումրի, Հայաստան</p>
+<ul><li><a href="collection.html">Կատալոգ</a></li><li><a href="studio.html">Արհեստանոց</a></li><li><a href="delivery.html">Առաքում և վերադարձ</a></li><li><a href="contacts.html">Կապ</a></li><li><a target="_blank" rel="noopener" href="https://www.instagram.com/gyumri_leather__studio">Ինստագրամ</a></li></ul>
+</footer>
+</body>
+</html>

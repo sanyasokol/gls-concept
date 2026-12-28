@@ -7,17 +7,20 @@
 .vt:not(.vt-card)::view-transition-old(work), .vt-card::view-transition-new(work) { object-fit: contain; }
 
 /* До запуска скрипта (.go) спрятано то, что появится движением. После перелёта (.vt) страница видна сразу */
-.live:not(.go, .vt) :is(.hero .view, .hero .words > *, main h1, main h2, .card :is(h3, p), .about > *, .place > *, .rows section) { opacity: 0; }
+.live:not(.go, .vt) :is(.hero .words > *, main h1, main h2, .card :is(h3, p), .about > *, .place > *, .rows section) { opacity: 0; }
 .live:not(.go, .vt) :is(.card .pic, .reel, .shots > img) { clip-path: inset(100% 0 0); }
 
 /* Строки заголовка выезжают из-под края; запас снизу, чтобы не срезать хвосты букв */
 .line { white-space: nowrap; }
 .line-mask { padding-bottom: .22em; margin-bottom: -.22em; }
 
-/* Первый экран: свет разгорается. На телефоне пятно растёт на весь снимок */
+/* Первый экран: на компьютере свет идёт по работе, на телефоне и планшете снимок сразу в полном свете (просьба Сани 29.12.2026) */
 .live .hero .lit { opacity: 1; }
-.dawn .view img:not(.lit) { filter: brightness(.22); }
-.dawn .lit { --spot: radial-gradient(circle var(--rad, 0px) at var(--x, 50%) var(--y, 45%), #000 30%, #0000); -webkit-mask: var(--spot); mask: var(--spot); }
+@media (hover: hover) and (min-width: 761px) { .live:not(.go, .vt) .hero .view { opacity: 0; } }
+@media (hover: none), (max-width: 760px) {
+  .live .hero .view img:not(.lit) { filter: none; }
+  .live .hero .lit { -webkit-mask: none; mask: none; }
+}
 
 .zoom, .live .hero .view { overflow: hidden; }
 

@@ -35,22 +35,18 @@
   }
 
   function opening() {
-    var lit = hero.querySelector('.lit'), mouse = matchMedia('(hover: hover)').matches;
+    var lit = hero.querySelector('.lit'), light = matchMedia('(hover: hover) and (min-width: 761px)').matches;
     var tl = gsap.timeline();
     if (!root.classList.contains('vt')) {
       var h = hero.querySelector('h1');
       gsap.set(h, { opacity: 0 });
-      tl.from('.hero .view', { opacity: 0, duration: 1.4, ease: 'power1.inOut' })
-        .add(function () { heading(h); }, .5)
-        .from('.hero .words > :not(h1)', { opacity: 0, y: 28, stagger: .14, clearProps: 'opacity,transform' }, .9);
+      if (light) tl.from('.hero .view', { opacity: 0, duration: 1.4, ease: 'power1.inOut' });  // на телефоне снимок виден сразу
+      tl.add(function () { heading(h); }, light ? .5 : 0)
+        .from('.hero .words > :not(h1)', { opacity: 0, y: 28, stagger: .14, clearProps: 'opacity,transform' }, light ? .9 : .3);
     }
-    if (mouse) {
+    if (light) {
       tl.fromTo(lit, { '--x': '18%', '--y': '12%' }, { '--x': '50%', '--y': '45%', duration: 3, ease: 'power2.inOut' }, 0);
       hero.addEventListener('pointermove', function () { gsap.killTweensOf(lit); }, { once: true });
-    } else {
-      hero.classList.add('dawn');
-      tl.fromTo(lit, { '--rad': '0px' }, { '--rad': Math.ceil(lit.offsetHeight * 3.4) + 'px', duration: 3.2, ease: 'power2.in',
-        onComplete: function () { hero.classList.remove('dawn'); lit.style.removeProperty('--rad'); } }, .3);
     }
     gsap.to('.hero .view img', { scale: 1.12, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top+=80', end: 'bottom top', scrub: true } });
   }
@@ -110,7 +106,6 @@
     ScrollTrigger.getAll().forEach(function (t) { t.kill(); });
     stage.revert();
     root.classList.remove('live', 'go');
-    if (hero) hero.classList.remove('dawn');
   }
 
   // Заголовки режутся на строки по готовому шрифту; долго не едет - не ждём
