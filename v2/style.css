@@ -174,6 +174,11 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 .about dl { margin-top: 36px; border-top: 1px solid var(--line); }
 .about dl div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: .9375rem; }
 .about dt { color: var(--soft); }
+/* Объёмная коробка: фон рамки - как у самой сцены, пока она грузится */
+.scene { padding-top: var(--space); text-align: center; }
+.scene p { margin: 16px auto clamp(28px, 3vw, 44px); padding: 0 var(--edge); color: var(--soft); }
+.scene iframe { display: block; width: 100%; height: min(82svh, 58vw); border: 0; background: #0d0b0a; }
+
 .next { padding-top: var(--space); }
 /* четыре места в ряду, широкая карточка занимает два, её снимок той же высоты, что у соседних (4 / 5) */
 .next .grid { grid-auto-flow: dense; }
@@ -247,6 +252,7 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
   .steps figure { flex: 0 0 62%; scroll-snap-align: start; }
   .box { --h: calc((100vw - 2 * var(--edge)) / 1.478); }
   .box.tall { --h: 84vw; }
+  .scene iframe { height: min(82svh, 112vw); }
 }
 main { overflow-wrap: break-word; }  /* длинное слово на узком телефоне переносится, а не распирает страницу */
 @media (max-width: 385px) { .top .name { gap: 10px; font-size: 1.125rem; } .about dl div { grid-template-columns: 7em minmax(0, 1fr); gap: 12px; } }
