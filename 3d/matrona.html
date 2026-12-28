@@ -623,7 +623,7 @@ void main() {
   }
 
   function step(ms) {
-    var gap = ms - last, dt = Math.min(.1, gap / 1000 || .016), busy = false;
+    var gap = Math.max(0, ms - last), dt = Math.min(.1, gap / 1000 || .016), busy = false;  // занятый браузер отдаёт кадр с временем раньше запуска
     last = ms; run = 0;
     if (lost || !ready || !seen) return;
     if (!rest()) { doors(dt, opened); busy = true; }
