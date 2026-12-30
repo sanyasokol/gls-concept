@@ -166,6 +166,8 @@ h2 { font-size: clamp(1.875rem, 3vw, 2.875rem); line-height: 1.15; }
 @media (hover: hover) { .turn button:hover { background: var(--ink); color: var(--page); } }
 .num b { font-weight: 400; }
 .about { padding: clamp(32px, 5vw, 84px) clamp(24px, 5vw, 88px); }
+.path { margin: -8px 0 12px; color: var(--soft); font-size: .9375rem; }
+.path a { display: inline-block; padding: 8px 0; color: inherit; }
 .about h1 { font-size: clamp(2rem, 3vw, 3rem); }
 .about .sub { margin-top: 12px; color: var(--soft); font-size: 1.0625rem; }
 .about .txt { margin: 28px 0; }

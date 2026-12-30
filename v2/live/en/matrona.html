@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/v2/img/share-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="../../../img/icon.png">
 <link rel="preload" href="../../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=0b0cd182">
+<link rel="stylesheet" href="../../style.css?v=786baf6e">
 <link rel="stylesheet" href="../live.css?v=39d5d0f3">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -24,11 +24,24 @@
     var shot = document.querySelector('.reel, .shots > img');
     return pic || (shot && seen(shot));
   }
-  function name(e, url) {
+  // Странице нужна копия снимка крупнее, чем карточке. Пока она едет, под ней лежит копия из карточки
+  function keep(el) {
+    var i = el.matches('.pic') && el.querySelector('img');
+    try { if (i) sessionStorage.setItem('work', i.currentSrc); else sessionStorage.removeItem('work'); } catch (x) {}
+  }
+  function hold(el) {
+    var i = el.matches('.reel') ? el.querySelector('img') : el.matches('img') ? el : null, src = null;
+    try { src = sessionStorage.getItem('work'); } catch (x) {}
+    if (!i || !src || i.complete) return;
+    i.style.background = 'var(--sand) url("' + src + '") center / contain no-repeat';
+    i.addEventListener('load', function () { i.style.background = ''; }, { once: true });
+  }
+  function name(e, url, fresh) {
     e.viewTransition.ready.catch(function () {});  // браузер отменил перелёт - будет обычный переход, это не ошибка
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    if (fresh) hold(el); else keep(el);
     root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
@@ -39,7 +52,7 @@
       if (e.viewTransition) {
         root.classList.add('vt');
         var from = window.navigation && navigation.activation && navigation.activation.from;
-        name(e, from && from.url);
+        name(e, from && from.url, true);
       }
       go();
     });
@@ -74,7 +87,7 @@
 <main id="main">
 <article class="item">
 <div class="shots" role="group" aria-label="Photos: Saint Matrona of Moscow">
-<div class="reel" tabindex="0" style="--r: 928/1160"><img src="../../img/matrona-frame.webp" width="928" height="1160" alt="Icon of Matrona of Moscow in a gold-colored frame with a black edge" fetchpriority="high"><img class="small" src="../../img/matrona-detail.webp" width="513" height="626" alt="Icon of Saint Matrona of Moscow in embossed leather: relief of the robes, halo, embossed ornament"><img src="../../img/matrona-tray.webp" width="957" height="1040" alt="The icon in a gold-colored frame with a black edge, in its open box"><img src="../../img/box-closed-tall.webp" width="1117" height="1200" alt="The closed blue box with the studio logo"></div>
+<div class="reel" tabindex="0" style="--r: 928/1160"><img src="../../img/matrona-frame.webp" width="928" height="1160" srcset="../../img/w/matrona-frame-480.webp 480w, ../../img/matrona-frame.webp 928w" sizes="(max-width: 1000px) 100vw, 58vw" alt="Icon of Matrona of Moscow in a gold-colored frame with a black edge" fetchpriority="high"><img class="small" src="../../img/matrona-detail.webp" width="513" height="626" alt="Icon of Saint Matrona of Moscow in embossed leather: relief of the robes, halo, embossed ornament"><img src="../../img/matrona-tray.webp" width="957" height="1040" srcset="../../img/w/matrona-tray-480.webp 480w, ../../img/w/matrona-tray-800.webp 800w, ../../img/matrona-tray.webp 957w" sizes="(max-width: 1000px) 100vw, 58vw" alt="The icon in a gold-colored frame with a black edge, in its open box"><img src="../../img/box-closed-tall.webp" width="1117" height="1200" srcset="../../img/w/box-closed-tall-480.webp 480w, ../../img/w/box-closed-tall-800.webp 800w, ../../img/box-closed-tall.webp 1117w" sizes="(max-width: 1000px) 100vw, 58vw" alt="The closed blue box with the studio logo"></div>
 <div class="turn"><button class="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
 <p class="num" aria-live="polite"><b>1</b> / 4</p>
 <button class="fwd" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -103,6 +116,7 @@
 })();
 </script>
 <div class="about">
+<nav class="path" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="collection.html">Collection</a></nav>
 <h1>Saint Matrona of Moscow</h1>
 <p class="sub">Icon</p>
 <p class="txt">The relief on brown leather is painted: a white headscarf, green robes, a gold halo. An embossed decorative border runs around the edge, and the saint’s name is embossed across both sides of the figure. The icon comes in a blue box with two doors.</p>
@@ -119,27 +133,27 @@
 <section class="next" aria-labelledby="next">
 <h2 id="next">More from the collection</h2>
 <div class="grid"><a class="card " href="lords-prayer-slavonic.html">
-<div class="pic"><img src="../../img/prayer-slavonic.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/prayer-slavonic.webp" width="960" height="1200" srcset="../../img/w/prayer-slavonic-480.webp 480w, ../../img/w/prayer-slavonic-800.webp 800w, ../../img/prayer-slavonic.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>The Lord’s Prayer</h3>
 <p>In Church Slavonic</p>
 </a><a class="card " href="bible-cover.html">
-<div class="pic"><img src="../../img/bible.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/bible.webp" width="960" height="1200" srcset="../../img/w/bible-480.webp 480w, ../../img/w/bible-800.webp 800w, ../../img/bible.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Bible cover</h3>
 <p>With an Orthodox cross</p>
 </a><a class="card wide" href="last-supper.html">
-<div class="pic"><img src="../../img/last-supper-frame.webp" width="1880" height="1148" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/last-supper-frame.webp" width="1880" height="1148" srcset="../../img/w/last-supper-frame-480.webp 480w, ../../img/w/last-supper-frame-800.webp 800w, ../../img/w/last-supper-frame-1200.webp 1200w, ../../img/last-supper-frame.webp 1880w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h3>The Last Supper</h3>
 <p>After Leonardo da Vinci</p>
 </a><a class="card " href="magnet-save-and-protect.html">
-<div class="pic"><img src="../../img/strip-spasi.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/strip-spasi.webp" width="960" height="1200" srcset="../../img/w/strip-spasi-480.webp 480w, ../../img/w/strip-spasi-800.webp 800w, ../../img/strip-spasi.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>“Save and Protect” magnet</h3>
 <p>In Russian</p>
 </a><a class="card " href="prayer.html">
-<div class="pic"><img src="../../img/prayer.webp" width="1279" height="1600" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/prayer.webp" width="1279" height="1600" srcset="../../img/w/prayer-480.webp 480w, ../../img/w/prayer-800.webp 800w, ../../img/prayer.webp 1279w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>The Lord’s Prayer</h3>
 <p>In Armenian</p>
 </a><a class="card wide" href="last-supper-color.html">
-<div class="pic"><img src="../../img/supper-color-main.webp" width="1352" height="853" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/supper-color-main.webp" width="1352" height="853" srcset="../../img/w/supper-color-main-480.webp 480w, ../../img/w/supper-color-main-800.webp 800w, ../../img/supper-color-main.webp 1352w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h3>Painted Last Supper</h3>
 <p>Color relief in a wooden frame</p>
 </a></div>

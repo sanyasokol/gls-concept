@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/v2/img/share-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="../../../img/icon.png">
 <link rel="preload" href="../../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=0b0cd182">
+<link rel="stylesheet" href="../../style.css?v=786baf6e">
 <link rel="stylesheet" href="../live.css?v=39d5d0f3">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -24,11 +24,24 @@
     var shot = document.querySelector('.reel, .shots > img');
     return pic || (shot && seen(shot));
   }
-  function name(e, url) {
+  // Странице нужна копия снимка крупнее, чем карточке. Пока она едет, под ней лежит копия из карточки
+  function keep(el) {
+    var i = el.matches('.pic') && el.querySelector('img');
+    try { if (i) sessionStorage.setItem('work', i.currentSrc); else sessionStorage.removeItem('work'); } catch (x) {}
+  }
+  function hold(el) {
+    var i = el.matches('.reel') ? el.querySelector('img') : el.matches('img') ? el : null, src = null;
+    try { src = sessionStorage.getItem('work'); } catch (x) {}
+    if (!i || !src || i.complete) return;
+    i.style.background = 'var(--sand) url("' + src + '") center / contain no-repeat';
+    i.addEventListener('load', function () { i.style.background = ''; }, { once: true });
+  }
+  function name(e, url, fresh) {
     e.viewTransition.ready.catch(function () {});  // браузер отменил перелёт - будет обычный переход, это не ошибка
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    if (fresh) hold(el); else keep(el);
     root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
@@ -39,7 +52,7 @@
       if (e.viewTransition) {
         root.classList.add('vt');
         var from = window.navigation && navigation.activation && navigation.activation.from;
-        name(e, from && from.url);
+        name(e, from && from.url, true);
       }
       go();
     });
@@ -75,107 +88,107 @@
 <div class="head"><h1>Collection</h1></div>
 <div class="grid all">
 <a class="card wide" href="last-supper.html">
-<div class="pic"><img src="../../img/last-supper-frame.webp" width="1880" height="1148" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/last-supper-frame.webp" width="1880" height="1148" srcset="../../img/w/last-supper-frame-480.webp 480w, ../../img/w/last-supper-frame-800.webp 800w, ../../img/w/last-supper-frame-1200.webp 1200w, ../../img/last-supper-frame.webp 1880w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" fetchpriority="high"></div>
 <h2>The Last Supper</h2>
 <p>After Leonardo da Vinci</p>
 </a><a class="card tall" href="matrona.html">
-<div class="pic"><img src="../../img/matrona-frame.webp" width="928" height="1160" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/matrona-frame.webp" width="928" height="1160" srcset="../../img/w/matrona-frame-480.webp 480w, ../../img/matrona-frame.webp 928w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h2>Saint Matrona of Moscow</h2>
 <p>Icon</p>
 </a><a class="card " href="prayer.html">
-<div class="pic"><img src="../../img/prayer.webp" width="1279" height="1600" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/prayer.webp" width="1279" height="1600" srcset="../../img/w/prayer-480.webp 480w, ../../img/w/prayer-800.webp 800w, ../../img/prayer.webp 1279w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>The Lord’s Prayer</h2>
 <p>In Armenian</p>
 </a><a class="card " href="bible-cover.html">
-<div class="pic"><img src="../../img/bible.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/bible.webp" width="960" height="1200" srcset="../../img/w/bible-480.webp 480w, ../../img/w/bible-800.webp 800w, ../../img/bible.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>Bible cover</h2>
 <p>With an Orthodox cross</p>
 </a><a class="card " href="opera-bag.html">
-<div class="pic"><img src="../../img/opera-bag-main.webp" width="1084" height="1354" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/opera-bag-main.webp" width="1084" height="1354" srcset="../../img/w/opera-bag-main-480.webp 480w, ../../img/w/opera-bag-main-800.webp 800w, ../../img/opera-bag-main.webp 1084w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>Yerevan Opera House bag</h2>
 <p>Embossed leather</p>
 </a><a class="card " href="bag.html">
-<div class="pic"><img src="../../img/bag.webp" width="1040" height="1300" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/bag.webp" width="1040" height="1300" srcset="../../img/w/bag-480.webp 480w, ../../img/w/bag-800.webp 800w, ../../img/bag.webp 1040w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>Smooth leather bag</h2>
 <p>Brown, with a zipper</p>
 </a><a class="card wide" href="last-supper-color.html">
-<div class="pic"><img src="../../img/supper-color-main.webp" width="1352" height="853" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/supper-color-main.webp" width="1352" height="853" srcset="../../img/w/supper-color-main-480.webp 480w, ../../img/w/supper-color-main-800.webp 800w, ../../img/supper-color-main.webp 1352w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h2>Painted Last Supper</h2>
 <p>Color relief in a wooden frame</p>
 </a><a class="card tall" href="book-cover-khachkar.html">
-<div class="pic"><img src="../../img/cover-khachkar.webp" width="682" height="853" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/cover-khachkar.webp" width="682" height="853" srcset="../../img/w/cover-khachkar-480.webp 480w, ../../img/cover-khachkar.webp 682w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h2>Khachkar book cover</h2>
 <p>For a book, with an Armenian cross</p>
 </a><a class="card half" href="wallet.html">
-<div class="pic"><img src="../../img/wallet-main.webp" width="1320" height="660" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/wallet-main.webp" width="1320" height="660" srcset="../../img/w/wallet-main-480.webp 480w, ../../img/w/wallet-main-800.webp 800w, ../../img/wallet-main.webp 1320w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h2>Long wallet</h2>
 <p>Tan leather</p>
 </a><a class="card half" href="belts.html">
-<div class="pic"><img src="../../img/belts.webp" width="1590" height="795" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/belts.webp" width="1590" height="795" srcset="../../img/w/belts-480.webp 480w, ../../img/w/belts-800.webp 800w, ../../img/w/belts-1200.webp 1200w, ../../img/belts.webp 1590w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h2>Belts</h2>
 <p>Tan, dark brown, black</p>
 </a><a class="card " href="lords-prayer-slavonic.html">
-<div class="pic"><img src="../../img/prayer-slavonic.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/prayer-slavonic.webp" width="960" height="1200" srcset="../../img/w/prayer-slavonic-480.webp 480w, ../../img/w/prayer-slavonic-800.webp 800w, ../../img/prayer-slavonic.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>The Lord’s Prayer</h2>
 <p>In Church Slavonic</p>
 </a><a class="card " href="lords-prayer-tan.html">
-<div class="pic"><img src="../../img/prayer-tan.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/prayer-tan.webp" width="960" height="1200" srcset="../../img/w/prayer-tan-480.webp 480w, ../../img/w/prayer-tan-800.webp 800w, ../../img/prayer-tan.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>The Lord’s Prayer</h2>
 <p>In Armenian, tan leather</p>
 </a><a class="card " href="travelers-prayer.html">
-<div class="pic"><img src="../../img/vremenno/road.webp" width="703" height="880" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/road.webp" width="703" height="880" srcset="../../img/w/road-480.webp 480w, ../../img/vremenno/road.webp 703w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>Traveler’s Prayer car charm</h2>
 <p>For the rearview mirror, in Armenian</p>
 </a><a class="card " href="childrens-prayer.html">
-<div class="pic"><img src="../../img/vremenno/children.webp" width="704" height="880" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/children.webp" width="704" height="880" srcset="../../img/w/children-480.webp 480w, ../../img/vremenno/children.webp 704w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>Children’s Prayer charm</h2>
 <p>In Armenian, red-brown</p>
 </a><a class="card " href="childrens-prayer-cross.html">
-<div class="pic"><img src="../../img/vremenno/children-ochre-back.webp" width="703" height="879" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/children-ochre-back.webp" width="703" height="879" srcset="../../img/w/children-ochre-back-480.webp 480w, ../../img/vremenno/children-ochre-back.webp 703w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>Children’s Prayer charm with a cross</h2>
 <p>In Armenian, ochre</p>
 </a><a class="card " href="magnet-god-bless-our-home.html">
-<div class="pic"><img src="../../img/strip-god-bless.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/strip-god-bless.webp" width="960" height="1200" srcset="../../img/w/strip-god-bless-480.webp 480w, ../../img/w/strip-god-bless-800.webp 800w, ../../img/strip-god-bless.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>“God Bless Our Home” magnet</h2>
 <p>With an English inscription</p>
 </a><a class="card " href="magnet-save-and-protect.html">
-<div class="pic"><img src="../../img/strip-spasi.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/strip-spasi.webp" width="960" height="1200" srcset="../../img/w/strip-spasi-480.webp 480w, ../../img/w/strip-spasi-800.webp 800w, ../../img/strip-spasi.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>“Save and Protect” magnet</h2>
 <p>In Russian</p>
 </a><a class="card " href="magnet-ornament.html">
-<div class="pic"><img src="../../img/strip-ornament.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/strip-ornament.webp" width="960" height="1200" srcset="../../img/w/strip-ornament-480.webp 480w, ../../img/w/strip-ornament-800.webp 800w, ../../img/strip-ornament.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>Ornament magnet</h2>
 <p>Interlaced ovals</p>
 </a><a class="card " href="long-wallet-black.html">
-<div class="pic"><img src="../../img/vremenno/long-black-open.webp" width="765" height="956" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/long-black-open.webp" width="765" height="956" srcset="../../img/w/long-black-open-480.webp 480w, ../../img/vremenno/long-black-open.webp 765w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>Long bifold wallet</h2>
 <p>Black leather with card slots</p>
 </a><a class="card " href="long-wallet-navy.html">
-<div class="pic"><img src="../../img/vremenno/long-blue.webp" width="765" height="956" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/long-blue.webp" width="765" height="956" srcset="../../img/w/long-blue-480.webp 480w, ../../img/vremenno/long-blue.webp 765w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>Navy long wallet</h2>
 <p>Long, with curved pockets</p>
 </a><a class="card " href="bifold-wallet-grain.html">
-<div class="pic"><img src="../../img/vremenno/bifold-grain.webp" width="765" height="956" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/bifold-grain.webp" width="765" height="956" srcset="../../img/w/bifold-grain-480.webp 480w, ../../img/vremenno/bifold-grain.webp 765w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>Black bifold wallet</h2>
 <p>Grained leather</p>
 </a><a class="card " href="bifold-wallet-dotted.html">
-<div class="pic"><img src="../../img/vremenno/bifold-dots.webp" width="765" height="956" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/bifold-dots.webp" width="765" height="956" srcset="../../img/w/bifold-dots-480.webp 480w, ../../img/vremenno/bifold-dots.webp 765w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>Textured bifold wallet</h2>
 <p>Black, with a fine dot pattern</p>
 </a><a class="card " href="bifold-wallet-tan.html">
-<div class="pic"><img src="../../img/vremenno/bifold-tan.webp" width="711" height="888" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/bifold-tan.webp" width="711" height="888" srcset="../../img/w/bifold-tan-480.webp 480w, ../../img/vremenno/bifold-tan.webp 711w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>Tan bifold wallet</h2>
 <p>With cream stitching</p>
 </a><a class="card " href="bifold-wallet-smooth.html">
-<div class="pic"><img src="../../img/vremenno/bifold-black.webp" width="737" height="922" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/bifold-black.webp" width="737" height="922" srcset="../../img/w/bifold-black-480.webp 480w, ../../img/vremenno/bifold-black.webp 737w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>Bifold wallet</h2>
 <p>Smooth black leather</p>
 </a><a class="card " href="hair-slide.html">
-<div class="pic"><img src="../../img/vremenno/hair-slide.webp" width="683" height="854" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/hair-slide.webp" width="683" height="854" srcset="../../img/w/hair-slide-480.webp 480w, ../../img/vremenno/hair-slide.webp 683w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>Hair barrette</h2>
 <p>Leather with a wooden stick</p>
 </a><a class="card " href="belt-metal-buckle.html">
-<div class="pic"><img src="../../img/vremenno/belt-tan.webp" width="765" height="956" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/belt-tan.webp" width="765" height="956" srcset="../../img/w/belt-tan-480.webp 480w, ../../img/vremenno/belt-tan.webp 765w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h2>Belt with a metal buckle</h2>
 <p>Red-brown or black</p>
 </a>

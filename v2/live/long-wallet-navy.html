@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/v2/img/share-ru.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="../../img/icon.png">
 <link rel="preload" href="../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=0b0cd182">
+<link rel="stylesheet" href="../style.css?v=786baf6e">
 <link rel="stylesheet" href="live.css?v=39d5d0f3">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -24,11 +24,24 @@
     var shot = document.querySelector('.reel, .shots > img');
     return pic || (shot && seen(shot));
   }
-  function name(e, url) {
+  // Странице нужна копия снимка крупнее, чем карточке. Пока она едет, под ней лежит копия из карточки
+  function keep(el) {
+    var i = el.matches('.pic') && el.querySelector('img');
+    try { if (i) sessionStorage.setItem('work', i.currentSrc); else sessionStorage.removeItem('work'); } catch (x) {}
+  }
+  function hold(el) {
+    var i = el.matches('.reel') ? el.querySelector('img') : el.matches('img') ? el : null, src = null;
+    try { src = sessionStorage.getItem('work'); } catch (x) {}
+    if (!i || !src || i.complete) return;
+    i.style.background = 'var(--sand) url("' + src + '") center / contain no-repeat';
+    i.addEventListener('load', function () { i.style.background = ''; }, { once: true });
+  }
+  function name(e, url, fresh) {
     e.viewTransition.ready.catch(function () {});  // браузер отменил перелёт - будет обычный переход, это не ошибка
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    if (fresh) hold(el); else keep(el);
     root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
@@ -39,7 +52,7 @@
       if (e.viewTransition) {
         root.classList.add('vt');
         var from = window.navigation && navigation.activation && navigation.activation.from;
-        name(e, from && from.url);
+        name(e, from && from.url, true);
       }
       go();
     });
@@ -74,7 +87,7 @@
 <main id="main">
 <article class="item">
 <div class="shots" role="group" aria-label="Снимки: Тёмно-синее портмоне">
-<div class="reel" tabindex="0" style="--r: 765/956"><img src="../img/vremenno/long-blue.webp" width="765" height="956" alt="Закрытое длинное портмоне из тёмно-синей кожи" fetchpriority="high"><img src="../img/vremenno/long-blue-open.webp" width="765" height="956" alt="Раскрытое портмоне: большой карман и три кармана с волнистым краем"></div>
+<div class="reel" tabindex="0" style="--r: 765/956"><img src="../img/vremenno/long-blue.webp" width="765" height="956" srcset="../img/w/long-blue-480.webp 480w, ../img/vremenno/long-blue.webp 765w" sizes="(max-width: 1000px) 100vw, 58vw" alt="Закрытое длинное портмоне из тёмно-синей кожи" fetchpriority="high"><img src="../img/vremenno/long-blue-open.webp" width="765" height="956" srcset="../img/w/long-blue-open-480.webp 480w, ../img/vremenno/long-blue-open.webp 765w" sizes="(max-width: 1000px) 100vw, 58vw" alt="Раскрытое портмоне: большой карман и три кармана с волнистым краем"></div>
 <div class="turn"><button class="prev" type="button" aria-label="Предыдущий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
 <p class="num" aria-live="polite"><b>1</b> / 2</p>
 <button class="fwd" type="button" aria-label="Следующий снимок"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -103,6 +116,7 @@
 })();
 </script>
 <div class="about">
+<nav class="path" aria-label="Путь по сайту"><a href="index.html">Главная</a> / <a href="collection.html">Каталог</a></nav>
 <h1>Тёмно-синее портмоне</h1>
 <p class="sub">Длинное, с фигурными карманами</p>
 <p class="txt">Снаружи тёмно-синяя кожа без тиснения, на ней видны мелкие складки. Внутри слева большой карман со скруглённым углом, справа три кармана один за другим, их край вырезан изгибом.</p>
@@ -114,27 +128,27 @@
 <section class="next" aria-labelledby="next">
 <h2 id="next">Другие работы</h2>
 <div class="grid"><a class="card " href="long-wallet-black.html">
-<div class="pic"><img src="../img/vremenno/long-black-open.webp" width="765" height="956" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/vremenno/long-black-open.webp" width="765" height="956" srcset="../img/w/long-black-open-480.webp 480w, ../img/vremenno/long-black-open.webp 765w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Длинное портмоне</h3>
 <p>Чёрная кожа, карманы для карт</p>
 </a><a class="card " href="bifold-wallet-smooth.html">
-<div class="pic"><img src="../img/vremenno/bifold-black.webp" width="737" height="922" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/vremenno/bifold-black.webp" width="737" height="922" srcset="../img/w/bifold-black-480.webp 480w, ../img/vremenno/bifold-black.webp 737w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Складной кошелёк</h3>
 <p>Гладкая чёрная кожа</p>
 </a><a class="card " href="bifold-wallet-grain.html">
-<div class="pic"><img src="../img/vremenno/bifold-grain.webp" width="765" height="956" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/vremenno/bifold-grain.webp" width="765" height="956" srcset="../img/w/bifold-grain-480.webp 480w, ../img/vremenno/bifold-grain.webp 765w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Чёрный складной кошелёк</h3>
 <p>Зернистая кожа</p>
 </a><a class="card " href="bifold-wallet-tan.html">
-<div class="pic"><img src="../img/vremenno/bifold-tan.webp" width="711" height="888" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/vremenno/bifold-tan.webp" width="711" height="888" srcset="../img/w/bifold-tan-480.webp 480w, ../img/vremenno/bifold-tan.webp 711w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Рыжий складной кошелёк</h3>
 <p>Со светлой строчкой</p>
 </a><a class="card half" href="wallet.html">
-<div class="pic"><img src="../img/wallet-main.webp" width="1320" height="660" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/wallet-main.webp" width="1320" height="660" srcset="../img/w/wallet-main-480.webp 480w, ../img/w/wallet-main-800.webp 800w, ../img/wallet-main.webp 1320w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h3>Длинный кошелёк</h3>
 <p>Рыжая кожа</p>
 </a><a class="card half" href="belts.html">
-<div class="pic"><img src="../img/belts.webp" width="1590" height="795" alt="" loading="lazy"></div>
+<div class="pic"><img src="../img/belts.webp" width="1590" height="795" srcset="../img/w/belts-480.webp 480w, ../img/w/belts-800.webp 800w, ../img/w/belts-1200.webp 1200w, ../img/belts.webp 1590w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h3>Ремни</h3>
 <p>Рыжий, тёмно-коричневый, чёрный</p>
 </a></div>

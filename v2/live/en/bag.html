@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/v2/img/share-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="../../../img/icon.png">
 <link rel="preload" href="../../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=0b0cd182">
+<link rel="stylesheet" href="../../style.css?v=786baf6e">
 <link rel="stylesheet" href="../live.css?v=39d5d0f3">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -24,11 +24,24 @@
     var shot = document.querySelector('.reel, .shots > img');
     return pic || (shot && seen(shot));
   }
-  function name(e, url) {
+  // Странице нужна копия снимка крупнее, чем карточке. Пока она едет, под ней лежит копия из карточки
+  function keep(el) {
+    var i = el.matches('.pic') && el.querySelector('img');
+    try { if (i) sessionStorage.setItem('work', i.currentSrc); else sessionStorage.removeItem('work'); } catch (x) {}
+  }
+  function hold(el) {
+    var i = el.matches('.reel') ? el.querySelector('img') : el.matches('img') ? el : null, src = null;
+    try { src = sessionStorage.getItem('work'); } catch (x) {}
+    if (!i || !src || i.complete) return;
+    i.style.background = 'var(--sand) url("' + src + '") center / contain no-repeat';
+    i.addEventListener('load', function () { i.style.background = ''; }, { once: true });
+  }
+  function name(e, url, fresh) {
     e.viewTransition.ready.catch(function () {});  // браузер отменил перелёт - будет обычный переход, это не ошибка
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    if (fresh) hold(el); else keep(el);
     root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
@@ -39,7 +52,7 @@
       if (e.viewTransition) {
         root.classList.add('vt');
         var from = window.navigation && navigation.activation && navigation.activation.from;
-        name(e, from && from.url);
+        name(e, from && from.url, true);
       }
       go();
     });
@@ -74,7 +87,7 @@
 <main id="main">
 <article class="item">
 <div class="shots" role="group" aria-label="Photos: Smooth leather bag">
-<div class="reel" tabindex="0" style="--r: 1040/1300"><img src="../../img/bag.webp" width="1040" height="1300" alt="Brown smooth leather bag with laced handles" fetchpriority="high"><img src="../../../img/plain-bag-top.webp" width="950" height="1120" alt="The bag from above: zipper and interior"></div>
+<div class="reel" tabindex="0" style="--r: 1040/1300"><img src="../../img/bag.webp" width="1040" height="1300" srcset="../../img/w/bag-480.webp 480w, ../../img/w/bag-800.webp 800w, ../../img/bag.webp 1040w" sizes="(max-width: 1000px) 100vw, 58vw" alt="Brown smooth leather bag with laced handles" fetchpriority="high"><img src="../../../img/plain-bag-top.webp" width="950" height="1120" srcset="../../img/w/plain-bag-top-480.webp 480w, ../../img/w/plain-bag-top-800.webp 800w, ../../../img/plain-bag-top.webp 950w" sizes="(max-width: 1000px) 100vw, 58vw" alt="The bag from above: zipper and interior"></div>
 <div class="turn"><button class="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
 <p class="num" aria-live="polite"><b>1</b> / 2</p>
 <button class="fwd" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -103,6 +116,7 @@
 })();
 </script>
 <div class="about">
+<nav class="path" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="collection.html">Collection</a></nav>
 <h1>Handmade leather bag</h1>
 <p class="sub">Brown, with a zipper</p>
 <p class="txt">The front is left plain, showing the color of the leather and the stitching along the edge. The leather handles are laced with cord.</p>
@@ -114,27 +128,27 @@
 <section class="next" aria-labelledby="next">
 <h2 id="next">More from the collection</h2>
 <div class="grid"><a class="card " href="opera-bag.html">
-<div class="pic"><img src="../../img/opera-bag-main.webp" width="1084" height="1354" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/opera-bag-main.webp" width="1084" height="1354" srcset="../../img/w/opera-bag-main-480.webp 480w, ../../img/w/opera-bag-main-800.webp 800w, ../../img/opera-bag-main.webp 1084w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Yerevan Opera House bag</h3>
 <p>Embossed leather</p>
 </a><a class="card " href="hair-slide.html">
-<div class="pic"><img src="../../img/vremenno/hair-slide.webp" width="683" height="854" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/hair-slide.webp" width="683" height="854" srcset="../../img/w/hair-slide-480.webp 480w, ../../img/vremenno/hair-slide.webp 683w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Hair barrette</h3>
 <p>Leather with a wooden stick</p>
 </a><a class="card " href="long-wallet-navy.html">
-<div class="pic"><img src="../../img/vremenno/long-blue.webp" width="765" height="956" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/long-blue.webp" width="765" height="956" srcset="../../img/w/long-blue-480.webp 480w, ../../img/vremenno/long-blue.webp 765w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Navy long wallet</h3>
 <p>Long, with curved pockets</p>
 </a><a class="card " href="bifold-wallet-tan.html">
-<div class="pic"><img src="../../img/vremenno/bifold-tan.webp" width="711" height="888" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/bifold-tan.webp" width="711" height="888" srcset="../../img/w/bifold-tan-480.webp 480w, ../../img/vremenno/bifold-tan.webp 711w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Tan bifold wallet</h3>
 <p>With cream stitching</p>
 </a><a class="card half" href="wallet.html">
-<div class="pic"><img src="../../img/wallet-main.webp" width="1320" height="660" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/wallet-main.webp" width="1320" height="660" srcset="../../img/w/wallet-main-480.webp 480w, ../../img/w/wallet-main-800.webp 800w, ../../img/wallet-main.webp 1320w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h3>Long wallet</h3>
 <p>Tan leather</p>
 </a><a class="card half" href="belts.html">
-<div class="pic"><img src="../../img/belts.webp" width="1590" height="795" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/belts.webp" width="1590" height="795" srcset="../../img/w/belts-480.webp 480w, ../../img/w/belts-800.webp 800w, ../../img/w/belts-1200.webp 1200w, ../../img/belts.webp 1590w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h3>Belts</h3>
 <p>Tan, dark brown, black</p>
 </a></div>

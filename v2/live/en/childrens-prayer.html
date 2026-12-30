@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/v2/img/share-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="../../../img/icon.png">
 <link rel="preload" href="../../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=0b0cd182">
+<link rel="stylesheet" href="../../style.css?v=786baf6e">
 <link rel="stylesheet" href="../live.css?v=39d5d0f3">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -24,11 +24,24 @@
     var shot = document.querySelector('.reel, .shots > img');
     return pic || (shot && seen(shot));
   }
-  function name(e, url) {
+  // Странице нужна копия снимка крупнее, чем карточке. Пока она едет, под ней лежит копия из карточки
+  function keep(el) {
+    var i = el.matches('.pic') && el.querySelector('img');
+    try { if (i) sessionStorage.setItem('work', i.currentSrc); else sessionStorage.removeItem('work'); } catch (x) {}
+  }
+  function hold(el) {
+    var i = el.matches('.reel') ? el.querySelector('img') : el.matches('img') ? el : null, src = null;
+    try { src = sessionStorage.getItem('work'); } catch (x) {}
+    if (!i || !src || i.complete) return;
+    i.style.background = 'var(--sand) url("' + src + '") center / contain no-repeat';
+    i.addEventListener('load', function () { i.style.background = ''; }, { once: true });
+  }
+  function name(e, url, fresh) {
     e.viewTransition.ready.catch(function () {});  // браузер отменил перелёт - будет обычный переход, это не ошибка
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    if (fresh) hold(el); else keep(el);
     root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
@@ -39,7 +52,7 @@
       if (e.viewTransition) {
         root.classList.add('vt');
         var from = window.navigation && navigation.activation && navigation.activation.from;
-        name(e, from && from.url);
+        name(e, from && from.url, true);
       }
       go();
     });
@@ -73,8 +86,9 @@
 </header>
 <main id="main">
 <article class="item">
-<div class="shots"><img src="../../img/vremenno/children.webp" width="704" height="880" alt="Red-brown leather charm with the Children’s Prayer in Armenian" fetchpriority="high"></div>
+<div class="shots"><img src="../../img/vremenno/children.webp" width="704" height="880" srcset="../../img/w/children-480.webp 480w, ../../img/vremenno/children.webp 704w" sizes="(max-width: 1000px) 100vw, 58vw" alt="Red-brown leather charm with the Children’s Prayer in Armenian" fetchpriority="high"></div>
 <div class="about">
+<nav class="path" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="collection.html">Collection</a></nav>
 <h1>Children’s Prayer charm</h1>
 <p class="sub">In Armenian, red-brown</p>
 <p class="txt">A prayer in the voice of children: they call on God, who gave them a good father and a loving mother, and ask for his grace. The Armenian text is light against red-brown leather, set in a brass-colored frame on a leather cord.</p>
@@ -86,35 +100,35 @@
 <section class="next" aria-labelledby="next">
 <h2 id="next">More from the collection</h2>
 <div class="grid"><a class="card " href="childrens-prayer-cross.html">
-<div class="pic"><img src="../../img/vremenno/children-ochre-back.webp" width="703" height="879" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/children-ochre-back.webp" width="703" height="879" srcset="../../img/w/children-ochre-back-480.webp 480w, ../../img/vremenno/children-ochre-back.webp 703w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Children’s Prayer charm with a cross</h3>
 <p>In Armenian, ochre</p>
 </a><a class="card " href="travelers-prayer.html">
-<div class="pic"><img src="../../img/vremenno/road.webp" width="703" height="880" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/road.webp" width="703" height="880" srcset="../../img/w/road-480.webp 480w, ../../img/vremenno/road.webp 703w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Traveler’s Prayer car charm</h3>
 <p>For the rearview mirror, in Armenian</p>
 </a><a class="card " href="prayer.html">
-<div class="pic"><img src="../../img/prayer.webp" width="1279" height="1600" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/prayer.webp" width="1279" height="1600" srcset="../../img/w/prayer-480.webp 480w, ../../img/w/prayer-800.webp 800w, ../../img/prayer.webp 1279w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>The Lord’s Prayer</h3>
 <p>In Armenian</p>
 </a><a class="card " href="lords-prayer-tan.html">
-<div class="pic"><img src="../../img/prayer-tan.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/prayer-tan.webp" width="960" height="1200" srcset="../../img/w/prayer-tan-480.webp 480w, ../../img/w/prayer-tan-800.webp 800w, ../../img/prayer-tan.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>The Lord’s Prayer</h3>
 <p>In Armenian, tan leather</p>
 </a><a class="card tall" href="book-cover-khachkar.html">
-<div class="pic"><img src="../../img/cover-khachkar.webp" width="682" height="853" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/cover-khachkar.webp" width="682" height="853" srcset="../../img/w/cover-khachkar-480.webp 480w, ../../img/cover-khachkar.webp 682w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h3>Khachkar book cover</h3>
 <p>For a book, with an Armenian cross</p>
 </a><a class="card " href="lords-prayer-slavonic.html">
-<div class="pic"><img src="../../img/prayer-slavonic.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/prayer-slavonic.webp" width="960" height="1200" srcset="../../img/w/prayer-slavonic-480.webp 480w, ../../img/w/prayer-slavonic-800.webp 800w, ../../img/prayer-slavonic.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>The Lord’s Prayer</h3>
 <p>In Church Slavonic</p>
 </a><a class="card " href="magnet-god-bless-our-home.html">
-<div class="pic"><img src="../../img/strip-god-bless.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/strip-god-bless.webp" width="960" height="1200" srcset="../../img/w/strip-god-bless-480.webp 480w, ../../img/w/strip-god-bless-800.webp 800w, ../../img/strip-god-bless.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>“God Bless Our Home” magnet</h3>
 <p>With an English inscription</p>
 </a><a class="card " href="magnet-save-and-protect.html">
-<div class="pic"><img src="../../img/strip-spasi.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/strip-spasi.webp" width="960" height="1200" srcset="../../img/w/strip-spasi-480.webp 480w, ../../img/w/strip-spasi-800.webp 800w, ../../img/strip-spasi.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>“Save and Protect” magnet</h3>
 <p>In Russian</p>
 </a></div>

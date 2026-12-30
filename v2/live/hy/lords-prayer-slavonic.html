@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/v2/img/share-hy.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="../../../img/icon.png">
 <link rel="preload" href="../../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=0b0cd182">
+<link rel="stylesheet" href="../../style.css?v=786baf6e">
 <link rel="stylesheet" href="../live.css?v=39d5d0f3">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -24,11 +24,24 @@
     var shot = document.querySelector('.reel, .shots > img');
     return pic || (shot && seen(shot));
   }
-  function name(e, url) {
+  // Странице нужна копия снимка крупнее, чем карточке. Пока она едет, под ней лежит копия из карточки
+  function keep(el) {
+    var i = el.matches('.pic') && el.querySelector('img');
+    try { if (i) sessionStorage.setItem('work', i.currentSrc); else sessionStorage.removeItem('work'); } catch (x) {}
+  }
+  function hold(el) {
+    var i = el.matches('.reel') ? el.querySelector('img') : el.matches('img') ? el : null, src = null;
+    try { src = sessionStorage.getItem('work'); } catch (x) {}
+    if (!i || !src || i.complete) return;
+    i.style.background = 'var(--sand) url("' + src + '") center / contain no-repeat';
+    i.addEventListener('load', function () { i.style.background = ''; }, { once: true });
+  }
+  function name(e, url, fresh) {
     e.viewTransition.ready.catch(function () {});  // браузер отменил перелёт - будет обычный переход, это не ошибка
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    if (fresh) hold(el); else keep(el);
     root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
@@ -39,7 +52,7 @@
       if (e.viewTransition) {
         root.classList.add('vt');
         var from = window.navigation && navigation.activation && navigation.activation.from;
-        name(e, from && from.url);
+        name(e, from && from.url, true);
       }
       go();
     });
@@ -73,8 +86,9 @@
 </header>
 <main id="main">
 <article class="item">
-<div class="shots cut"><img src="../../img/prayer-slavonic.webp" width="960" height="1200" alt="«Հայր մեր» եկեղեցասլավոներեն՝ կարմրաշագանակագույն կաշվե շրջանակի մեջ" fetchpriority="high"></div>
+<div class="shots cut"><img src="../../img/prayer-slavonic.webp" width="960" height="1200" srcset="../../img/w/prayer-slavonic-480.webp 480w, ../../img/w/prayer-slavonic-800.webp 800w, ../../img/prayer-slavonic.webp 960w" sizes="(max-width: 1000px) 100vw, 58vw" alt="«Հայր մեր» եկեղեցասլավոներեն՝ կարմրաշագանակագույն կաշվե շրջանակի մեջ" fetchpriority="high"></div>
 <div class="about">
+<nav class="path" aria-label="Ուղին կայքում"><a href="index.html">Գլխավոր</a> / <a href="collection.html">Կատալոգ</a></nav>
 <h1>«Հայր մեր» եկեղեցա&shy;սլավոներեն</h1>
 <p class="txt">«Տերունական աղոթք» վերնագիրն ու տեքստը կյուրեղյան տառերով դրոշմված են սրածայր կամարի տակ, վերին անկյուններում գալարների մեջ թռչուններ են։ Կարմրաշագանակագույն կաշվե շրջանակը կարված է բաց շագանակագույն թելով, անկյունները՝ խաչաձև։</p>
 <a target="_blank" rel="noopener" class="btn" href="https://wa.me/37494986573?text=%D4%B2%D5%A1%D6%80%D6%87%20%D5%81%D5%A5%D5%A6%D6%89%20%D5%80%D5%A1%D6%80%D6%81%20%D5%A1%D5%B5%D5%BD%20%D5%A1%D5%B7%D5%AD%D5%A1%D5%BF%D5%A1%D5%B6%D6%84%D5%AB%20%D5%B4%D5%A1%D5%BD%D5%AB%D5%B6%D5%9D%20%C2%AB%D5%80%D5%A1%D5%B5%D6%80%20%D5%B4%D5%A5%D6%80%C2%BB%20%D5%A5%D5%AF%D5%A5%D5%B2%D5%A5%D6%81%D5%A1%D5%BD%D5%AC%D5%A1%D5%BE%D5%B8%D5%B6%D5%A5%D6%80%D5%A5%D5%B6">Հարցնել այս աշխատանքի մասին</a>
@@ -85,31 +99,31 @@
 <section class="next" aria-labelledby="next">
 <h2 id="next">Այլ աշխատանքներ</h2>
 <div class="grid"><a class="card tall" href="matrona.html">
-<div class="pic"><img src="../../img/matrona-frame.webp" width="928" height="1160" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/matrona-frame.webp" width="928" height="1160" srcset="../../img/w/matrona-frame-480.webp 480w, ../../img/matrona-frame.webp 928w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h3>Մատրոնա Մոսկվացի</h3>
 <p>Սրբապատկեր</p>
 </a><a class="card " href="bible-cover.html">
-<div class="pic"><img src="../../img/bible.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/bible.webp" width="960" height="1200" srcset="../../img/w/bible-480.webp 480w, ../../img/w/bible-800.webp 800w, ../../img/bible.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Աստվածաշնչի շապիկ</h3>
 <p>Ուղղափառ խաչով</p>
 </a><a class="card " href="prayer.html">
-<div class="pic"><img src="../../img/prayer.webp" width="1279" height="1600" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/prayer.webp" width="1279" height="1600" srcset="../../img/w/prayer-480.webp 480w, ../../img/w/prayer-800.webp 800w, ../../img/prayer.webp 1279w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Հայր մեր</h3>
 <p>Հայերեն</p>
 </a><a class="card " href="magnet-save-and-protect.html">
-<div class="pic"><img src="../../img/strip-spasi.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/strip-spasi.webp" width="960" height="1200" srcset="../../img/w/strip-spasi-480.webp 480w, ../../img/w/strip-spasi-800.webp 800w, ../../img/strip-spasi.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>«Փրկիր և պահպանիր» մագնիս</h3>
 <p>Ռուսերեն</p>
 </a><a class="card wide" href="last-supper.html">
-<div class="pic"><img src="../../img/last-supper-frame.webp" width="1880" height="1148" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/last-supper-frame.webp" width="1880" height="1148" srcset="../../img/w/last-supper-frame-480.webp 480w, ../../img/w/last-supper-frame-800.webp 800w, ../../img/w/last-supper-frame-1200.webp 1200w, ../../img/last-supper-frame.webp 1880w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h3>Խորհրդավոր ընթրիք</h3>
 <p>Ըստ Լեոնարդո դա Վինչիի որմնանկարի</p>
 </a><a class="card " href="lords-prayer-tan.html">
-<div class="pic"><img src="../../img/prayer-tan.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/prayer-tan.webp" width="960" height="1200" srcset="../../img/w/prayer-tan-480.webp 480w, ../../img/w/prayer-tan-800.webp 800w, ../../img/prayer-tan.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Հայր մեր</h3>
 <p>Հայերեն, բաց շագանակագույն կաշի</p>
 </a><a class="card tall" href="book-cover-khachkar.html">
-<div class="pic"><img src="../../img/cover-khachkar.webp" width="682" height="853" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/cover-khachkar.webp" width="682" height="853" srcset="../../img/w/cover-khachkar-480.webp 480w, ../../img/cover-khachkar.webp 682w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h3>Խաչքարով շապիկ</h3>
 <p>Գրքի համար, հայկական խաչով</p>
 </a></div>

@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/v2/img/share-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="../../../img/icon.png">
 <link rel="preload" href="../../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=0b0cd182">
+<link rel="stylesheet" href="../../style.css?v=786baf6e">
 <link rel="stylesheet" href="../live.css?v=39d5d0f3">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -24,11 +24,24 @@
     var shot = document.querySelector('.reel, .shots > img');
     return pic || (shot && seen(shot));
   }
-  function name(e, url) {
+  // Странице нужна копия снимка крупнее, чем карточке. Пока она едет, под ней лежит копия из карточки
+  function keep(el) {
+    var i = el.matches('.pic') && el.querySelector('img');
+    try { if (i) sessionStorage.setItem('work', i.currentSrc); else sessionStorage.removeItem('work'); } catch (x) {}
+  }
+  function hold(el) {
+    var i = el.matches('.reel') ? el.querySelector('img') : el.matches('img') ? el : null, src = null;
+    try { src = sessionStorage.getItem('work'); } catch (x) {}
+    if (!i || !src || i.complete) return;
+    i.style.background = 'var(--sand) url("' + src + '") center / contain no-repeat';
+    i.addEventListener('load', function () { i.style.background = ''; }, { once: true });
+  }
+  function name(e, url, fresh) {
     e.viewTransition.ready.catch(function () {});  // браузер отменил перелёт - будет обычный переход, это не ошибка
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    if (fresh) hold(el); else keep(el);
     root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
@@ -39,7 +52,7 @@
       if (e.viewTransition) {
         root.classList.add('vt');
         var from = window.navigation && navigation.activation && navigation.activation.from;
-        name(e, from && from.url);
+        name(e, from && from.url, true);
       }
       go();
     });
@@ -74,7 +87,7 @@
 <main id="main">
 <article class="item">
 <div class="shots" role="group" aria-label="Photos: Khachkar book cover">
-<div class="reel" tabindex="0" style="--r: 682/853"><img src="../../img/cover-khachkar.webp" width="682" height="853" alt="Book in an olive-brown leather cover embossed with an Armenian cross" fetchpriority="high"><img src="../../img/cover-khachkar-edge.webp" width="1280" height="854" alt="The book lying flat, showing its pages and the laced edge of the cover"><img src="../../img/cover-khachkar-spines.webp" width="1280" height="853" alt="Five books in leather covers of different shades, spines showing"></div>
+<div class="reel" tabindex="0" style="--r: 682/853"><img src="../../img/cover-khachkar.webp" width="682" height="853" srcset="../../img/w/cover-khachkar-480.webp 480w, ../../img/cover-khachkar.webp 682w" sizes="(max-width: 1000px) 100vw, 58vw" alt="Book in an olive-brown leather cover embossed with an Armenian cross" fetchpriority="high"><img src="../../img/cover-khachkar-edge.webp" width="1280" height="854" srcset="../../img/w/cover-khachkar-edge-480.webp 480w, ../../img/w/cover-khachkar-edge-800.webp 800w, ../../img/cover-khachkar-edge.webp 1280w" sizes="(max-width: 1000px) 100vw, 58vw" alt="The book lying flat, showing its pages and the laced edge of the cover"><img src="../../img/cover-khachkar-spines.webp" width="1280" height="853" srcset="../../img/w/cover-khachkar-spines-480.webp 480w, ../../img/w/cover-khachkar-spines-800.webp 800w, ../../img/cover-khachkar-spines.webp 1280w" sizes="(max-width: 1000px) 100vw, 58vw" alt="Five books in leather covers of different shades, spines showing"></div>
 <div class="turn"><button class="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
 <p class="num" aria-live="polite"><b>1</b> / 3</p>
 <button class="fwd" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -103,6 +116,7 @@
 })();
 </script>
 <div class="about">
+<nav class="path" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="collection.html">Collection</a></nav>
 <h1>Khachkar book cover</h1>
 <p class="sub">For a book, with an Armenian cross</p>
 <p class="txt">Embossed in olive-brown leather is a cross with scrolled ends, like those carved on khachkars, Armenia’s cross-stones. A border of small rectangles and flowers runs around it, and the edge and the seams along the spine are laced with dark cord.</p>
@@ -114,31 +128,31 @@
 <section class="next" aria-labelledby="next">
 <h2 id="next">More from the collection</h2>
 <div class="grid"><a class="card " href="bible-cover.html">
-<div class="pic"><img src="../../img/bible.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/bible.webp" width="960" height="1200" srcset="../../img/w/bible-480.webp 480w, ../../img/w/bible-800.webp 800w, ../../img/bible.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Bible cover</h3>
 <p>With an Orthodox cross</p>
 </a><a class="card " href="prayer.html">
-<div class="pic"><img src="../../img/prayer.webp" width="1279" height="1600" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/prayer.webp" width="1279" height="1600" srcset="../../img/w/prayer-480.webp 480w, ../../img/w/prayer-800.webp 800w, ../../img/prayer.webp 1279w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>The Lord’s Prayer</h3>
 <p>In Armenian</p>
 </a><a class="card " href="lords-prayer-tan.html">
-<div class="pic"><img src="../../img/prayer-tan.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/prayer-tan.webp" width="960" height="1200" srcset="../../img/w/prayer-tan-480.webp 480w, ../../img/w/prayer-tan-800.webp 800w, ../../img/prayer-tan.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>The Lord’s Prayer</h3>
 <p>In Armenian, tan leather</p>
 </a><a class="card " href="travelers-prayer.html">
-<div class="pic"><img src="../../img/vremenno/road.webp" width="703" height="880" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/road.webp" width="703" height="880" srcset="../../img/w/road-480.webp 480w, ../../img/vremenno/road.webp 703w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Traveler’s Prayer car charm</h3>
 <p>For the rearview mirror, in Armenian</p>
 </a><a class="card wide" href="last-supper-color.html">
-<div class="pic"><img src="../../img/supper-color-main.webp" width="1352" height="853" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/supper-color-main.webp" width="1352" height="853" srcset="../../img/w/supper-color-main-480.webp 480w, ../../img/w/supper-color-main-800.webp 800w, ../../img/supper-color-main.webp 1352w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h3>Painted Last Supper</h3>
 <p>Color relief in a wooden frame</p>
 </a><a class="card " href="lords-prayer-slavonic.html">
-<div class="pic"><img src="../../img/prayer-slavonic.webp" width="960" height="1200" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/prayer-slavonic.webp" width="960" height="1200" srcset="../../img/w/prayer-slavonic-480.webp 480w, ../../img/w/prayer-slavonic-800.webp 800w, ../../img/prayer-slavonic.webp 960w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>The Lord’s Prayer</h3>
 <p>In Church Slavonic</p>
 </a><a class="card tall" href="matrona.html">
-<div class="pic"><img src="../../img/matrona-frame.webp" width="928" height="1160" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/matrona-frame.webp" width="928" height="1160" srcset="../../img/w/matrona-frame-480.webp 480w, ../../img/matrona-frame.webp 928w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h3>Saint Matrona of Moscow</h3>
 <p>Icon</p>
 </a></div>

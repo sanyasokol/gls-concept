@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://sanyasokol.github.io/gls-concept/v2/img/share-hy.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="../../../img/icon.png">
 <link rel="preload" href="../../../fonts/source-serif-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=0b0cd182">
+<link rel="stylesheet" href="../../style.css?v=786baf6e">
 <link rel="stylesheet" href="../live.css?v=39d5d0f3">
 <script>(function (root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -24,11 +24,24 @@
     var shot = document.querySelector('.reel, .shots > img');
     return pic || (shot && seen(shot));
   }
-  function name(e, url) {
+  // Странице нужна копия снимка крупнее, чем карточке. Пока она едет, под ней лежит копия из карточки
+  function keep(el) {
+    var i = el.matches('.pic') && el.querySelector('img');
+    try { if (i) sessionStorage.setItem('work', i.currentSrc); else sessionStorage.removeItem('work'); } catch (x) {}
+  }
+  function hold(el) {
+    var i = el.matches('.reel') ? el.querySelector('img') : el.matches('img') ? el : null, src = null;
+    try { src = sessionStorage.getItem('work'); } catch (x) {}
+    if (!i || !src || i.complete) return;
+    i.style.background = 'var(--sand) url("' + src + '") center / contain no-repeat';
+    i.addEventListener('load', function () { i.style.background = ''; }, { once: true });
+  }
+  function name(e, url, fresh) {
     e.viewTransition.ready.catch(function () {});  // браузер отменил перелёт - будет обычный переход, это не ошибка
     var el = flying(url);
     if (!el) return;
     el.style.viewTransitionName = 'work';
+    if (fresh) hold(el); else keep(el);
     root.classList.toggle('vt-card', el.matches('.pic'));  // прилетаем в карточку, а не на страницу работы
     var clear = function () { el.style.viewTransitionName = ''; };
     e.viewTransition.finished.then(clear, clear);
@@ -39,7 +52,7 @@
       if (e.viewTransition) {
         root.classList.add('vt');
         var from = window.navigation && navigation.activation && navigation.activation.from;
-        name(e, from && from.url);
+        name(e, from && from.url, true);
       }
       go();
     });
@@ -74,7 +87,7 @@
 <main id="main">
 <article class="item">
 <div class="shots" role="group" aria-label="Լուսանկարներ՝ Կետանախշ ծալվող դրամապանակ">
-<div class="reel" tabindex="0" style="--r: 765/956"><img src="../../img/vremenno/bifold-dots.webp" width="765" height="956" alt="Սև ծալվող դրամապանակ՝ մանր կետանախշով" fetchpriority="high"><img src="../../img/vremenno/bifold-dots-open.webp" width="765" height="956" alt="Բացված դրամապանակը՝ կետանախշով գրպաններ"></div>
+<div class="reel" tabindex="0" style="--r: 765/956"><img src="../../img/vremenno/bifold-dots.webp" width="765" height="956" srcset="../../img/w/bifold-dots-480.webp 480w, ../../img/vremenno/bifold-dots.webp 765w" sizes="(max-width: 1000px) 100vw, 58vw" alt="Սև ծալվող դրամապանակ՝ մանր կետանախշով" fetchpriority="high"><img src="../../img/vremenno/bifold-dots-open.webp" width="765" height="956" srcset="../../img/w/bifold-dots-open-480.webp 480w, ../../img/vremenno/bifold-dots-open.webp 765w" sizes="(max-width: 1000px) 100vw, 58vw" alt="Բացված դրամապանակը՝ կետանախշով գրպաններ"></div>
 <div class="turn"><button class="prev" type="button" aria-label="Նախորդ լուսանկարը"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
 <p class="num" aria-live="polite"><b>1</b> / 2</p>
 <button class="fwd" type="button" aria-label="Հաջորդ լուսանկարը"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -103,6 +116,7 @@
 })();
 </script>
 <div class="about">
+<nav class="path" aria-label="Ուղին կայքում"><a href="index.html">Գլխավոր</a> / <a href="collection.html">Կատալոգ</a></nav>
 <h1>Կետանախշ ծալվող դրամապանակ</h1>
 <p class="sub">Սև, մանր կետերով</p>
 <p class="txt">Դրսից կաշին պատված է մանր կետերով, նույն կետերը ներսի առջևի գրպաններին են։ Ներսի մնացած մասը հարթ է, եզրը կարված է սև թելով։</p>
@@ -114,31 +128,31 @@
 <section class="next" aria-labelledby="next">
 <h2 id="next">Այլ աշխատանքներ</h2>
 <div class="grid"><a class="card " href="bifold-wallet-grain.html">
-<div class="pic"><img src="../../img/vremenno/bifold-grain.webp" width="765" height="956" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/bifold-grain.webp" width="765" height="956" srcset="../../img/w/bifold-grain-480.webp 480w, ../../img/vremenno/bifold-grain.webp 765w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Սև ծալվող դրամապանակ</h3>
 <p>Հատիկավոր կաշի</p>
 </a><a class="card " href="bifold-wallet-smooth.html">
-<div class="pic"><img src="../../img/vremenno/bifold-black.webp" width="737" height="922" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/bifold-black.webp" width="737" height="922" srcset="../../img/w/bifold-black-480.webp 480w, ../../img/vremenno/bifold-black.webp 737w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Ծալվող դրամապանակ</h3>
 <p>Հարթ սև կաշի</p>
 </a><a class="card " href="bifold-wallet-tan.html">
-<div class="pic"><img src="../../img/vremenno/bifold-tan.webp" width="711" height="888" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/bifold-tan.webp" width="711" height="888" srcset="../../img/w/bifold-tan-480.webp 480w, ../../img/vremenno/bifold-tan.webp 711w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Բաց շագանակագույն ծալվող դրամապանակ</h3>
 <p>Բաց գույնի կարով</p>
 </a><a class="card " href="long-wallet-black.html">
-<div class="pic"><img src="../../img/vremenno/long-black-open.webp" width="765" height="956" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/long-black-open.webp" width="765" height="956" srcset="../../img/w/long-black-open-480.webp 480w, ../../img/vremenno/long-black-open.webp 765w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Երկար պորտմոնե</h3>
 <p>Սև կաշի, քարտերի գրպաններ</p>
 </a><a class="card " href="long-wallet-navy.html">
-<div class="pic"><img src="../../img/vremenno/long-blue.webp" width="765" height="956" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/long-blue.webp" width="765" height="956" srcset="../../img/w/long-blue-480.webp 480w, ../../img/vremenno/long-blue.webp 765w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Մուգ կապույտ պորտմոնե</h3>
 <p>Երկար, ալիքաձև գրպաններով</p>
 </a><a class="card " href="belt-metal-buckle.html">
-<div class="pic"><img src="../../img/vremenno/belt-tan.webp" width="765" height="956" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/vremenno/belt-tan.webp" width="765" height="956" srcset="../../img/w/belt-tan-480.webp 480w, ../../img/vremenno/belt-tan.webp 765w" sizes="(max-width: 1000px) 50vw, 34vw" alt="" loading="lazy"></div>
 <h3>Մետաղյա ճարմանդով գոտի</h3>
 <p>Կարմրա&shy;շագանակագույն կամ սև</p>
 </a><a class="card half" href="belts.html">
-<div class="pic"><img src="../../img/belts.webp" width="1590" height="795" alt="" loading="lazy"></div>
+<div class="pic"><img src="../../img/belts.webp" width="1590" height="795" srcset="../../img/w/belts-480.webp 480w, ../../img/w/belts-800.webp 800w, ../../img/w/belts-1200.webp 1200w, ../../img/belts.webp 1590w" sizes="(max-width: 1000px) 100vw, 75vw" alt="" loading="lazy"></div>
 <h3>Գոտիներ</h3>
 <p>Բաց շագանակագույն, մուգ շագանակագույն, սև</p>
 </a></div>
